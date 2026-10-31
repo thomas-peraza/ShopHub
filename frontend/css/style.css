@@ -1,0 +1,320 @@
+
+/* =========================================
+   ShopHub - Shared Stylesheet
+   CS 4347 Database Systems
+   ========================================= */
+
+/*
+=========================================================
+              SHOPHUB - TEAM CSS GUIDELINES
+=========================================================
+
+This stylesheet is shared across all six ShopHub pages.
+
+IMPORTANT:
+- Reuse the existing CSS classes whenever possible.
+- Keep the appearance consistent across all pages.
+- Do not modify global styles without discussing it
+  with the team leader.
+- If your page requires additional styling, create
+  page-specific classes instead of changing shared ones.
+- Do not create a separate CSS file unless approved.
+
+---------------------------------------------------------
+              AVAILABLE CSS CLASSES
+---------------------------------------------------------
+
+1. PRODUCT LISTING CONTAINER
+   Class: .product-grid
+   Purpose: Displays multiple products in a grid.
+
+   Example: <div class="product-grid">
+
+2. INDIVIDUAL PRODUCT
+   Class: .product-card
+   Purpose: Styles an individual product card.
+
+   Example: <div class="product-card">
+
+3. PRODUCT PRICE
+   Class: .price
+   Purpose: Styles product prices.
+
+   Example: <p class="price">$25.99</p>
+
+4. CONTENT SECTIONS
+   Classes: .card or .panel
+   Purpose: Creates a styled content container.
+
+   Example: <section class="card">
+
+5. BUTTONS
+   Element: <button>
+   Class: .btn
+   Purpose: Applies consistent button styling.
+
+   Examples:
+   <button type="submit">Submit</button>
+   <a href="products.html" class="btn">View Products</a>
+
+6. FORMS
+   Element: <form>
+   Purpose: Applies shared form styling.
+
+   Example: <form action="#" method="get">
+
+7. DATA TABLES
+   Element: <table>
+   Purpose: Styles inventory, orders, and reports.
+
+   Example: <table>
+
+---------------------------------------------------------
+              DEVELOPMENT RULES
+---------------------------------------------------------
+
+1. Keep the existing header, navigation, and footer
+   structure consistent with the starter HTML files.
+
+2. Add your assigned page's content inside <main>.
+
+3. Use the shared stylesheet:
+   <link rel="stylesheet" href="css/style.css">
+
+4. Do not delete or rename existing CSS classes.
+
+5. Test your page in a browser before submitting.
+
+6. Commit changes to your assigned GitHub branch
+   and open a pull request for review.
+
+=========================================================
+                END OF GUIDELINES
+=========================================================
+*/
+
+/* Global styles */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #f8f9fa;
+    color: #222;
+    line-height: 1.6;
+}
+
+/* Header and navigation */
+
+header {
+    background-color: #fff;
+    border-bottom: 1px solid #ddd;
+    padding: 20px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 26px;
+    color: #222;
+}
+
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+nav a {
+    color: #333;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+nav a:hover {
+    color: #666;
+    text-decoration: underline;
+}
+
+/* Main content */
+
+main {
+    max-width: 1200px;
+    min-height: 70vh;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+h2 {
+    font-size: 28px;
+    margin-bottom: 20px;
+}
+
+h3 {
+    font-size: 20px;
+}
+
+/* Buttons */
+
+button,
+.btn {
+    display: inline-block;
+    padding: 10px 18px;
+    background-color: #222;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    font-size: 14px;
+    font-family: inherit;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+button:hover,
+.btn:hover {
+    background-color: #444;
+}
+
+/* Forms */
+
+form {
+    background-color: white;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 20px;
+    margin-bottom: 25px;
+}
+
+label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 6px;
+}
+
+input,
+select,
+textarea {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 15px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font: inherit;
+}
+
+input[type="checkbox"],
+input[type="radio"] {
+    width: auto;
+    margin-right: 8px;
+}
+
+/* Product cards */
+
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(
+        auto-fit,
+        minmax(220px, 1fr)
+    );
+    gap: 20px;
+}
+
+.product-card {
+    background-color: white;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 15px;
+}
+
+.product-card img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    border-radius: 5px;
+}
+
+.product-card h3 {
+    margin: 12px 0 5px;
+}
+
+.price {
+    font-weight: bold;
+    font-size: 18px;
+}
+
+/* Tables for inventory, orders, reports */
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: white;
+    margin-bottom: 25px;
+}
+
+th,
+td {
+    border: 1px solid #ddd;
+    padding: 12px;
+    text-align: left;
+}
+
+th {
+    background-color: #eee;
+}
+
+tr:nth-child(even) {
+    background-color: #fafafa;
+}
+
+/* Shared content sections */
+
+.card,
+.panel {
+    background-color: white;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 20px;
+    margin-bottom: 20px;
+}
+
+/* Footer */
+
+footer {
+    background-color: #fff;
+    border-top: 1px solid #ddd;
+    padding: 20px;
+    text-align: center;
+    color: #666;
+    font-size: 14px;
+}
+
+/* Responsive layout */
+
+@media (max-width: 768px) {
+    header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    nav {
+        gap: 12px;
+    }
+
+    main {
+        margin: 20px auto;
+    }
+
+    h2 {
+        font-size: 24px;
+    }
+
+    .product-grid {
+        grid-template-columns: 1fr;
+    }
+}
