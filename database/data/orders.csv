@@ -1,0 +1,15 @@
+OID,CID,OrderDate,OrderStatus
+1,1,2026-10-11,Pending
+2,2,2026-10-12,Processing
+3,3,2026-10-13,Shipped
+4,4,2026-10-14,Delivered
+5,5,2026-10-15,Delivered
+6,6,2026-10-16,Cancelled
+7,7,2026-10-17,Processing
+8,8,2026-10-18,Shipped
+9,9,2026-10-19,Delivered
+10,10,2026-10-20,Pending
+11,11,2026-10-21,Delivered
+12,12,2026-10-22,Processing
+13,1,2026-10-23,Shipped
+14,2,2026-10-24,Delivered

@@ -1,0 +1,25 @@
+VID,PID,Size,Color,StockQuantity
+1,1,S,Black,35
+2,1,M,Black,28
+3,1,L,White,24
+4,2,M,Navy,19
+5,2,L,Gray,16
+6,3,S,White,20
+7,4,M,Olive,15
+8,5,M,Black,18
+9,5,L,Black,12
+10,6,M,Gray,10
+11,7,L,Cream,8
+12,8,30,Blue,14
+13,8,32,Blue,11
+14,9,32,Dark Blue,17
+15,10,34,Light Blue,9
+16,11,M,Blue,13
+17,11,L,Blue,7
+18,12,L,Black,10
+19,13,M,Olive,6
+20,14,One Size,Natural,30
+21,15,One Size,Black,22
+22,15,One Size,Navy,15
+23,16,One Size,Gray,20
+24,16,One Size,Cream,12
