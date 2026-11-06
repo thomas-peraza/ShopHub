@@ -1,0 +1,7 @@
+SID,Fname,Lname,Email,PasswordHash,Role
+1,Avery,Patel,avery.patel@shophub.example,$2y$12$0sqWQcEDgEXgTWKT4hhdxOJ1akfCmOKHhPBx0.A4kIq8YOSQo6Eua,Manager
+2,Jordan,Kim,jordan.kim@shophub.example,$2y$12$0sqWQcEDgEXgTWKT4hhdxOJ1akfCmOKHhPBx0.A4kIq8YOSQo6Eua,Staff
+3,Taylor,Reed,taylor.reed@shophub.example,$2y$12$0sqWQcEDgEXgTWKT4hhdxOJ1akfCmOKHhPBx0.A4kIq8YOSQo6Eua,Staff
+4,Morgan,Lee,morgan.lee@shophub.example,$2y$12$0sqWQcEDgEXgTWKT4hhdxOJ1akfCmOKHhPBx0.A4kIq8YOSQo6Eua,Manager
+5,Riley,Nguyen,riley.nguyen@shophub.example,$2y$12$0sqWQcEDgEXgTWKT4hhdxOJ1akfCmOKHhPBx0.A4kIq8YOSQo6Eua,Staff
+6,Casey,Brooks,casey.brooks@shophub.example,$2y$12$0sqWQcEDgEXgTWKT4hhdxOJ1akfCmOKHhPBx0.A4kIq8YOSQo6Eua,Staff

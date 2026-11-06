@@ -1,6 +1,14 @@
--- ShopHub - create.sql
+-- =========================================================
+-- ShopHub Database
+-- CS 4347 - Phase 3, Task C
+-- File: create.sql
+-- Purpose: Create all database tables
+-- =========================================================
 
--- CATEGORY and PRODUCT
+-- 1. CUSTOMER
+
+
+-- 2. CATEGORY
 
 CREATE TABLE CATEGORY (
     CategoryID    INT           NOT NULL AUTO_INCREMENT,
@@ -9,6 +17,15 @@ CREATE TABLE CATEGORY (
     CONSTRAINT pk_category      PRIMARY KEY (CategoryID),
     CONSTRAINT uq_category_name UNIQUE (CategoryName)
 ) ENGINE = InnoDB;
+
+
+-- 3. STAFF
+
+
+-- 4. ORDER
+
+
+-- 5. PRODUCT
 
 CREATE TABLE PRODUCT (
     PID           INT            NOT NULL AUTO_INCREMENT,
@@ -26,3 +43,12 @@ CREATE TABLE PRODUCT (
         FOREIGN KEY (CategoryID) REFERENCES CATEGORY (CategoryID)
         ON DELETE RESTRICT
 ) ENGINE = InnoDB;
+
+
+-- 6. PRODUCT_VARIANT
+
+
+-- 7. CONTAINS 
+
+
+-- 8. INVENTORY_UPDATE 

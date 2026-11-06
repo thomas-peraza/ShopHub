@@ -1,21 +1,17 @@
 PID,ProductName,Description,Price,Status,CategoryID
-1,"Classic Tee","Soft, breathable cotton crew-neck T-shirt",19.99,"Active",1
-2,"Oxford Button-Down Shirt","Long-sleeve shirt in oxford cotton",39.99,"Active",1
-3,"Linen Camp Shirt","Relaxed short-sleeve linen shirt",34.50,"Active",1
-4,"Graphic Tee",\N,24.99,"Inactive",1
-5,"Slim Fit Jeans","Stretch denim with a slim leg",49.99,"Active",2
-6,"Chino Pants","Cotton twill chinos, straight leg",44.00,"Active",2
-7,"Jogger Sweatpants","Fleece-lined joggers with elastic cuffs",32.99,"Active",2
-8,"Cargo Shorts",\N,29.99,"Discontinued",2
-9,"Denim Jacket","Classic trucker jacket in medium wash",69.99,"Active",3
-10,"Puffer Jacket","Water-resistant insulated jacket with hood",119.00,"Active",3
-11,"Wool Blend Coat","Knee-length coat in a warm wool blend",149.99,"Active",3
-12,"Wrap Dress","Midi-length wrap dress with tie waist",59.99,"Active",4
-13,"Summer Sundress","Lightweight cotton dress, thin straps",45.00,"Active",4
-14,"Knit Sweater Dress",\N,64.50,"Inactive",4
-15,"Canvas Sneakers","Low-top canvas sneakers with rubber sole",54.99,"Active",5
-16,"Leather Ankle Boots","Genuine leather boots with side zip",129.99,"Active",5
-17,"Running Shoes","Lightweight mesh running shoes",89.99,"Active",5
-18,"Leather Belt","Full-grain leather belt, metal buckle",29.99,"Active",6
-19,"Knit Beanie","Ribbed knit hat in soft acrylic",14.99,"Active",6
-20,"Canvas Tote Bag","Sturdy everyday tote with inner pocket",22.00,"Discontinued",6
+1,Classic Crew Tee,Soft cotton crew-neck T-shirt,19.99,Active,1
+2,Relaxed Graphic Tee,Relaxed fit with printed graphic,24.99,Active,1
+3,Essential V-Neck,Lightweight V-neck shirt,21.50,Active,1
+4,Long Sleeve Tee,Cotton long-sleeve top,26.00,Active,1
+5,Everyday Hoodie,Fleece pullover hoodie,49.99,Active,2
+6,Zip-Up Hoodie,Full-zip fleece hoodie,54.99,Active,2
+7,Oversized Hoodie,Heavyweight oversized hoodie,59.99,Active,2
+8,Slim Fit Jeans,Stretch denim slim jeans,64.00,Active,3
+9,Straight Leg Jeans,Classic straight-leg denim,62.00,Active,3
+10,Relaxed Denim Jeans,Relaxed fit denim jeans,68.00,Active,3
+11,Denim Jacket,Classic button-front denim jacket,79.99,Active,4
+12,Windbreaker Jacket,Lightweight weather-resistant jacket,74.50,Active,4
+13,Bomber Jacket,Lightweight zip-front bomber,89.00,Active,4
+14,Canvas Tote Bag,Reusable canvas tote,14.99,Active,5
+15,Baseball Cap,Adjustable cotton baseball cap,18.50,Active,5
+16,Ribbed Beanie,Soft knit winter beanie,16.00,Active,5
