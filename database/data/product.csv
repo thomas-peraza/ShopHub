@@ -1,0 +1,17 @@
+PID,ProductName,Description,Price,Status,CategoryID
+1,Classic Crew Tee,Soft cotton crew-neck T-shirt,19.99,Active,1
+2,Relaxed Graphic Tee,Relaxed fit with printed graphic,24.99,Active,1
+3,Essential V-Neck,Lightweight V-neck shirt,21.50,Active,1
+4,Long Sleeve Tee,Cotton long-sleeve top,26.00,Active,1
+5,Everyday Hoodie,Fleece pullover hoodie,49.99,Active,2
+6,Zip-Up Hoodie,Full-zip fleece hoodie,54.99,Active,2
+7,Oversized Hoodie,Heavyweight oversized hoodie,59.99,Active,2
+8,Slim Fit Jeans,Stretch denim slim jeans,64.00,Active,3
+9,Straight Leg Jeans,Classic straight-leg denim,62.00,Active,3
+10,Relaxed Denim Jeans,Relaxed fit denim jeans,68.00,Active,3
+11,Denim Jacket,Classic button-front denim jacket,79.99,Active,4
+12,Windbreaker Jacket,Lightweight weather-resistant jacket,74.50,Active,4
+13,Bomber Jacket,Lightweight zip-front bomber,89.00,Active,4
+14,Canvas Tote Bag,Reusable canvas tote,14.99,Active,5
+15,Baseball Cap,Adjustable cotton baseball cap,18.50,Active,5
+16,Ribbed Beanie,Soft knit winter beanie,16.00,Active,5
