@@ -7,227 +7,334 @@
     <title>Staff Management | ShopHub</title>
     <link rel="stylesheet" href="css/style.css">
 </head>
-<body>
 
-    <header>
-        <h1>ShopHub Staff Dashboard</h1>
-        <nav>
-            <a href="index.php">Home</a>
-            <a href="staff-management.html">Manage Staff</a>
-            <a href="inventory.html">Inventory</a>
-            <a href="orders.html">Orders</a>
-            <a href="reports.html">Reports</a>
-            <a href="staff-login.html">Log Out</a>
+<body class="staff-management-page">
+
+<div class="staff-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="staff-sidebar">
+
+        <a href="index.php" class="staff-sidebar-brand">
+            <span class="staff-sidebar-logo">&#128717;</span>
+            <span>ShopHub</span>
+        </a>
+
+        <nav class="staff-sidebar-nav" aria-label="Staff navigation">
+            <a href="index.php">
+                <span>&#8962;</span> Dashboard
+            </a>
+
+            <a href="products.html">
+                <span>&#9633;</span> Products
+            </a>
+
+            <a href="inventory.html">
+                <span>&#9641;</span> Inventory
+            </a>
+
+            <a href="orders.html">
+                <span>&#9776;</span> Orders
+            </a>
+
+            <a href="staff-management.html"
+               class="staff-nav-active"
+               aria-current="page">
+                <span>&#9787;</span> Manage Staff
+            </a>
+
+            <a href="reports.html">
+                <span>&#9638;</span> Reports
+            </a>
         </nav>
-    </header>
 
-    <main>
-        <h2>Staff Management</h2>
+        <div class="staff-sidebar-bottom">
+            <a href="staff-login.html">
+                <span>&#10140;</span> Sign Out
+            </a>
+        </div>
 
-        <!-- STAFF REGISTRATION FORM -->
-        <section class="card">
-            <h3>Add New Staff Member</h3>
+    </aside>
 
-            <form id="staff-form" action="#" method="post">
+    <!-- MAIN AREA -->
+    <div class="staff-content-wrapper">
 
+        <div class="staff-topbar">
+            <span>Staff Administration</span>
+            <span class="staff-user-label">
+                &#9679; Staff User
+            </span>
+        </div>
+
+        <main class="staff-management-main">
+
+            <div class="staff-page-heading">
                 <div>
-                    <label for="staff-id">Staff ID (SID)</label>
-                    <input
-                        type="number"
-                        id="staff-id"
-                        name="SID"
-                        min="1"
-                        placeholder="Enter staff ID"
-                        required>
+                    <h1>Staff Management</h1>
+                    <p>
+                        Manage employee accounts, roles,
+                        and staff information.
+                    </p>
+                </div>
+                <a href="#add-staff" class="staff-primary-link">
+                    + Add Staff
+                </a>
+            </div>
+
+            <!-- SUMMARY CARDS -->
+            <section class="staff-summary-grid"
+                     aria-label="Staff overview">
+
+                <div class="staff-summary-card">
+                    <div>
+                        <p>Total Staff</p>
+                        <strong>--</strong>
+                        <small>Awaiting database connection</small>
+                    </div>
+                    <span class="staff-summary-icon">&#9787;</span>
                 </div>
 
-                <div>
-                    <label for="first-name">First Name</label>
-                    <input
-                        type="text"
-                        id="first-name"
-                        name="Fname"
-                        maxlength="255"
-                        placeholder="Enter first name"
-                        required>
+                <div class="staff-summary-card">
+                    <div>
+                        <p>Managers</p>
+                        <strong>--</strong>
+                        <small>Awaiting database connection</small>
+                    </div>
+                    <span class="staff-summary-icon">&#9733;</span>
                 </div>
 
-                <div>
-                    <label for="last-name">Last Name</label>
-                    <input
-                        type="text"
-                        id="last-name"
-                        name="Lname"
-                        maxlength="255"
-                        placeholder="Enter last name"
-                        required>
+                <div class="staff-summary-card">
+                    <div>
+                        <p>Staff Members</p>
+                        <strong>--</strong>
+                        <small>Awaiting database connection</small>
+                    </div>
+                    <span class="staff-summary-icon">&#9776;</span>
                 </div>
 
-                <div>
-                    <label for="email">Email Address</label>
-                    <input
-                        type="email"
-                        id="email"
-                        name="Email"
-                        maxlength="255"
-                        placeholder="staff@shophub.example"
-                        required>
+            </section>
+
+            <!-- STAFF DIRECTORY -->
+            <section class="staff-management-panel">
+
+                <div class="staff-panel-heading">
+                    <div>
+                        <h2>Staff Directory</h2>
+                        <p>View and manage registered employees.</p>
+                    </div>
                 </div>
 
-                <div>
-                    <label for="password">Password</label>
-                    <input
-                        type="password"
-                        id="password"
-                        name="Password"
-                        minlength="8"
-                        placeholder="Enter a password"
-                        autocomplete="new-password"
-                        required>
+                <!-- Phase 3: Search interface only.
+                     Phase 4: Connect to STAFF queries. -->
+                <form class="staff-filter-form"
+                      action="#"
+                      method="get">
+
+                    <div class="staff-search-field">
+                        <label for="staff-search">
+                            Search Employees
+                        </label>
+                        <input
+                            type="search"
+                            id="staff-search"
+                            name="search"
+                            placeholder="Search by name or email">
+                    </div>
+
+                    <div class="staff-role-field">
+                        <label for="staff-role-filter">
+                            Filter by Role
+                        </label>
+                        <select id="staff-role-filter"
+                                name="role">
+                            <option value="">All Roles</option>
+                            <option value="Manager">Manager</option>
+                            <option value="Staff">Staff</option>
+                        </select>
+                    </div>
+
+                    <button type="button"
+                            class="staff-filter-button"
+                            disabled>
+                        Search
+                    </button>
+                </form>
+
+                <div class="staff-table-container">
+                    <table class="staff-directory-table">
+                        <thead>
+                            <tr>
+                                <th>Staff ID</th>
+                                <th>First Name</th>
+                                <th>Last Name</th>
+                                <th>Email</th>
+                                <th>Role</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            <!-- Phase 4:
+                                 Populate rows using PHP
+                                 and SELECT queries from STAFF. -->
+                            <tr>
+                                <td colspan="6"
+                                    class="staff-empty-message">
+                                    Staff records will appear here
+                                    after database integration.
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
                 </div>
 
-                <div>
-                    <label for="role">Staff Role</label>
-                    <select id="role" name="Role" required>
-                        <option value="">Select a role</option>
-                        <option value="Manager">Manager</option>
-                        <option value="Staff">Staff</option>
-                    </select>
+                <p class="staff-table-note">
+                    Staff information will be retrieved
+                    from the STAFF table in Phase 4.
+                </p>
+
+            </section>
+
+            <!-- ADD STAFF FORM -->
+            <section class="staff-management-panel"
+                     id="add-staff">
+
+                <div class="staff-panel-heading">
+                    <div>
+                        <h2>Add New Staff Member</h2>
+                        <p>
+                            Enter the employee's information
+                            to create a staff account.
+                        </p>
+                    </div>
                 </div>
 
-                <button type="button" class="btn" disabled>
-                    Add Staff (Available in Phase 4)
-                </button>
-                <button type="reset">Clear Form</button>
+                <!-- Phase 3: HTML form only.
+                     Phase 4: Process with PHP and SQL.
+                     Passwords must be hashed server-side. -->
+                <form class="staff-add-form"
+                      action="#"
+                      method="post">
 
-            </form>
-        </section>
+                    <div class="staff-form-grid">
 
-        <!-- STAFF DIRECTORY -->
-        <section class="card">
-            <h3>Current Staff Members</h3>
-            <p>
-                Sample records are shown below.
-                Phase 4 will retrieve this information from
-                the STAFF database table.
-            </p>
+                        <div class="staff-form-field">
+                            <label for="new-staff-id">
+                                Staff ID (SID)
+                            </label>
+                            <input
+                                type="number"
+                                id="new-staff-id"
+                                name="SID"
+                                min="1"
+                                placeholder="Enter staff ID"
+                                required>
+                        </div>
 
-            <table>
-                <thead>
-                    <tr>
-                        <th>Staff ID</th>
-                        <th>First Name</th>
-                        <th>Last Name</th>
-                        <th>Email</th>
-                        <th>Role</th>
-                        <th>Actions</th>
-                    </tr>
-                </thead>
+                        <div class="staff-form-field">
+                            <label for="new-staff-role">
+                                Staff Role
+                            </label>
+                            <select id="new-staff-role"
+                                    name="Role"
+                                    required>
+                                <option value="">
+                                    Select a role
+                                </option>
+                                <option value="Manager">
+                                    Manager
+                                </option>
+                                <option value="Staff">
+                                    Staff
+                                </option>
+                            </select>
+                        </div>
 
-                <tbody>
-                    <tr>
-                        <td>1</td>
-                        <td>Avery</td>
-                        <td>Patel</td>
-                        <td>avery.patel@shophub.example</td>
-                        <td>Manager</td>
-                        <td>
-                            <button type="button" disabled>Edit</button>
-                            <button type="button" disabled>Delete</button>
-                        </td>
-                    </tr>
+                        <div class="staff-form-field">
+                            <label for="new-staff-first">
+                                First Name
+                            </label>
+                            <input
+                                type="text"
+                                id="new-staff-first"
+                                name="Fname"
+                                maxlength="255"
+                                placeholder="Enter first name"
+                                required>
+                        </div>
 
-                    <tr>
-                        <td>2</td>
-                        <td>Jordan</td>
-                        <td>Kim</td>
-                        <td>jordan.kim@shophub.example</td>
-                        <td>Staff</td>
-                        <td>
-                            <button type="button" disabled>Edit</button>
-                            <button type="button" disabled>Delete</button>
-                        </td>
-                    </tr>
+                        <div class="staff-form-field">
+                            <label for="new-staff-last">
+                                Last Name
+                            </label>
+                            <input
+                                type="text"
+                                id="new-staff-last"
+                                name="Lname"
+                                maxlength="255"
+                                placeholder="Enter last name"
+                                required>
+                        </div>
 
-                    <tr>
-                        <td>3</td>
-                        <td>Taylor</td>
-                        <td>Reed</td>
-                        <td>taylor.reed@shophub.example</td>
-                        <td>Staff</td>
-                        <td>
-                            <button type="button" disabled>Edit</button>
-                            <button type="button" disabled>Delete</button>
-                        </td>
-                    </tr>
+                        <div class="staff-form-field staff-form-wide">
+                            <label for="new-staff-email">
+                                Email Address
+                            </label>
+                            <input
+                                type="email"
+                                id="new-staff-email"
+                                name="Email"
+                                maxlength="255"
+                                placeholder="employee@shophub.example"
+                                required>
+                        </div>
 
-                    <tr>
-                        <td>4</td>
-                        <td>Morgan</td>
-                        <td>Lee</td>
-                        <td>morgan.lee@shophub.example</td>
-                        <td>Manager</td>
-                        <td>
-                            <button type="button" disabled>Edit</button>
-                            <button type="button" disabled>Delete</button>
-                        </td>
-                    </tr>
+                        <div class="staff-form-field staff-form-wide">
+                            <label for="new-staff-password">
+                                Password
+                            </label>
+                            <input
+                                type="password"
+                                id="new-staff-password"
+                                name="Password"
+                                minlength="8"
+                                placeholder="Enter a password"
+                                autocomplete="new-password"
+                                required>
+                        </div>
 
-                    <tr>
-                        <td>5</td>
-                        <td>Riley</td>
-                        <td>Nguyen</td>
-                        <td>riley.nguyen@shophub.example</td>
-                        <td>Staff</td>
-                        <td>
-                            <button type="button" disabled>Edit</button>
-                            <button type="button" disabled>Delete</button>
-                        </td>
-                    </tr>
+                    </div>
 
-                    <tr>
-                        <td>6</td>
-                        <td>Casey</td>
-                        <td>Brooks</td>
-                        <td>casey.brooks@shophub.example</td>
-                        <td>Staff</td>
-                        <td>
-                            <button type="button" disabled>Edit</button>
-                            <button type="button" disabled>Delete</button>
-                        </td>
-                    </tr>
-                </tbody>
-            </table>
-        </section>
+                    <div class="staff-form-actions">
+                        <button type="reset"
+                                class="staff-reset-button">
+                            Clear Form
+                        </button>
 
-        <!-- STAFF SEARCH -->
-        <section class="card">
-            <h3>Search Staff</h3>
+                        <button type="button"
+                                class="staff-save-button"
+                                disabled>
+                            + Add Staff
+                        </button>
+                    </div>
 
-            <form id="staff-search-form" action="#" method="get">
-                <label for="search-email">Search by Email</label>
-                <input
-                    type="email"
-                    id="search-email"
-                    name="search_email"
-                    placeholder="Enter staff email">
+                    <p class="staff-form-note">
+                        Staff creation will be enabled
+                        when PHP and database connectivity
+                        are implemented in Phase 4.
+                    </p>
 
-                <button type="button" class="btn" disabled>
-                    Search (Available in Phase 4)
-                </button>
-            </form>
+                </form>
+            </section>
 
-            <p>
-                Search results will be displayed here after
-                database queries are implemented in Phase 4.
-            </p>
-        </section>
+        </main>
 
-    </main>
+        <footer class="staff-management-footer">
+            &copy; 2026 ShopHub. Staff Administration.
+        </footer>
 
-    <footer>
-        <p>&copy; 2026 ShopHub. Staff Management.</p>
-    </footer>
+    </div>
+</div>
 
 </body>
 </html>

@@ -7,39 +7,70 @@
     <title>Staff Login | ShopHub</title>
     <link rel="stylesheet" href="css/style.css">
 </head>
-<body>
 
-    <header>
-        <h1>ShopHub</h1>
-        <nav>
+<body class="staff-login-page">
+
+    <!-- ShopHub Header -->
+    <header class="staff-login-header">
+        <a href="index.php" class="staff-login-brand">
+            <span class="staff-login-brand-icon" aria-hidden="true">
+                &#128717;
+            </span>
+            <span>ShopHub</span>
+        </a>
+
+        <nav class="staff-login-nav">
             <a href="index.php">Home</a>
             <a href="products.html">Products</a>
-            <a href="staff-login.html">Staff Login</a>
+            <a href="staff-login.html" class="active">
+                Staff Login
+            </a>
         </nav>
     </header>
 
-    <main>
-        <section class="card">
-            <h2>Staff Login</h2>
-            <p>Enter your staff credentials to access the dashboard.</p>
+    <!-- Login Content -->
+    <main class="staff-login-main">
 
-            <!-- Phase 3: HTML form only.
-                 Phase 4: Connect to PHP authentication. -->
-            <form id="staff-login-form" action="#" method="get">
+        <section class="staff-login-card">
 
-                <div>
-                    <label for="staff-email">Email Address</label>
+            <div class="staff-login-card-header">
+                <div class="staff-login-icon" aria-hidden="true">
+                    &#128274;
+                </div>
+
+                <h1>Staff Portal</h1>
+                <p>
+                    Welcome back! Sign in to access
+                    your ShopHub dashboard.
+                </p>
+            </div>
+
+            <!-- Phase 3: Interface only.
+                 Authentication will be added in Phase 4. -->
+            <form class="staff-login-form"
+                  id="staff-login-form"
+                  action="#"
+                  method="post">
+
+                <div class="staff-login-field">
+                    <label for="staff-email">
+                        Email Address
+                    </label>
+
                     <input
                         type="email"
                         id="staff-email"
                         name="email"
-                        placeholder="staff@shophub.example"
+                        placeholder="Enter your staff email"
                         autocomplete="username"
                         required>
                 </div>
 
-                <div>
-                    <label for="staff-password">Password</label>
+                <div class="staff-login-field">
+                    <label for="staff-password">
+                        Password
+                    </label>
+
                     <input
                         type="password"
                         id="staff-password"
@@ -49,30 +80,41 @@
                         required>
                 </div>
 
-                <!-- Disabled until backend authentication exists.
-                     Do not submit passwords through a GET request. -->
-                <button type="button" class="btn" disabled>
-                    Log In (Available in Phase 4)
+                <button
+                    type="button"
+                    class="staff-login-button"
+                    disabled>
+                    Sign In
                 </button>
 
+                <p class="staff-login-notice">
+                    Login authentication will be
+                    available in Phase 4.
+                </p>
+
             </form>
+
+            <div class="staff-login-card-footer">
+                <p>
+                    Authorized ShopHub staff members only.
+                </p>
+            </div>
+
         </section>
 
-        <section class="card">
-            <h3>Staff Access</h3>
-            <p>
-                Authorized staff will be able to manage inventory,
-                review customer orders, and access store reports.
-            </p>
-            <p>
-                Authentication and access control will be
-                implemented during Phase 4.
-            </p>
-        </section>
+        <p class="staff-login-back">
+            <a href="index.php">
+                &larr; Return to ShopHub Store
+            </a>
+        </p>
+
     </main>
 
-    <footer>
-        <p>&copy; 2026 ShopHub. Staff Portal.</p>
+    <!-- Footer -->
+    <footer class="staff-login-footer">
+        <p>
+            &copy; 2026 ShopHub. All rights reserved.
+        </p>
     </footer>
 
 </body>
