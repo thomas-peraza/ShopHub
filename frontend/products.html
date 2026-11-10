@@ -21,9 +21,97 @@
     <main>
         <h2>Products</h2>
 
-        <!-- Assigned team member:
-             Add product browsing, search, filters,
-             and query-result placeholders here. -->
+        <!-- Search and filter form.
+             Phase 4: PHP will read these values and query the
+             PRODUCT and CATEGORY tables. -->
+        <form action="#" method="get">
+            <label for="keyword">Search</label>
+            <input type="search" id="keyword" name="keyword"
+                   maxlength="100" placeholder="Product name, e.g. jeans">
+
+            <label for="category">Category</label>
+            <!-- Phase 4: options will be loaded from the CATEGORY table -->
+            <select id="category" name="category">
+                <option value="">All categories</option>
+                <option value="1">T-Shirts</option>
+                <option value="2">Hoodies</option>
+                <option value="3">Jeans</option>
+                <option value="4">Jackets</option>
+                <option value="5">Accessories</option>
+            </select>
+
+            <label for="min_price">Minimum price ($)</label>
+            <input type="number" id="min_price" name="min_price"
+                   min="0" step="0.01" placeholder="0.00">
+
+            <label for="max_price">Maximum price ($)</label>
+            <input type="number" id="max_price" name="max_price"
+                   min="0" step="0.01" placeholder="100.00">
+
+            <label for="sort">Sort by</label>
+            <select id="sort" name="sort">
+                <option value="name">Name (A to Z)</option>
+                <option value="price_asc">Price (low to high)</option>
+                <option value="price_desc">Price (high to low)</option>
+            </select>
+
+            <button type="submit">Search</button>
+            <button type="reset">Clear</button>
+        </form>
+
+        <section class="card">
+            <h3>Results</h3>
+            <p>
+                Only active products are shown. The products below are
+                examples; in Phase 4 they will be filled from the PRODUCT
+                and CATEGORY tables using the search above.
+            </p>
+
+            <!-- Query-result placeholder: one product card per row -->
+            <div class="product-grid">
+                <div class="product-card">
+                    <h3>Classic Crew Tee</h3>
+                    <p>T-Shirts</p>
+                    <p class="price">$19.99</p>
+                    <a href="product-detail.html?pid=1" class="btn">View Details</a>
+                </div>
+
+                <div class="product-card">
+                    <h3>Relaxed Graphic Tee</h3>
+                    <p>T-Shirts</p>
+                    <p class="price">$24.99</p>
+                    <a href="product-detail.html?pid=2" class="btn">View Details</a>
+                </div>
+
+                <div class="product-card">
+                    <h3>Everyday Hoodie</h3>
+                    <p>Hoodies</p>
+                    <p class="price">$49.99</p>
+                    <a href="product-detail.html?pid=5" class="btn">View Details</a>
+                </div>
+
+                <div class="product-card">
+                    <h3>Slim Fit Jeans</h3>
+                    <p>Jeans</p>
+                    <p class="price">$64.00</p>
+                    <a href="product-detail.html?pid=8" class="btn">View Details</a>
+                </div>
+
+                <div class="product-card">
+                    <h3>Denim Jacket</h3>
+                    <p>Jackets</p>
+                    <p class="price">$79.99</p>
+                    <a href="product-detail.html?pid=11" class="btn">View Details</a>
+                </div>
+
+                <div class="product-card">
+                    <h3>Baseball Cap</h3>
+                    <p>Accessories</p>
+                    <p class="price">$18.50</p>
+                    <a href="product-detail.html?pid=15" class="btn">View Details</a>
+                </div>
+            </div>
+        </section>
     </main>
 
     <footer>
