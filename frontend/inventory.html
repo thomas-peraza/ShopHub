@@ -1,37 +1,185 @@
-
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Inventory | ShopHub Staff</title>
-    <link rel="stylesheet" href="css/style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Inventory | ShopHub</title>
+  <link rel="stylesheet" href="css/style.css">
 </head>
-<body>
 
-    <header>
-        <h1>ShopHub Staff</h1>
+<body class="taskb-admin">
 
-        <nav aria-label="Staff navigation">
-            <a href="inventory.html">Inventory</a>
-            <a href="orders.html">Orders</a>
-            <a href="reports.html">Reports</a>
-        </nav>
-    </header>
+  <div class="taskb-admin-layout">
+    <aside class="taskb-sidebar">
+      <a class="taskb-sidebar-brand" href="staff-dashboard.html">
+        <img src="images/ShopHubLogo-White.png" alt="" class="shophub-brand-icon">
+        <span>ShopHub</span>
+      </a>
 
-    <main>
-        <h2>Inventory Management</h2>
+      <nav aria-label="Staff navigation">
+        <a href="staff-dashboard.html">Dashboard</a>
+        <a href="staff-products.html">Products</a>
+        <a href="inventory.html" class="active" aria-current="page">Inventory</a>
+        <a href="orders.html">Orders</a>
+        <a href="staff-management.html">Manage Staff</a>
+        <a href="reports.html">Reports</a>
+      </nav>
 
-        <!-- TODO: Assigned team member
-             Add product inventory table, add/edit
-             product forms, variant stock adjustments,
-             and product removal controls.
-        -->
-    </main>
+      <div class="taskb-sidebar-bottom">
+        <a href="staff-login.html">⇥ Sign Out</a>
+      </div>
+    </aside>
 
-    <footer>
-        <p>ShopHub — Staff Dashboard</p>
-    </footer>
+    <div class="taskb-admin-content">
+      <header class="taskb-topbar">
+        <span>Staff Administration</span>
+        <strong>Staff User</strong>
+      </header>
 
+      <main class="taskb-admin-main">
+        <div class="taskb-page-title">
+          <h1>Inventory</h1>
+          <p>View and manage product stock levels.</p>
+        </div>
+
+        <section class="taskb-metrics">
+          <article>
+            <small>Total Stock</small>
+            <strong>—</strong>
+            <span>From PRODUCT_VARIANT</span>
+          </article>
+
+          <article>
+            <small>In Stock</small>
+            <strong>—</strong>
+            <span>Calculated in Phase 4</span>
+          </article>
+
+          <article>
+            <small>Low Stock</small>
+            <strong>—</strong>
+            <span>Calculated in Phase 4</span>
+          </article>
+
+          <article>
+            <small>Out of Stock</small>
+            <strong>—</strong>
+            <span>Calculated in Phase 4</span>
+          </article>
+        </section>
+
+        <section class="taskb-panel">
+          <h2>Inventory Directory</h2>
+
+          <!-- Phase 4: Query PRODUCT, PRODUCT_VARIANT,
+             and CATEGORY using these filters. -->
+          <form class="taskb-filter-grid" action="#" method="get">
+            <div>
+              <label for="inventory-search">Search Inventory</label>
+              <input id="inventory-search" name="keyword" type="search" placeholder="Product name or ID">
+            </div>
+
+            <div>
+              <label for="inventory-category">Category</label>
+              <select id="inventory-category" name="CategoryID">
+                <option value="">All Categories</option>
+                <option value="1">T-Shirts</option>
+                <option value="2">Hoodies</option>
+                <option value="3">Jeans</option>
+                <option value="4">Jackets</option>
+                <option value="5">Accessories</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="stock-status">Stock Status</label>
+              <select id="stock-status" name="stock_status">
+                <option value="">All Stock Statuses</option>
+                <option>In Stock</option>
+                <option>Low Stock</option>
+                <option>Out of Stock</option>
+              </select>
+            </div>
+
+            <div class="taskb-form-actions">
+              <button type="button" disabled>Search</button>
+              <button type="reset" class="taskb-secondary">Clear</button>
+            </div>
+          </form>
+
+          <div class="taskb-table-wrap">
+            <table class="taskb-table">
+              <thead>
+                <tr>
+                  <th>Variant ID</th>
+                  <th>Product</th>
+                  <th>Category</th>
+                  <th>Size</th>
+                  <th>Color</th>
+                  <th>Stock Qty</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td colspan="8" class="taskb-empty">
+                    Inventory records will appear here after
+                    database integration in Phase 4.
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="taskb-panel" id="update-stock">
+          <h2>Update Inventory</h2>
+          <p class="taskb-muted">
+            Stock changes will be recorded in INVENTORY_UPDATE
+            during Phase 4.
+          </p>
+
+          <form class="taskb-plain-form" action="#" method="post">
+            <div class="taskb-two-col">
+              <div>
+                <label for="vid">Product Variant ID (VID)</label>
+                <input id="vid" name="VID" type="number" min="1" required>
+              </div>
+
+              <div>
+                <label for="sid">Staff ID (SID)</label>
+                <input id="sid" name="SID" type="number" min="1" required>
+              </div>
+
+              <div>
+                <label for="quantity-change">Quantity Change</label>
+                <input id="quantity-change" name="QuantityChange" type="number" placeholder="Example: -5 or 10"
+                  required>
+              </div>
+
+              <div>
+                <label for="update-datetime">Update Date &amp; Time</label>
+                <input id="update-datetime" name="UpdateDateTime" type="datetime-local" required>
+              </div>
+            </div>
+
+            <div class="taskb-button-row">
+              <button type="button" disabled>Update Stock</button>
+              <button type="reset" class="taskb-secondary">
+                Clear Form
+              </button>
+            </div>
+          </form>
+        </section>
+      </main>
+
+      <footer class="taskb-footer">
+        &copy; 2026 ShopHub Staff Administration.
+      </footer>
+    </div>
+  </div>
 </body>
+
 </html>

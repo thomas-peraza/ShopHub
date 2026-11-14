@@ -1,37 +1,158 @@
-
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Reports | ShopHub Staff</title>
-    <link rel="stylesheet" href="css/style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reports | ShopHub</title>
+  <link rel="stylesheet" href="css/style.css">
 </head>
-<body>
 
-    <header>
-        <h1>ShopHub Staff</h1>
+<body class="taskb-admin">
 
-        <nav aria-label="Staff navigation">
-            <a href="inventory.html">Inventory</a>
-            <a href="orders.html">Orders</a>
-            <a href="reports.html">Reports</a>
-        </nav>
-    </header>
+  <div class="taskb-admin-layout">
+    <aside class="taskb-sidebar">
+      <a class="taskb-sidebar-brand" href="staff-dashboard.html">
+        <img src="images/ShopHubLogo-White.png" alt="" class="shophub-brand-icon">
+        <span>ShopHub</span>
+      </a>
 
-    <main>
-        <h2>Reports & Analytics</h2>
+      <nav aria-label="Staff navigation">
+        <a href="staff-dashboard.html">Dashboard</a>
+        <a href="staff-products.html">Products</a>
+        <a href="inventory.html">Inventory</a>
+        <a href="orders.html">Orders</a>
+        <a href="staff-management.html">Manage Staff</a>
+        <a href="reports.html" class="active" aria-current="page">Reports</a>
+      </nav>
 
-        <!-- TODO: Assigned team member
-             Add low-stock report, stock threshold
-             form, sales summary, order reports,
-             and query-result display areas.
-        -->
-    </main>
+      <div class="taskb-sidebar-bottom">
+        <a href="staff-login.html">⇥ Sign Out</a>
+      </div>
+    </aside>
 
-    <footer>
-        <p>ShopHub — Staff Dashboard</p>
-    </footer>
+    <div class="taskb-admin-content">
+      <header class="taskb-topbar">
+        <span>Staff Administration</span>
+        <strong>Staff User</strong>
+      </header>
 
+      <main class="taskb-admin-main">
+        <div class="taskb-page-title">
+          <h1>Reports</h1>
+          <p>Analyze store activity, sales, and inventory.</p>
+        </div>
+
+        <section class="taskb-metrics">
+          <article>
+            <small>Total Orders</small>
+            <strong>—</strong>
+            <span>From ORDER</span>
+          </article>
+
+          <article>
+            <small>Total Products</small>
+            <strong>—</strong>
+            <span>From PRODUCT</span>
+          </article>
+
+          <article>
+            <small>Total Customers</small>
+            <strong>—</strong>
+            <span>From CUSTOMER</span>
+          </article>
+
+          <article>
+            <small>Low Stock Items</small>
+            <strong>—</strong>
+            <span>From PRODUCT_VARIANT</span>
+          </article>
+        </section>
+
+        <section class="taskb-panel">
+          <h2>Generate Report</h2>
+          <p class="taskb-muted">
+            Select a report type and date range.
+            Database queries will be added in Phase 4.
+          </p>
+
+          <form class="taskb-filter-grid" action="#" method="get">
+            <div>
+              <label for="report-type">Report Type</label>
+              <select id="report-type" name="report_type">
+                <option value="orders">Orders by Status</option>
+                <option value="sales">Sales Summary</option>
+                <option value="inventory">Inventory Levels</option>
+                <option value="products">Products by Category</option>
+                <option value="customers">Customer Orders</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="date-start">Start Date</label>
+              <input id="date-start" name="date_start" type="date">
+            </div>
+
+            <div>
+              <label for="date-end">End Date</label>
+              <input id="date-end" name="date_end" type="date">
+            </div>
+
+            <div class="taskb-form-actions">
+              <button type="button" disabled>Generate Report</button>
+              <button type="reset" class="taskb-secondary">Clear</button>
+            </div>
+          </form>
+        </section>
+
+        <div class="taskb-report-grid">
+          <section class="taskb-panel">
+            <h2>Orders Over Time</h2>
+            <div class="taskb-chart-placeholder">
+              Orders Chart Placeholder
+              <small>Chart data will come from ORDER.</small>
+            </div>
+          </section>
+
+          <section class="taskb-panel">
+            <h2>Order Status Breakdown</h2>
+            <div class="taskb-chart-placeholder">
+              Status Chart Placeholder
+              <small>Grouped ORDER status results.</small>
+            </div>
+          </section>
+        </div>
+
+        <section class="taskb-panel">
+          <h2>Report Results</h2>
+          <div class="taskb-table-wrap">
+            <table class="taskb-table">
+              <thead>
+                <tr>
+                  <th>Report Item</th>
+                  <th>Period</th>
+                  <th>Count</th>
+                  <th>Amount</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td colspan="4" class="taskb-empty">
+                    Results of the selected report query will
+                    appear here in Phase 4.
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+
+      <footer class="taskb-footer">
+        &copy; 2026 ShopHub Staff Administration.
+      </footer>
+    </div>
+  </div>
 </body>
+
 </html>

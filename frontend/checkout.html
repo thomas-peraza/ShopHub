@@ -1,36 +1,114 @@
-
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Checkout | ShopHub</title>
-    <link rel="stylesheet" href="css/style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Checkout | ShopHub</title>
+  <link rel="stylesheet" href="css/style.css">
 </head>
-<body>
 
-    <header>
-        <h1>ShopHub</h1>
+<body class="taskb-store">
 
-        <nav aria-label="Customer navigation">
-            <a href="products.html">Products</a>
-            <a href="checkout.html">Shopping Bag</a>
-        </nav>
-    </header>
+  <header class="shop-header">
+    <a class="shop-brand" href="index.php">
+      <img src="images/ShopHub Logo.png" alt="" class="shophub-brand-icon">
+      <span>ShopHub</span>
+    </a>
+    <nav aria-label="Customer navigation">
+      <a href="index.php">Home</a>
+      <a href="products.html">Products</a>
+      <a href="checkout.html" aria-current="page">Shopping Bag</a>
+      <a href="staff-login.html">Staff Login</a>
+    </nav>
+  </header>
 
-    <main>
-        <h2>Shopping Bag & Checkout</h2>
+  <main class="taskb-store-main">
+    <div class="taskb-page-title">
+      <h1>Secure Checkout</h1>
+      <p>Review your order and enter your delivery information.</p>
+    </div>
 
-        <!-- TODO: Assigned team member
-             Add shopping bag summary, item quantities,
-             total price, customer information form,
-             and Place Order button.
-        -->
-    </main>
+    <div class="taskb-checkout-grid">
 
-    <footer>
-        <p>ShopHub</p>
-    </footer>
+      <section class="taskb-panel">
+        <h2>Customer &amp; Shipping Information</h2>
 
+        <!-- CUSTOMER: Fname, Lname, Email, Address.
+           Phase 4: Create CUSTOMER and ORDER records. -->
+        <form class="taskb-plain-form" action="#" method="post">
+
+          <div class="taskb-two-col">
+            <div>
+              <label for="fname">First Name</label>
+              <input id="fname" name="Fname" type="text" autocomplete="given-name" required>
+            </div>
+
+            <div>
+              <label for="lname">Last Name</label>
+              <input id="lname" name="Lname" type="text" autocomplete="family-name" required>
+            </div>
+          </div>
+
+          <label for="email">Email Address</label>
+          <input id="email" name="Email" type="email" autocomplete="email" required>
+
+          <label for="address">Shipping Address</label>
+          <textarea id="address" name="Address" rows="3" placeholder="Street, City, State, ZIP" required></textarea>
+
+          <label for="delivery">Delivery Preference</label>
+          <select id="delivery" name="delivery">
+            <option value="standard">Standard Delivery</option>
+            <option value="express">Express Delivery</option>
+          </select>
+
+          <div class="taskb-button-row">
+            <button type="button" disabled>Place Order</button>
+            <button type="reset" class="taskb-secondary">
+              Clear Form
+            </button>
+          </div>
+
+          <p class="taskb-muted">
+            Payment processing and order creation will be
+            implemented in Phase 4.
+          </p>
+        </form>
+      </section>
+
+      <aside class="taskb-panel">
+        <h2>Order Summary</h2>
+
+        <div class="taskb-order-placeholder">
+          Shopping bag items will appear here after cart integration.
+        </div>
+
+        <div class="taskb-summary-row">
+          <span>Subtotal</span>
+          <strong>—</strong>
+        </div>
+
+        <div class="taskb-summary-row">
+          <span>Shipping</span>
+          <strong>—</strong>
+        </div>
+
+        <div class="taskb-summary-row">
+          <span>Estimated Total</span>
+          <strong>—</strong>
+        </div>
+
+        <a href="products.html" class="taskb-outline-link taskb-block">
+          Continue Shopping
+        </a>
+      </aside>
+
+    </div>
+  </main>
+
+  <footer class="taskb-footer">
+    &copy; 2026 ShopHub. Database integration planned for Phase 4.
+  </footer>
 </body>
+
 </html>

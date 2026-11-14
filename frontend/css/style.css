@@ -1070,3 +1070,828 @@ footer {
         padding: 18px;
     }
 }
+
+
+/* ==========================================
+   STOREFRONT AND ADMIN INTERFACES
+   ========================================== */
+
+.taskb-store,
+.taskb-admin {
+    margin: 0;
+    background: #f8f9fa;
+    color: #171717;
+    font-family: Arial, Helvetica, sans-serif;
+    line-height: 1.5;
+}
+
+.taskb-store *,
+.taskb-admin * {
+    box-sizing: border-box;
+}
+
+.taskb-store a,
+.taskb-admin a {
+    text-decoration: none;
+}
+
+/* CUSTOMER STOREFRONT HEADER */
+
+.taskb-store .shop-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 18px 5%;
+    background: white;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.taskb-store .shop-brand {
+    color: #111;
+    font-size: 27px;
+    font-weight: 800;
+}
+
+.taskb-store .shop-header nav {
+    display: flex;
+    gap: 30px;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+.taskb-store .shop-header nav a {
+    color: #222;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.taskb-store .shop-header nav a:hover,
+.taskb-store .shop-header nav a[aria-current] {
+    color: #006b35;
+}
+
+/* SHARED MAIN CONTENT */
+
+.taskb-store .taskb-store-main {
+    width: min(1240px, 94%);
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 32px 0 60px;
+}
+
+.taskb-page-title {
+    margin-bottom: 25px;
+}
+
+.taskb-page-title h1 {
+    font-size: 32px;
+    font-weight: 800;
+    margin: 0 0 5px;
+    color: #111;
+}
+
+.taskb-page-title p,
+.taskb-muted {
+    color: #6b7280;
+    font-size: 14px;
+    margin: 5px 0 16px;
+}
+
+.taskb-panel {
+    background: #fff;
+    border: 1px solid #e5e7eb;
+    border-radius: 13px;
+    padding: 24px;
+    margin-bottom: 24px;
+    box-shadow: 0 2px 8px rgba(0,0,0,.025);
+}
+
+.taskb-panel h2 {
+    font-size: 21px;
+    font-weight: 800;
+    margin: 0 0 18px;
+}
+
+/* FORMS */
+
+.taskb-store .taskb-filter-grid,
+.taskb-admin .taskb-filter-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    align-items: end;
+    margin: 0;
+    padding: 0;
+    background: transparent;
+    border: 0;
+}
+
+.taskb-store .taskb-plain-form,
+.taskb-admin .taskb-plain-form {
+    padding: 0;
+    margin: 0;
+    background: transparent;
+    border: 0;
+}
+
+.taskb-store label,
+.taskb-admin label {
+    display: block;
+    margin: 0 0 7px;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.taskb-store input,
+.taskb-store select,
+.taskb-store textarea,
+.taskb-admin input,
+.taskb-admin select,
+.taskb-admin textarea {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    padding: 12px 14px;
+    margin: 0 0 15px;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    background: white;
+    color: #222;
+    font: inherit;
+    font-size: 14px;
+}
+
+.taskb-store input:focus,
+.taskb-store select:focus,
+.taskb-store textarea:focus,
+.taskb-admin input:focus,
+.taskb-admin select:focus,
+.taskb-admin textarea:focus {
+    outline: 2px solid #006b35;
+    outline-offset: 1px;
+}
+
+.taskb-store button,
+.taskb-admin button,
+.taskb-primary {
+    display: inline-block;
+    padding: 12px 20px;
+    border: 0;
+    border-radius: 8px;
+    background: #006b35;
+    color: white;
+    font-size: 14px;
+    font-weight: 700;
+    text-align: center;
+    cursor: pointer;
+}
+
+.taskb-store button:disabled,
+.taskb-admin button:disabled {
+    opacity: .68;
+    cursor: not-allowed;
+}
+
+.taskb-store .taskb-secondary,
+.taskb-admin .taskb-secondary {
+    background: #fff;
+    color: #333;
+    border: 1px solid #d1d5db;
+}
+
+.taskb-form-actions,
+.taskb-button-row {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.taskb-outline-link {
+    display: inline-block;
+    padding: 11px 18px;
+    border: 1px solid #006b35;
+    border-radius: 8px;
+    color: #006b35;
+    font-weight: 700;
+    text-align: center;
+}
+
+.taskb-block {
+    display: block;
+    width: 100%;
+}
+
+.taskb-two-col {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+/* PRODUCT LISTING */
+
+.taskb-section-heading {
+    margin: 28px 0 18px;
+}
+
+.taskb-section-heading h2 {
+    font-size: 26px;
+    margin: 0;
+}
+
+.taskb-section-heading p {
+    color: #6b7280;
+    font-size: 14px;
+}
+
+.taskb-product-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.taskb-product-card {
+    overflow: hidden;
+    background: white;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+}
+
+.taskb-image-placeholder,
+.taskb-large-placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 10px;
+    background: linear-gradient(135deg, #f0f1ef, #e5e8e5);
+    color: #7b827e;
+    font-size: 14px;
+    text-align: center;
+}
+
+.taskb-product-card .taskb-image-placeholder {
+    height: 220px;
+}
+
+.taskb-product-info {
+    padding: 18px;
+}
+
+.taskb-product-info small {
+    color: #6b7280;
+}
+
+.taskb-product-info h3 {
+    font-size: 17px;
+    margin: 5px 0;
+}
+
+.taskb-product-info strong {
+    display: block;
+    margin-bottom: 14px;
+    font-size: 18px;
+}
+
+.taskb-product-info .taskb-primary {
+    color: white;
+}
+
+/* PRODUCT DETAILS */
+
+.taskb-breadcrumb {
+    color: #6b7280;
+    font-size: 13px;
+    margin-bottom: 22px;
+}
+
+.taskb-breadcrumb a {
+    color: #006b35;
+}
+
+.taskb-detail-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 35px;
+    margin-bottom: 35px;
+}
+
+.taskb-large-placeholder {
+    min-height: 430px;
+    border-radius: 12px;
+}
+
+.taskb-large-placeholder small {
+    font-size: 12px;
+}
+
+.taskb-thumbnails {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin-top: 14px;
+}
+
+.taskb-thumbnails div {
+    background: #e9ece9;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 25px 5px;
+    text-align: center;
+    color: #7b827e;
+    font-size: 12px;
+}
+
+.taskb-eyebrow {
+    color: #006b35;
+    font-weight: 800;
+    font-size: 12px;
+}
+
+.taskb-detail-info h1 {
+    font-size: 34px;
+    margin: 10px 0;
+}
+
+.taskb-rating {
+    color: #f59e0b;
+}
+
+.taskb-rating span {
+    color: #6b7280;
+    font-size: 13px;
+}
+
+.taskb-detail-price {
+    font-size: 32px;
+    font-weight: 800;
+    margin: 12px 0;
+}
+
+.taskb-benefits {
+    margin-top: 25px;
+    padding: 18px 0;
+    border-top: 1px solid #e5e7eb;
+    color: #006b35;
+    font-weight: 600;
+    font-size: 13px;
+}
+
+.taskb-related-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+}
+
+.taskb-related-grid .taskb-image-placeholder {
+    height: 160px;
+    border-radius: 9px;
+}
+
+/* CHECKOUT */
+
+.taskb-checkout-grid {
+    display: grid;
+    grid-template-columns: 1.6fr 1fr;
+    gap: 24px;
+    align-items: start;
+}
+
+.taskb-order-placeholder {
+    background: #f3f5f3;
+    border: 1px dashed #cbd5ce;
+    border-radius: 10px;
+    padding: 35px 20px;
+    text-align: center;
+    color: #6b7280;
+    font-size: 14px;
+    margin-bottom: 20px;
+}
+
+.taskb-summary-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 14px 0;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.taskb-checkout-grid .taskb-outline-link {
+    margin-top: 20px;
+}
+
+/* STAFF SIDEBAR */
+
+.taskb-admin-layout {
+    display: flex;
+    min-height: 100vh;
+}
+
+.taskb-sidebar {
+    width: 235px;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    padding: 26px 14px;
+    background: linear-gradient(180deg, #003d25, #002f1d);
+    color: white;
+}
+
+.taskb-sidebar-brand {
+    padding: 0 12px 32px;
+    font-size: 25px;
+    font-weight: 800;
+    color: white;
+}
+
+.taskb-sidebar nav {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.taskb-sidebar nav a,
+.taskb-sidebar-bottom a {
+    display: block;
+    padding: 13px 16px;
+    color: #f0f7f2;
+    font-weight: 600;
+    font-size: 15px;
+    border-radius: 9px;
+}
+
+.taskb-sidebar nav a:hover,
+.taskb-sidebar-bottom a:hover {
+    background: rgba(255,255,255,.12);
+    color: white;
+}
+
+.taskb-sidebar nav a.active {
+    background: #23884c;
+    color: white;
+}
+
+.taskb-sidebar-bottom {
+    margin-top: auto;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255,255,255,.3);
+}
+
+.taskb-admin-content {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.taskb-topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    min-height: 65px;
+    padding: 0 30px;
+    background: white;
+    border-bottom: 1px solid #e5e7eb;
+    color: #6b7280;
+    font-size: 14px;
+}
+
+.taskb-topbar strong {
+    color: #222;
+}
+
+.taskb-admin .taskb-admin-main {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 30px;
+    flex: 1;
+}
+
+/* STAFF METRICS */
+
+.taskb-metrics {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+    margin-bottom: 24px;
+}
+
+.taskb-metrics article {
+    padding: 22px;
+    background: white;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+}
+
+.taskb-metrics small {
+    display: block;
+    color: #6b7280;
+    font-size: 14px;
+}
+
+.taskb-metrics strong {
+    display: block;
+    font-size: 32px;
+    margin: 5px 0;
+}
+
+.taskb-metrics span {
+    color: #006b35;
+    font-size: 12px;
+}
+
+/* TABLES AND REPORTS */
+
+.taskb-table-wrap {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.taskb-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 0;
+}
+
+.taskb-table th {
+    padding: 15px;
+    text-align: left;
+    background: #e5f2e8;
+    color: #222;
+    font-size: 13px;
+    border: 0;
+}
+
+.taskb-table td {
+    padding: 17px 15px;
+    border-bottom: 1px solid #e5e7eb;
+    font-size: 14px;
+}
+
+.taskb-table .taskb-empty {
+    padding: 40px 15px;
+    text-align: center;
+    color: #6b7280;
+}
+
+.taskb-report-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.taskb-chart-placeholder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 260px;
+    background: linear-gradient(180deg, #f7faf8, #e5f2e8);
+    border: 1px dashed #b7d4bf;
+    border-radius: 10px;
+    color: #006b35;
+    font-weight: 700;
+    text-align: center;
+}
+
+.taskb-chart-placeholder small {
+    color: #6b7280;
+    font-weight: 400;
+}
+
+.taskb-quick-actions {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.taskb-quick-actions a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 90px;
+    padding: 15px;
+    background: #e5f2e8;
+    border-radius: 10px;
+    color: #006b35;
+    font-weight: 700;
+    text-align: center;
+}
+
+.taskb-quick-actions a:hover {
+    background: #cfe8d6;
+}
+
+/* FOOTER */
+
+.taskb-footer {
+    padding: 22px;
+    text-align: center;
+    font-size: 12px;
+    color: #9ca3af;
+    background: transparent;
+    border-top: 1px solid #e5e7eb;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 1050px) {
+    .taskb-metrics {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .taskb-product-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .taskb-quick-actions {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    .taskb-store .shop-header {
+        flex-direction: column;
+    }
+
+    .taskb-detail-grid,
+    .taskb-checkout-grid,
+    .taskb-report-grid,
+    .taskb-two-col {
+        grid-template-columns: 1fr;
+    }
+
+    .taskb-store .taskb-filter-grid,
+    .taskb-admin .taskb-filter-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .taskb-admin-layout {
+        flex-direction: column;
+    }
+
+    .taskb-sidebar {
+        width: 100%;
+    }
+
+    .taskb-sidebar nav {
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
+
+    .taskb-sidebar-bottom {
+        margin-top: 20px;
+    }
+
+    .taskb-admin .taskb-admin-main {
+        padding: 20px 15px;
+    }
+
+    .taskb-quick-actions {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 520px) {
+    .taskb-product-grid,
+    .taskb-metrics {
+        grid-template-columns: 1fr;
+    }
+
+    .taskb-related-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* ==========================================
+   SHOPHUB BRANDING
+   ========================================== */
+
+.shop-brand,
+.staff-login-brand,
+.taskb-sidebar-brand,
+.staff-sidebar-brand,
+.orders-page .brand-logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* Shopping bag logo */
+.shophub-brand-icon {
+    width: 32px;
+    height: 32px;
+    object-fit: contain;
+    display: inline-block;
+    flex: 0 0 auto;
+}
+
+/* Staff sidebar logos */
+.taskb-sidebar-brand .shophub-brand-icon,
+.staff-sidebar-brand .shophub-brand-icon,
+.orders-page .brand-logo .shophub-brand-icon {
+    width: 34px;
+    height: 34px;
+}
+
+/* Staff login logo */
+.staff-login-brand .shophub-brand-icon {
+    width: 34px;
+    height: 34px;
+}
+
+/* ==========================================
+   HOMEPAGE HERO BANNER
+   ========================================== */
+
+.shophub-hero {
+    overflow: hidden;
+}
+
+.shophub-hero .taskb-page-title {
+    margin-bottom: 18px;
+}
+
+.shophub-hero-banner {
+    display: block;
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    object-position: center center;
+    border-radius: 12px;
+}
+
+.shophub-hero-actions {
+    padding-top: 20px;
+}
+
+.shophub-hero-actions > p {
+    font-size: 17px;
+    font-weight: 600;
+    margin: 0 0 16px;
+}
+
+/* ==========================================
+   RESPONSIVE STYLING
+   ========================================== */
+
+@media (max-width: 640px) {
+    .shophub-brand-icon {
+        width: 27px;
+        height: 27px;
+    }
+
+    .shophub-hero-banner {
+        height: 220px;
+    }
+}
+
+
+/* ==========================================
+   STAFF PRODUCT MANAGEMENT
+   ========================================== */
+
+.taskb-admin .taskb-admin-main .staff-page-heading {
+    margin-bottom: 25px;
+}
+
+.taskb-admin .taskb-admin-main .staff-summary-grid {
+    margin-bottom: 24px;
+}
+
+.taskb-admin .taskb-admin-main .taskb-table button {
+    padding: 8px 14px;
+    font-size: 12px;
+}
+
+.taskb-admin .taskb-admin-main .taskb-filter-grid {
+    margin-bottom: 18px;
+}
+
+.taskb-admin .taskb-admin-main .taskb-two-col {
+    margin-bottom: 15px;
+}
+
+.taskb-admin .taskb-admin-main textarea {
+    resize: vertical;
+}
+
+.taskb-admin .taskb-admin-main .taskb-form-actions {
+    margin-top: 10px;
+}
+
+@media (max-width: 768px) {
+    .taskb-admin .taskb-admin-main .staff-page-heading {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .taskb-admin .taskb-admin-main .staff-summary-grid {
+        grid-template-columns: 1fr;
+    }
+}
+

@@ -1,34 +1,158 @@
-
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Products | ShopHub</title>
-    <link rel="stylesheet" href="css/style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Products | ShopHub</title>
+  <link rel="stylesheet" href="css/style.css">
 </head>
-<body>
 
-    <header>
-        <h1>ShopHub</h1>
+<body class="taskb-store">
 
-        <nav aria-label="Customer navigation">
-            <a href="products.html">Products</a>
-            <a href="checkout.html">Shopping Bag</a>
-        </nav>
-    </header>
+  <header class="shop-header">
 
-    <main>
-        <h2>Products</h2>
+    <a class="shop-brand" href="index.php">
+      <img src="images/ShopHub Logo.png" alt="" class="shophub-brand-icon">
+      <span>ShopHub</span>
+    </a>
+    <nav aria-label="Customer navigation">
+      <a href="index.php">Home</a>
+      <a href="products.html" aria-current="page">Products</a>
+      <a href="checkout.html">Shopping Bag</a>
+      <a href="staff-login.html">Staff Login</a>
+    </nav>
+  </header>
 
-        <!-- Assigned team member:
-             Add product browsing, search, filters,
-             and query-result placeholders here. -->
-    </main>
+  <main class="taskb-store-main">
+    <div class="taskb-page-title">
+      <h1>Explore Products</h1>
+      <p>Discover something for every style, space, and need.</p>
+    </div>
 
-    <footer>
-        <p>ShopHub</p>
-    </footer>
+    <section class="taskb-panel">
+      <h2>Find Your Next Favorite</h2>
 
+      <!-- Nabie's search/filter fields preserved.
+         Phase 4: Query PRODUCT and CATEGORY. -->
+      <form class="taskb-filter-grid" action="#" method="get">
+        <div>
+          <label for="keyword">Search</label>
+          <input type="search" id="keyword" name="keyword" maxlength="100" placeholder="Search products...">
+        </div>
+
+        <div>
+          <label for="category">Category</label>
+          <select id="category" name="category">
+            <option value="">All Categories</option>
+            <option value="1">T-Shirts</option>
+            <option value="2">Hoodies</option>
+            <option value="3">Jeans</option>
+            <option value="4">Jackets</option>
+            <option value="5">Accessories</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="min_price">Minimum Price ($)</label>
+          <input type="number" id="min_price" name="min_price" min="0" step="0.01" placeholder="0.00">
+        </div>
+
+        <div>
+          <label for="max_price">Maximum Price ($)</label>
+          <input type="number" id="max_price" name="max_price" min="0" step="0.01" placeholder="100.00">
+        </div>
+
+        <div>
+          <label for="sort">Sort By</label>
+          <select id="sort" name="sort">
+            <option value="name">Name (A to Z)</option>
+            <option value="price_asc">Price (Low to High)</option>
+            <option value="price_desc">Price (High to Low)</option>
+          </select>
+        </div>
+
+        <div class="taskb-form-actions">
+          <button type="button" disabled>Search</button>
+          <button type="reset" class="taskb-secondary">Clear</button>
+        </div>
+      </form>
+    </section>
+
+    <div class="taskb-section-heading">
+      <h2>Featured Products</h2>
+      <p>Example products from Nabie's page. Images will be added later.</p>
+    </div>
+
+    <!-- Phase 4: Populate cards from PRODUCT and CATEGORY queries. -->
+    <section class="taskb-product-grid" aria-label="Product results">
+
+      <article class="taskb-product-card">
+        <div class="taskb-image-placeholder">Product Image</div>
+        <div class="taskb-product-info">
+          <small>T-Shirts</small>
+          <h3>Classic Crew Tee</h3>
+          <strong>$19.99</strong>
+          <a class="taskb-primary taskb-block" href="product-detail.html?pid=1">View Details</a>
+        </div>
+      </article>
+
+      <article class="taskb-product-card">
+        <div class="taskb-image-placeholder">Product Image</div>
+        <div class="taskb-product-info">
+          <small>T-Shirts</small>
+          <h3>Relaxed Graphic Tee</h3>
+          <strong>$24.99</strong>
+          <a class="taskb-primary taskb-block" href="product-detail.html?pid=2">View Details</a>
+        </div>
+      </article>
+
+      <article class="taskb-product-card">
+        <div class="taskb-image-placeholder">Product Image</div>
+        <div class="taskb-product-info">
+          <small>Hoodies</small>
+          <h3>Everyday Hoodie</h3>
+          <strong>$49.99</strong>
+          <a class="taskb-primary taskb-block" href="product-detail.html?pid=5">View Details</a>
+        </div>
+      </article>
+
+      <article class="taskb-product-card">
+        <div class="taskb-image-placeholder">Product Image</div>
+        <div class="taskb-product-info">
+          <small>Jeans</small>
+          <h3>Slim Fit Jeans</h3>
+          <strong>$64.00</strong>
+          <a class="taskb-primary taskb-block" href="product-detail.html?pid=8">View Details</a>
+        </div>
+      </article>
+
+      <article class="taskb-product-card">
+        <div class="taskb-image-placeholder">Product Image</div>
+        <div class="taskb-product-info">
+          <small>Jackets</small>
+          <h3>Denim Jacket</h3>
+          <strong>$79.99</strong>
+          <a class="taskb-primary taskb-block" href="product-detail.html?pid=11">View Details</a>
+        </div>
+      </article>
+
+      <article class="taskb-product-card">
+        <div class="taskb-image-placeholder">Product Image</div>
+        <div class="taskb-product-info">
+          <small>Accessories</small>
+          <h3>Baseball Cap</h3>
+          <strong>$18.50</strong>
+          <a class="taskb-primary taskb-block" href="product-detail.html?pid=15">View Details</a>
+        </div>
+      </article>
+
+    </section>
+  </main>
+
+  <footer class="taskb-footer">
+    &copy; 2026 ShopHub. Database integration planned for Phase 4.
+  </footer>
 </body>
+
 </html>
