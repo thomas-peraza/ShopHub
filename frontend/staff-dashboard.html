@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Staff Dashboard | ShopHub</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body class="taskb-admin">
+
+  <div class="taskb-admin-layout">
+    <aside class="taskb-sidebar">
+
+      <a class="taskb-sidebar-brand" href="staff-dashboard.html">
+        <img src="images/ShopHubLogo-White.png" alt="" class="shophub-brand-icon">
+        <span>ShopHub</span>
+      </a>
+
+      <nav aria-label="Staff navigation">
+        <a href="staff-dashboard.html" class="active" aria-current="page">Dashboard</a>
+        <a href="staff-products.html">Products</a>
+        <a href="inventory.html">Inventory</a>
+        <a href="orders.html">Orders</a>
+        <a href="staff-management.html">Manage Staff</a>
+        <a href="reports.html">Reports</a>
+      </nav>
+
+      <div class="taskb-sidebar-bottom">
+        <a href="staff-login.html">⇥ Sign Out</a>
+      </div>
+    </aside>
+
+    <div class="taskb-admin-content">
+      <header class="taskb-topbar">
+        <span>Staff Administration</span>
+        <strong>Staff User</strong>
+      </header>
+
+      <main class="taskb-admin-main">
+        <div class="taskb-page-title">
+          <h1>Staff Dashboard</h1>
+          <p>Manage products, orders, inventory, and customers.</p>
+        </div>
+
+        <!-- Phase 4: Populate from database aggregate queries. -->
+        <section class="taskb-metrics">
+          <article>
+            <small>Total Orders</small>
+            <strong>—</strong>
+            <span>Awaiting ORDER query</span>
+          </article>
+
+          <article>
+            <small>Total Products</small>
+            <strong>—</strong>
+            <span>Awaiting PRODUCT query</span>
+          </article>
+
+          <article>
+            <small>Total Customers</small>
+            <strong>—</strong>
+            <span>Awaiting CUSTOMER query</span>
+          </article>
+
+          <article>
+            <small>Low Stock Items</small>
+            <strong>—</strong>
+            <span>Awaiting inventory query</span>
+          </article>
+        </section>
+
+        <div class="taskb-report-grid">
+          <section class="taskb-panel">
+            <h2>Orders (Last 30 Days)</h2>
+            <div class="taskb-chart-placeholder">
+              Orders Chart Placeholder
+              <small>Database results will populate this chart.</small>
+            </div>
+          </section>
+
+          <section class="taskb-panel">
+            <h2>Recent Orders</h2>
+            <div class="taskb-table-wrap">
+              <table class="taskb-table">
+                <thead>
+                  <tr>
+                    <th>Order #</th>
+                    <th>Customer</th>
+                    <th>Date</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td colspan="4" class="taskb-empty">
+                      Recent orders will appear in Phase 4.
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+        </div>
+
+        <section class="taskb-panel">
+          <h2>Quick Actions</h2>
+          <div class="taskb-quick-actions">
+            <a href="products.html">Browse Products</a>
+            <a href="inventory.html#update-stock">Update Inventory</a>
+            <a href="orders.html">View Orders</a>
+            <a href="staff-management.html">Manage Staff</a>
+            <a href="reports.html">View Reports</a>
+          </div>
+        </section>
+      </main>
+
+      <footer class="taskb-footer">
+        &copy; 2026 ShopHub Staff Administration.
+      </footer>
+    </div>
+  </div>
+</body>
+
+</html>

@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Staff Login | ShopHub</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body class="staff-login-page">
+
+    <!-- ShopHub Header -->
+    <header class="staff-login-header">
+        <a href="index.php" class="staff-login-brand">
+
+            <img src="images/ShopHub Logo.png" alt="" class="shophub-brand-icon">
+
+            <span>ShopHub</span>
+        </a>
+
+        <nav class="staff-login-nav">
+            <a href="index.php">Home</a>
+            <a href="products.html">Products</a>
+            <a href="staff-login.html" class="active">
+                Staff Login
+            </a>
+        </nav>
+    </header>
+
+    <!-- Login Content -->
+    <main class="staff-login-main">
+
+        <section class="staff-login-card">
+
+            <div class="staff-login-card-header">
+
+                <h1>Staff Portal</h1>
+                <p>
+                    Welcome back! Sign in to access
+                    your ShopHub dashboard.
+                </p>
+            </div>
+
+            <!-- Phase 3: Interface only.
+                 Authentication will be added in Phase 4. -->
+            <form class="staff-login-form" id="staff-login-form" action="#" method="post">
+
+                <div class="staff-login-field">
+                    <label for="staff-email">
+                        Email Address
+                    </label>
+
+                    <input type="email" id="staff-email" name="email" placeholder="Enter your staff email"
+                        autocomplete="username" required>
+                </div>
+
+                <div class="staff-login-field">
+                    <label for="staff-password">
+                        Password
+                    </label>
+
+                    <input type="password" id="staff-password" name="password" placeholder="Enter your password"
+                        autocomplete="current-password" required>
+                </div>
+
+                <button type="button" class="staff-login-button" disabled>
+                    Sign In
+                </button>
+
+                <p class="staff-login-notice">
+                    Login authentication will be
+                    available in Phase 4.
+                </p>
+
+            </form>
+
+            <div class="staff-login-card-footer">
+                <p>
+                    Authorized ShopHub staff members only.
+                </p>
+            </div>
+
+        </section>
+
+        <p class="staff-login-back">
+            <a href="index.php">
+                &larr; Return to ShopHub Store
+            </a>
+        </p>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="staff-login-footer">
+        <p>
+            &copy; 2026 ShopHub. All rights reserved.
+        </p>
+    </footer>
+
+</body>
+
+</html>

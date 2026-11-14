@@ -1,36 +1,213 @@
-
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Product Details | ShopHub</title>
     <link rel="stylesheet" href="css/style.css">
 </head>
-<body>
 
-    <header>
-        <h1>ShopHub</h1>
+<body class="taskb-store">
+
+    <!-- Customer Navigation -->
+    <header class="shop-header">
+        <a class="shop-brand" href="index.php">
+            <img src="images/ShopHub Logo.png" alt="" class="shophub-brand-icon">
+            <span>ShopHub</span>
+        </a>
 
         <nav aria-label="Customer navigation">
+            <a href="index.php">Home</a>
             <a href="products.html">Products</a>
             <a href="checkout.html">Shopping Bag</a>
+            <a href="staff-login.html">Staff Login</a>
         </nav>
     </header>
 
-    <main>
-        <h2>Product Details</h2>
+    <main class="taskb-store-main">
 
-        <!-- TODO: Assigned team member
-             Add product information, size and color
-             selection, stock availability, quantity,
-             and Add to Bag form.
-        -->
+        <!-- Breadcrumb Navigation -->
+        <p class="taskb-breadcrumb">
+            <a href="index.php">Home</a>
+            &rsaquo;
+            <a href="products.html">Products</a>
+            &rsaquo;
+            Product Details
+        </p>
+
+        <div class="taskb-detail-grid">
+
+            <!-- Product Images -->
+            <section class="taskb-gallery">
+
+                <div class="taskb-large-placeholder">
+                    Classic Crew Tee Image
+                    <small>
+                        Product image will be added later.
+                    </small>
+                </div>
+
+                <div class="taskb-thumbnails">
+                    <div>Front View</div>
+                    <div>Back View</div>
+                    <div>Side View</div>
+                    <div>Detail View</div>
+                </div>
+
+            </section>
+
+            <!-- Product Information -->
+            <section class="taskb-detail-info">
+
+                <span class="taskb-eyebrow">
+                    T-SHIRTS
+                </span>
+
+                <h1>Classic Crew Tee</h1>
+
+                <p class="taskb-rating">
+                    Customer reviews will be
+                    available in a future version.
+                </p>
+
+                <p class="taskb-detail-price">
+                    $19.99
+                </p>
+
+                <p>
+                    A comfortable, classic crew-neck
+                    T-shirt designed for everyday wear.
+                    Its versatile style makes it easy
+                    to pair with jeans, jackets,
+                    and other essentials.
+                </p>
+
+                <p class="taskb-muted">
+                    Product information is currently
+                    displayed as sample data.
+                    In Phase 4, details will be retrieved
+                    from the PRODUCT table.
+                </p>
+
+                <!-- Phase 4:
+                     Retrieve available product variants
+                     from PRODUCT_VARIANT using PID. -->
+
+                <form class="taskb-plain-form" action="#" method="post">
+
+                    <label for="product-size">
+                        Select Size
+                    </label>
+
+                    <select id="product-size" name="Size" required>
+                        <option value="">
+                            Select a Size
+                        </option>
+                        <option value="S">Small</option>
+                        <option value="M">Medium</option>
+                        <option value="L">Large</option>
+                        <option value="XL">Extra Large</option>
+                    </select>
+
+                    <label for="product-color">
+                        Select Color
+                    </label>
+
+                    <select id="product-color" name="Color" required>
+                        <option value="">
+                            Select a Color
+                        </option>
+                        <option value="Black">Black</option>
+                        <option value="White">White</option>
+                        <option value="Gray">Gray</option>
+                    </select>
+
+                    <label for="quantity">
+                        Quantity
+                    </label>
+
+                    <input type="number" id="quantity" name="Quantity" min="1" value="1" required>
+
+                    <!-- Phase 4:
+                         Determine VID from selected
+                         size/color combination.
+                         Add selected variant and quantity
+                         to the customer's shopping bag. -->
+
+                    <div class="taskb-button-row">
+
+                        <button type="button" disabled>
+                            Add to Cart
+                        </button>
+
+                        <a href="checkout.html" class="taskb-outline-link">
+                            View Shopping Bag
+                        </a>
+
+                    </div>
+
+                    <p class="taskb-muted">
+                        Add to Cart functionality will
+                        be implemented in Phase 4.
+                    </p>
+
+                </form>
+
+                <div class="taskb-benefits">
+                    Fast Delivery
+                    &nbsp; | &nbsp;
+                    Secure Checkout
+                    &nbsp; | &nbsp;
+                    Easy Returns
+                </div>
+
+            </section>
+
+        </div>
+
+        <!-- Related Products -->
+        <section class="taskb-panel">
+
+            <h2>Related Products</h2>
+
+            <p class="taskb-muted">
+                Related products will be retrieved
+                from the PRODUCT and CATEGORY
+                tables in Phase 4.
+            </p>
+
+            <div class="taskb-related-grid">
+
+                <div class="taskb-image-placeholder">
+                    Relaxed Graphic Tee
+                </div>
+
+                <div class="taskb-image-placeholder">
+                    Everyday Hoodie
+                </div>
+
+                <div class="taskb-image-placeholder">
+                    Denim Jacket
+                </div>
+
+            </div>
+
+            <div class="taskb-button-row">
+                <a href="products.html" class="taskb-outline-link">
+                    Browse All Products
+                </a>
+            </div>
+
+        </section>
+
     </main>
 
-    <footer>
-        <p>ShopHub</p>
+    <footer class="taskb-footer">
+        &copy; 2026 ShopHub.
+        Database integration planned for Phase 4.
     </footer>
 
 </body>
+
 </html>
