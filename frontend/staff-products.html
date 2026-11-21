@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Staff Products | ShopHub</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body class="taskb-admin">
+
+    <div class="taskb-admin-layout">
+
+        <!-- STAFF SIDEBAR -->
+        <aside class="taskb-sidebar">
+
+            <a href="staff-dashboard.html" class="taskb-sidebar-brand">
+                <img src="images/ShopHubLogo-White.png" alt="" class="shophub-brand-icon">
+                <span>ShopHub</span>
+            </a>
+
+            <nav aria-label="Staff navigation">
+                <a href="staff-dashboard.html">
+                    Dashboard
+                </a>
+
+                <a href="staff-products.html" class="active" aria-current="page">
+                    Products
+                </a>
+
+                <a href="inventory.html">
+                    Inventory
+                </a>
+
+                <a href="orders.html">
+                    Orders
+                </a>
+
+                <a href="staff-management.html">
+                    Staff Management
+                </a>
+
+                <a href="reports.html">
+                    Reports
+                </a>
+            </nav>
+
+            <div class="taskb-sidebar-bottom">
+                <a href="index.php">
+                    View Customer Storefront
+                </a>
+
+                <a href="staff-login.html">
+                    Logout
+                </a>
+            </div>
+
+        </aside>
+
+        <!-- MAIN STAFF AREA -->
+        <div class="taskb-admin-content">
+
+            <!-- TOP BAR -->
+            <div class="taskb-topbar">
+                <span>Staff Portal / Products</span>
+                <strong>Staff User</strong>
+            </div>
+
+            <main class="taskb-admin-main">
+
+                <!-- PAGE HEADING -->
+                <div class="staff-page-heading">
+                    <div>
+                        <h1>Product Management</h1>
+                        <p>
+                            Manage the products available
+                            in the ShopHub catalog.
+                        </p>
+                    </div>
+
+                    <a href="#add-product" class="staff-primary-link">
+                        + Add Product
+                    </a>
+                </div>
+
+                <!-- SUMMARY CARDS -->
+                <section class="staff-summary-grid" aria-label="Product summary">
+
+                    <article class="staff-summary-card">
+                        <div>
+                            <p>Total Products</p>
+                            <strong>12</strong>
+                            <small>
+                                Sample catalog data
+                            </small>
+                        </div>
+                        <div class="staff-summary-icon">
+                            <div class="metric-icon-box">▣</div>
+
+                        </div>
+                    </article>
+
+                    <article class="staff-summary-card">
+                        <div>
+                            <p>Categories</p>
+                            <strong>4</strong>
+                            <small>
+                                Clothing categories
+                            </small>
+                        </div>
+                        <div class="staff-summary-icon">
+                            <div class="metric-icon-box">▤</div>
+
+                        </div>
+                    </article>
+
+                    <article class="staff-summary-card">
+                        <div>
+                            <p>Active Products</p>
+                            <strong>12</strong>
+                            <small>
+                                Sample active listings
+                            </small>
+                        </div>
+                        <div class="staff-summary-icon">
+                            ✓
+                        </div>
+                    </article>
+
+                </section>
+
+                <!-- PRODUCT CATALOG -->
+                <section class="taskb-panel">
+
+                    <div class="staff-panel-heading">
+                        <h2>Product Catalog</h2>
+                        <p>
+                            Search and review products
+                            currently listed in ShopHub.
+                        </p>
+                    </div>
+
+                    <!-- Phase 4:
+                         Connect filters to PRODUCT
+                         and CATEGORY database queries. -->
+
+                    <form class="taskb-plain-form" action="#" method="get" onsubmit="return false;">
+
+                        <div class="taskb-filter-grid">
+
+                            <div>
+                                <label for="product-search">
+                                    Search Products
+                                </label>
+                                <input type="search" id="product-search" name="search" placeholder="Product ID or name">
+                            </div>
+
+                            <div>
+                                <label for="category-filter">
+                                    Category
+                                </label>
+                                <select id="category-filter" name="category">
+                                    <option value="">
+                                        All Categories
+                                    </option>
+                                    <option value="1">
+                                        T-Shirts
+                                    </option>
+                                    <option value="2">
+                                        Hoodies
+                                    </option>
+                                    <option value="3">
+                                        Jeans
+                                    </option>
+                                    <option value="4">
+                                        Accessories
+                                    </option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <label for="sort-products">
+                                    Sort By
+                                </label>
+                                <select id="sort-products" name="sort">
+                                    <option value="name">
+                                        Product Name
+                                    </option>
+                                    <option value="price-low">
+                                        Price: Low to High
+                                    </option>
+                                    <option value="price-high">
+                                        Price: High to Low
+                                    </option>
+                                    <option value="pid">
+                                        Product ID
+                                    </option>
+                                </select>
+                            </div>
+
+                        </div>
+
+                        <div class="taskb-form-actions">
+                            <button type="button" disabled>
+                                Apply Filters
+                            </button>
+                            <span class="taskb-muted">
+                                Filters will be connected
+                                in Phase 4.
+                            </span>
+                        </div>
+
+                    </form>
+
+                    <div class="taskb-table-wrap" style="margin-top: 24px;">
+
+                        <table class="taskb-table">
+                            <thead>
+                                <tr>
+                                    <th>Product ID</th>
+                                    <th>Product Name</th>
+                                    <th>Category</th>
+                                    <th>Price</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+                                <tr>
+                                    <td>1</td>
+                                    <td>Classic Crew Tee</td>
+                                    <td>T-Shirts</td>
+                                    <td>$19.99</td>
+                                    <td>
+                                        <button type="button" disabled>
+                                            Edit
+                                        </button>
+                                    </td>
+                                </tr>
+
+                                <tr>
+                                    <td>2</td>
+                                    <td>Relaxed Fit Tee</td>
+                                    <td>T-Shirts</td>
+                                    <td>$24.99</td>
+                                    <td>
+                                        <button type="button" disabled>
+                                            Edit
+                                        </button>
+                                    </td>
+                                </tr>
+
+                                <tr>
+                                    <td>3</td>
+                                    <td>Everyday Hoodie</td>
+                                    <td>Hoodies</td>
+                                    <td>$49.99</td>
+                                    <td>
+                                        <button type="button" disabled>
+                                            Edit
+                                        </button>
+                                    </td>
+                                </tr>
+
+                                <tr>
+                                    <td>4</td>
+                                    <td>Zip-Up Hoodie</td>
+                                    <td>Hoodies</td>
+                                    <td>$54.99</td>
+                                    <td>
+                                        <button type="button" disabled>
+                                            Edit
+                                        </button>
+                                    </td>
+                                </tr>
+
+                                <tr>
+                                    <td>5</td>
+                                    <td>Slim Fit Jeans</td>
+                                    <td>Jeans</td>
+                                    <td>$64.00</td>
+                                    <td>
+                                        <button type="button" disabled>
+                                            Edit
+                                        </button>
+                                    </td>
+                                </tr>
+
+                                <tr>
+                                    <td>6</td>
+                                    <td>Classic Denim Jeans</td>
+                                    <td>Jeans</td>
+                                    <td>$59.99</td>
+                                    <td>
+                                        <button type="button" disabled>
+                                            Edit
+                                        </button>
+                                    </td>
+                                </tr>
+
+                                <tr>
+                                    <td>7</td>
+                                    <td>Canvas Tote Bag</td>
+                                    <td>Accessories</td>
+                                    <td>$18.99</td>
+                                    <td>
+                                        <button type="button" disabled>
+                                            Edit
+                                        </button>
+                                    </td>
+                                </tr>
+
+                                <tr>
+                                    <td>8</td>
+                                    <td>Everyday Cap</td>
+                                    <td>Accessories</td>
+                                    <td>$22.00</td>
+                                    <td>
+                                        <button type="button" disabled>
+                                            Edit
+                                        </button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                    </div>
+
+                    <p class="staff-table-note">
+                        Displaying 8 sample products.
+                        Product data will be retrieved
+                        from the database in Phase 4.
+                    </p>
+
+                </section>
+
+                <!-- ADD PRODUCT FORM -->
+                <section class="taskb-panel" id="add-product">
+
+                    <div class="staff-panel-heading">
+                        <h2>Add New Product</h2>
+                        <p>
+                            Enter the information needed
+                            to create a product listing.
+                        </p>
+                    </div>
+
+                    <!-- Phase 4:
+                         Insert submitted values into
+                         the PRODUCT relation. -->
+
+                    <form class="taskb-plain-form" action="#" method="post" onsubmit="return false;">
+
+                        <div class="taskb-two-col">
+
+                            <div>
+                                <label for="new-product-name">
+                                    Product Name
+                                </label>
+                                <input type="text" id="new-product-name" name="product_name"
+                                    placeholder="e.g. Classic Crew Tee" required>
+                            </div>
+
+                            <div>
+                                <label for="new-product-category">
+                                    Category
+                                </label>
+                                <select id="new-product-category" name="category_id" required>
+                                    <option value="">
+                                        Select Category
+                                    </option>
+                                    <option value="1">
+                                        T-Shirts
+                                    </option>
+                                    <option value="2">
+                                        Hoodies
+                                    </option>
+                                    <option value="3">
+                                        Jeans
+                                    </option>
+                                    <option value="4">
+                                        Accessories
+                                    </option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <label for="new-product-price">
+                                    Price ($)
+                                </label>
+                                <input type="number" id="new-product-price" name="price" min="0" step="0.01"
+                                    placeholder="0.00" required>
+                            </div>
+
+                            <div>
+                                <label for="new-product-image">
+                                    Product Image
+                                </label>
+                                <input type="file" id="new-product-image" name="product_image" accept="image/*">
+                            </div>
+
+                        </div>
+
+                        <div>
+                            <label for="new-product-description">
+                                Product Description
+                            </label>
+                            <textarea id="new-product-description" name="description" rows="4"
+                                placeholder="Describe the product..." required></textarea>
+                        </div>
+
+                        <div class="taskb-form-actions">
+                            <button type="reset" class="taskb-secondary">
+                                Clear Form
+                            </button>
+
+                            <button type="button" disabled>
+                                Save Product
+                            </button>
+                        </div>
+
+                        <p class="taskb-muted">
+                            Product creation will be enabled
+                            after database integration.
+                        </p>
+
+                    </form>
+
+                </section>
+
+                <!-- PRODUCT VARIANTS -->
+                <section class="taskb-panel">
+
+                    <div class="staff-panel-heading">
+                        <h2>Product Variants & Inventory</h2>
+                        <p>
+                            Sizes, colors, and stock quantities
+                            are managed separately from
+                            product information.
+                        </p>
+                    </div>
+
+                    <p>
+                        ShopHub stores product details in
+                        the PRODUCT relation and individual
+                        sizes, colors, and stock quantities
+                        in PRODUCT_VARIANT.
+                    </p>
+
+                    <a href="inventory.html" class="taskb-primary">
+                        Go to Inventory
+                    </a>
+
+                </section>
+
+            </main>
+
+            <footer class="taskb-footer">
+                &copy; 2026 ShopHub.
+                Staff Product Management Interface.
+                Database integration planned for Phase 4.
+            </footer>
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>
