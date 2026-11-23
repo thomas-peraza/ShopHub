@@ -5,7 +5,6 @@ require __DIR__ . '/../backend/db.php';
 const NAME_MAX_LENGTH = 100;           
 const PRICE_MAX       = 99999999.99;   
 
-// Sort choices
 $sortOptions = [
     'name'       => ['label' => 'Name (A to Z)',        'sql' => 'p.ProductName ASC'],
     'price_asc'  => ['label' => 'Price (Low to High)',  'sql' => 'p.Price ASC, p.ProductName ASC'],
@@ -112,7 +111,6 @@ function e($value): string
   <title>Products | ShopHub</title>
   <link rel="stylesheet" href="css/style.css">
   <style>
-    /* messages for this page only */
     .products-message { margin: 0 0 16px; padding: 12px 14px; border-radius: 8px; font-size: 14px; }
     .products-error   { background: #fdecea; color: #8a1c13; border: 1px solid #f5c2bd; }
     .products-empty   { background: #f3f4f6; color: #444; border: 1px solid #d1d5db; }

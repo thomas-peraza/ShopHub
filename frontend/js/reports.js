@@ -1,8 +1,3 @@
-/*
- * reports.html
- * Builds the five report types from api.php (orders, reports, inventory,
- * products). The date range filters on ORDERS.OrderDate.
- */
 (function () {
   'use strict';
 
@@ -10,8 +5,6 @@
   var LOW_STOCK_LIMIT = 10;
 
   var data = { orders: [], sales: [], variants: [], products: [], lowStock: [] };
-
-  /* ---------- helpers -------------------------------------------------- */
 
   function inRange(dateText, start, end) {
     var day = ShopHub.dateOnly(dateText);
@@ -44,9 +37,6 @@
     return Object.keys(groups).sort().map(function (k) { return groups[k]; });
   }
 
-  /* ---------- the five reports ---------------------------------------- */
-  // Each returns {headers: [4 texts], rows: [[4 cells]]}
-
   var reportBuilders = {
     orders: function (start, end) {
       var period = periodText(start, end);
@@ -58,7 +48,6 @@
       };
     },
     sales: function (start, end) {
-      // data.sales comes from the API: one row per day, cancelled orders left out
       var days = data.sales.filter(function (d) { return inRange(d.day, start, end); });
       return {
         headers: ['Day', 'Period', 'Orders', 'Revenue'],
@@ -99,8 +88,6 @@
       };
     }
   };
-
-  /* ---------- drawing -------------------------------------------------- */
 
   function drawTable(report) {
     var head = $('rp-table').querySelector('thead tr');
@@ -159,8 +146,6 @@
     $('rp-low').textContent = data.lowStock.length;
     $('rp-low-note').textContent = LOW_STOCK_LIMIT + ' or fewer in stock';
   }
-
-  /* ---------- start ---------------------------------------------------- */
 
   function init() {
     if (!ShopHub.initStaffPage()) { return; }

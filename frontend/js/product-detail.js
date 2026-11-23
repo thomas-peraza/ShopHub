@@ -1,15 +1,9 @@
-/*
- * product-detail.html
- * Loads one product (PRODUCT + CATEGORY + PRODUCT_VARIANT) from api.php,
- * fills the page, and adds the chosen variant to the shopping bag.
- * The product comes from the link:  product-detail.html?pid=1
- */
 (function () {
   'use strict';
 
   var $ = function (id) { return document.getElementById(id); };
-  var product = null;      // product returned by the API
-  var variants = [];       // its PRODUCT_VARIANT rows
+  var product = null;
+  var variants = [];
 
   var sizeSelect, colorSelect, quantityInput, addButton, message, stockNote;
 

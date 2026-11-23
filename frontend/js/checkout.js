@@ -1,9 +1,3 @@
-/*
- * checkout.html
- * Shows the shopping bag (kept in the browser) and sends the order to
- * api.php?action=checkout, which creates/updates the CUSTOMER, adds the ORDERS
- * row and the CONTAINS rows, and lowers PRODUCT_VARIANT.StockQuantity.
- */
 (function () {
   'use strict';
 
@@ -23,7 +17,6 @@
     document.head.appendChild(style);
   }
 
-  // Subtotal / shipping / total in the Order Summary
   function updateTotals() {
     var cart = ShopHub.getCart();
     var subtotal = cart.reduce(function (sum, item) { return sum + item.price * item.qty; }, 0);
@@ -32,7 +25,6 @@
     $('co-total').textContent = cart.length ? ShopHub.money(subtotal) : '—';
   }
 
-  // Draws the whole list of bag items (used at start and after Remove)
   function render() {
     var cart = ShopHub.getCart();
 
@@ -56,8 +48,6 @@
     updateTotals();
   }
 
-  // Quantity changed: update the numbers in place (the list is not redrawn,
-  // so the field keeps the keyboard focus).
   function onItemsChange(event) {
     var input = event.target.closest('input.co-qty');
     if (!input) { return; }

@@ -1,12 +1,3 @@
-/*
- * staff-products.html
- * Shows the product catalog (PRODUCT + CATEGORY) from api.php?action=products,
- * with the search, category and sort controls of the page.
- *
- * Only reading is connected here: api.php has no create / update / delete
- * action for products yet, so the Edit buttons and the Add New Product form
- * stay disabled.
- */
 (function () {
   'use strict';
 

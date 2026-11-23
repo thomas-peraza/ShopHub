@@ -28,7 +28,6 @@
 
   <main class="taskb-store-main">
 
-    <!-- Homepage banner -->
     <section class="taskb-panel shophub-hero">
 
       <div class="taskb-page-title">
@@ -56,7 +55,6 @@
 
     </section>
 
-    <!-- Categories -->
     <section class="taskb-panel">
       <h2>Shop by Category</h2>
       <p class="taskb-muted">
@@ -124,15 +122,11 @@
       </div>
     </section>
 
-    <!-- Featured Products -->
     <section class="taskb-panel">
       <h2>Featured Products</h2>
       <p class="taskb-muted">
         A few favorites from our collection.
       </p>
-
-      <!-- Phase 4: Fill product cards from
-           PRODUCT and PRODUCT_VARIANT queries. -->
 
       <div class="taskb-product-grid">
 

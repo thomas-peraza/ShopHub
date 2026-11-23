@@ -1,21 +1,11 @@
-/*
- * inventory.html
- * Lists PRODUCT_VARIANT stock from api.php?action=inventory and updates it.
- *
- * Name differences between this form and the database (handled here):
- *   - The form asks for QuantityChange (+10 / -5). The API wants the NEW
- *     StockQuantity, so we add the change to the current stock first.
- *   - SID is the signed-in staff member (the API reads it from the session).
- *   - UpdateDateTime is set by the database (default current time).
- */
 (function () {
   'use strict';
 
   var $ = function (id) { return document.getElementById(id); };
-  var LOW_STOCK_LIMIT = 10;          // same limit the reports API uses
+  var LOW_STOCK_LIMIT = 10;
 
-  var rows = [];                     // PRODUCT_VARIANT rows from the API
-  var categoryByProduct = {};        // ProductName -> CategoryName
+  var rows = [];
+  var categoryByProduct = {};
   var staff = null;
   var form, message;
 
@@ -25,7 +15,6 @@
     return qty <= LOW_STOCK_LIMIT ? 'Low Stock' : 'In Stock';
   }
 
-  // Uses CategoryName from the API when it is there, otherwise the product list.
   function categoryOf(row) {
     return row.CategoryName || categoryByProduct[row.ProductName] || '—';
   }

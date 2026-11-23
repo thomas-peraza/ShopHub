@@ -644,7 +644,6 @@
 
     <div class="staff-layout">
 
-        <!-- SIDEBAR -->
         <aside class="sidebar">
             <a href="staff-dashboard.html" class="brand-logo">
 
@@ -681,7 +680,6 @@
             </div>
         </aside>
 
-        <!-- MAIN CONTENT -->
         <div class="content-area">
 
             <header class="top-navbar">
@@ -698,7 +696,6 @@
                     <p>Search, view, and manage customer orders.</p>
                 </div>
 
-                <!-- ORDER METRICS -->
                 <section class="metrics-grid" aria-label="Order overview">
 
                     <div class="metric-card">
@@ -735,7 +732,6 @@
 
                 </section>
 
-                <!-- SEARCH AND FILTERS -->
                 <section class="controls-card">
 
                     <div class="search-box">
@@ -766,7 +762,6 @@
                     </button>
                 </section>
 
-                <!-- ORDERS TABLE -->
                 <section class="table-card">
                     <div class="table-responsive">
                         <table class="orders-table" id="ordersTable">
@@ -820,7 +815,6 @@
         </div>
     </div>
 
-    <!-- ORDER DETAILS MODAL -->
     <div id="orderDetailsModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modalOrderTitle">
 
         <div class="modal-window">
@@ -929,7 +923,6 @@
         </div>
     </div>
 
-    <!-- UPDATE ORDER STATUS MODAL -->
     <div id="updateStatusModal" class="modal-overlay" role="dialog" aria-modal="true"
         aria-labelledby="modalUpdateTitle">
 
@@ -993,7 +986,6 @@
         </div>
     </div>
 
-    <!-- TOAST -->
     <div id="statusToast" class="toast-notification" role="status" aria-live="polite">
         <span>✓</span>
         <span id="toastMessage">Saved.</span>
@@ -1005,7 +997,6 @@
         let ordersData = [];
         let currentActiveOid = null;
 
-        /* Allow Phase 4 to supply actual database results. */
         function setOrdersData(records) {
             if (!Array.isArray(records)) {
                 ordersData = [];
@@ -1051,7 +1042,6 @@
             );
         }
 
-        /* Total from the item lines when we have them, otherwise the total sent by the server. */
         function orderTotal(order) {
             return order.items.length
                 ? calculateOrderTotal(order.items)
@@ -1386,7 +1376,6 @@
             }, 3500);
         }
 
-        /* Saves the new status in the ORDERS table through api.php. */
         async function handleStatusFormSubmit(event) {
             event.preventDefault();
 
@@ -1423,7 +1412,6 @@
             showToast(`Order #${oid} changed to ${newStatus}.`);
         }
 
-        /* Loads the orders from the database (staff sign-in required). */
         async function loadOrders() {
             try {
                 const data = await ShopHub.staffApi("orders");

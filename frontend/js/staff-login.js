@@ -1,8 +1,3 @@
-/*
- * staff-login.html
- * Signs a staff member in with api.php?action=login (checks the STAFF table;
- * the password is compared with the stored hash on the server).
- */
 (function () {
   'use strict';
 

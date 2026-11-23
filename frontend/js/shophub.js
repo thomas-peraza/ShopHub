@@ -1,23 +1,8 @@
-/*
- * ShopHub - shared browser helpers.
- *
- * Every page that talks to the database loads this file first:
- *     <script src="js/shophub.js"></script>
- *
- * It gives the pages:
- *   - ShopHub.api()          one place that calls api.php (JSON in, JSON out)
- *   - ShopHub.staffApi()     same, but sends the user to the login page on 401
- *   - ShopHub.initStaffPage  staff name in the top bar + working "Sign Out"
- *   - the shopping bag       (kept in the browser's localStorage until checkout)
- *   - small display helpers  (escapeHtml, money, showMessage, ...)
- */
 (function () {
   'use strict';
 
   var CART_KEY = 'shophub_cart';
   var STAFF_KEY = 'shophub_staff';
-
-  /* ---------- small display helpers ---------------------------------- */
 
   function escapeHtml(value) {
     return String(value === null || value === undefined ? '' : value)
@@ -33,12 +18,10 @@
     return '$' + (Number.isFinite(number) ? number : 0).toFixed(2);
   }
 
-  // "2026-10-11 00:00:00" -> "2026-10-11"
   function dateOnly(value) {
     return String(value || '').slice(0, 10);
   }
 
-  // Shows a message in an element. type: 'error' | 'success' | 'info'
   function showMessage(element, text, type) {
     if (!element) { return; }
     element.textContent = text;
@@ -67,7 +50,6 @@
     document.head.appendChild(style);
   }
 
-  // Simple horizontal bar chart. rows = [{label, value}]
   function renderBars(container, rows, emptyText) {
     addStyles();
     if (!container) { return; }
@@ -84,8 +66,6 @@
     }).join('') + '</div>';
   }
 
-  /* ---------- talking to api.php ------------------------------------- */
-
   function ApiError(message, status) {
     this.name = 'ApiError';
     this.message = message;
@@ -93,8 +73,6 @@
   }
   ApiError.prototype = Object.create(Error.prototype);
 
-  // api('products', {params: {pid: 3}})
-  // api('checkout', {method: 'POST', body: {...}})
   function api(action, options) {
     options = options || {};
     var query = new URLSearchParams(Object.assign({ action: action }, options.params || {}));
@@ -120,19 +98,16 @@
     });
   }
 
-  /* ---------- staff pages --------------------------------------------- */
-
   function getStaff() {
     try { return JSON.parse(localStorage.getItem(STAFF_KEY)); } catch (e) { return null; }
   }
   function saveStaff(staff) {
-    try { localStorage.setItem(STAFF_KEY, JSON.stringify(staff)); } catch (e) { /* storage blocked */ }
+    try { localStorage.setItem(STAFF_KEY, JSON.stringify(staff)); } catch (e) {  }
   }
   function clearStaff() {
-    try { localStorage.removeItem(STAFF_KEY); } catch (e) { /* ignore */ }
+    try { localStorage.removeItem(STAFF_KEY); } catch (e) {  }
   }
 
-  // Like api(), but a 401 (not signed in / session ended) goes to the login page.
   function staffApi(action, options) {
     return api(action, options).catch(function (error) {
       if (error && error.status === 401) {
@@ -143,8 +118,6 @@
     });
   }
 
-  // Call once on every staff page. Returns the signed-in staff member (or null
-  // while redirecting to the login page).
   function initStaffPage() {
     var staff = getStaff();
     if (!staff) {
@@ -160,7 +133,7 @@
     document.querySelectorAll('.taskb-sidebar-bottom a, .nav-footer a, .staff-sidebar-bottom a').forEach(function (link) {
       link.addEventListener('click', function (event) {
         event.preventDefault();
-        api('logout', { method: 'POST' }).catch(function () { /* already signed out */ }).then(function () {
+        api('logout', { method: 'POST' }).catch(function () {  }).then(function () {
           clearStaff();
           window.location.href = 'staff-login.html';
         });
@@ -169,8 +142,6 @@
     return staff;
   }
 
-  /* ---------- shopping bag -------------------------------------------- */
-
   function getCart() {
     try {
       var cart = JSON.parse(localStorage.getItem(CART_KEY));
@@ -178,13 +149,12 @@
     } catch (e) { return []; }
   }
   function saveCart(cart) {
-    try { localStorage.setItem(CART_KEY, JSON.stringify(cart)); } catch (e) { /* storage blocked */ }
+    try { localStorage.setItem(CART_KEY, JSON.stringify(cart)); } catch (e) {  }
     updateCartLink();
   }
   function cartCount() {
     return getCart().reduce(function (sum, item) { return sum + Number(item.qty || 0); }, 0);
   }
-  // item = {VID, PID, name, size, color, price, qty}; same VID adds up
   function addToCart(item) {
     var cart = getCart();
     var existing = cart.find(function (line) { return line.VID === item.VID; });
@@ -193,7 +163,6 @@
   }
   function clearCart() { saveCart([]); }
 
-  // "Shopping Bag" -> "Shopping Bag (3)"
   function updateCartLink() {
     var count = cartCount();
     document.querySelectorAll('a[href="checkout.html"]').forEach(function (link) {

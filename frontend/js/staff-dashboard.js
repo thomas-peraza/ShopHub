@@ -1,8 +1,3 @@
-/*
- * staff-dashboard.html
- * Fills the four numbers, the order chart and the "Recent Orders" table from
- * api.php (orders, reports and products).
- */
 (function () {
   'use strict';
 
@@ -50,7 +45,6 @@
       setMetric('dash-customers', Object.keys(customers).length, 'Customers with orders');
       setMetric('dash-low', reports.lowStock.length, 'Variants with 10 or fewer in stock');
 
-      // Latest 14 days that have orders, oldest first
       var days = reports.sales.slice(0, 14).reverse().map(function (d) {
         return { label: d.day, value: Number(d.orders) };
       });
@@ -58,7 +52,7 @@
 
       fillRecentOrders(orders);
     }).catch(function (error) {
-      if (error.status === 401) { return; }   // already redirected to the login page
+      if (error.status === 401) { return; }
       $('dash-recent').innerHTML = '<tr><td colspan="4" class="taskb-empty">' +
         ShopHub.escapeHtml(error.message) + '</td></tr>';
     });
