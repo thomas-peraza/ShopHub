@@ -46,37 +46,38 @@
         <section class="taskb-metrics">
           <article>
             <small>Total Orders</small>
-            <strong>—</strong>
-            <span>From ORDER</span>
+            <strong id="rp-orders">—</strong>
+            <span id="rp-orders-note">Loading...</span>
           </article>
 
           <article>
             <small>Total Products</small>
-            <strong>—</strong>
-            <span>From PRODUCT</span>
+            <strong id="rp-products">—</strong>
+            <span id="rp-products-note">Loading...</span>
           </article>
 
           <article>
             <small>Total Customers</small>
-            <strong>—</strong>
-            <span>From CUSTOMER</span>
+            <strong id="rp-customers">—</strong>
+            <span id="rp-customers-note">Loading...</span>
           </article>
 
           <article>
             <small>Low Stock Items</small>
-            <strong>—</strong>
-            <span>From PRODUCT_VARIANT</span>
+            <strong id="rp-low">—</strong>
+            <span id="rp-low-note">Loading...</span>
           </article>
         </section>
 
         <section class="taskb-panel">
           <h2>Generate Report</h2>
           <p class="taskb-muted">
-            Select a report type and date range.
-            Database queries will be added in Phase 4.
+            Select a report type and an optional date range.
           </p>
 
-          <form class="taskb-filter-grid" action="#" method="get">
+          <p id="rp-message" hidden></p>
+
+          <form class="taskb-filter-grid" id="report-form" action="#" method="get">
             <div>
               <label for="report-type">Report Type</label>
               <select id="report-type" name="report_type">
@@ -99,7 +100,7 @@
             </div>
 
             <div class="taskb-form-actions">
-              <button type="button" disabled>Generate Report</button>
+              <button type="submit">Generate Report</button>
               <button type="reset" class="taskb-secondary">Clear</button>
             </div>
           </form>
@@ -108,25 +109,19 @@
         <div class="taskb-report-grid">
           <section class="taskb-panel">
             <h2>Orders Over Time</h2>
-            <div class="taskb-chart-placeholder">
-              Orders Chart Placeholder
-              <small>Chart data will come from ORDER.</small>
-            </div>
+            <div class="taskb-chart-placeholder" id="rp-chart-time">Loading...</div>
           </section>
 
           <section class="taskb-panel">
             <h2>Order Status Breakdown</h2>
-            <div class="taskb-chart-placeholder">
-              Status Chart Placeholder
-              <small>Grouped ORDER status results.</small>
-            </div>
+            <div class="taskb-chart-placeholder" id="rp-chart-status">Loading...</div>
           </section>
         </div>
 
         <section class="taskb-panel">
           <h2>Report Results</h2>
           <div class="taskb-table-wrap">
-            <table class="taskb-table">
+            <table class="taskb-table" id="rp-table">
               <thead>
                 <tr>
                   <th>Report Item</th>
@@ -135,12 +130,9 @@
                   <th>Amount</th>
                 </tr>
               </thead>
-              <tbody>
+              <tbody id="rp-body">
                 <tr>
-                  <td colspan="4" class="taskb-empty">
-                    Results of the selected report query will
-                    appear here in Phase 4.
-                  </td>
+                  <td colspan="4" class="taskb-empty">Loading...</td>
                 </tr>
               </tbody>
             </table>
@@ -153,6 +145,8 @@
       </footer>
     </div>
   </div>
+  <script src="js/shophub.js"></script>
+  <script src="js/reports.js"></script>
 </body>
 
 </html>

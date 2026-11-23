@@ -17,7 +17,7 @@
     </a>
     <nav aria-label="Customer navigation">
       <a href="index.php">Home</a>
-      <a href="products.html">Products</a>
+      <a href="products.php">Products</a>
       <a href="checkout.html" aria-current="page">Shopping Bag</a>
       <a href="staff-login.html">Staff Login</a>
     </nav>
@@ -31,30 +31,30 @@
 
     <div class="taskb-checkout-grid">
 
-      <section class="taskb-panel">
+      <section class="taskb-panel" id="co-form-panel">
         <h2>Customer &amp; Shipping Information</h2>
 
-        <!-- CUSTOMER: Fname, Lname, Email, Address.
-           Phase 4: Create CUSTOMER and ORDER records. -->
-        <form class="taskb-plain-form" action="#" method="post">
+        <!-- CUSTOMER: Fname, Lname, Email, Address (max 50 / 50 / 100 / 255 characters, as in create.sql).
+           Submitting creates the CUSTOMER, ORDERS and CONTAINS records. -->
+        <form class="taskb-plain-form" id="checkout-form" action="#" method="post">
 
           <div class="taskb-two-col">
             <div>
               <label for="fname">First Name</label>
-              <input id="fname" name="Fname" type="text" autocomplete="given-name" required>
+              <input id="fname" name="Fname" type="text" maxlength="50" autocomplete="given-name" required>
             </div>
 
             <div>
               <label for="lname">Last Name</label>
-              <input id="lname" name="Lname" type="text" autocomplete="family-name" required>
+              <input id="lname" name="Lname" type="text" maxlength="50" autocomplete="family-name" required>
             </div>
           </div>
 
           <label for="email">Email Address</label>
-          <input id="email" name="Email" type="email" autocomplete="email" required>
+          <input id="email" name="Email" type="email" maxlength="100" autocomplete="email" required>
 
           <label for="address">Shipping Address</label>
-          <textarea id="address" name="Address" rows="3" placeholder="Street, City, State, ZIP" required></textarea>
+          <textarea id="address" name="Address" rows="3" maxlength="255" placeholder="Street, City, State, ZIP" required></textarea>
 
           <label for="delivery">Delivery Preference</label>
           <select id="delivery" name="delivery">
@@ -63,15 +63,16 @@
           </select>
 
           <div class="taskb-button-row">
-            <button type="button" disabled>Place Order</button>
+            <button type="submit" id="place-order">Place Order</button>
             <button type="reset" class="taskb-secondary">
               Clear Form
             </button>
           </div>
 
+          <p id="co-message" hidden></p>
+
           <p class="taskb-muted">
-            Payment processing and order creation will be
-            implemented in Phase 4.
+            No payment is collected in this project.
           </p>
         </form>
       </section>
@@ -79,26 +80,24 @@
       <aside class="taskb-panel">
         <h2>Order Summary</h2>
 
-        <div class="taskb-order-placeholder">
-          Shopping bag items will appear here after cart integration.
-        </div>
+        <div class="taskb-order-placeholder" id="co-items">Loading your bag...</div>
 
         <div class="taskb-summary-row">
           <span>Subtotal</span>
-          <strong>—</strong>
+          <strong id="co-subtotal">—</strong>
         </div>
 
         <div class="taskb-summary-row">
           <span>Shipping</span>
-          <strong>—</strong>
+          <strong id="co-shipping">—</strong>
         </div>
 
         <div class="taskb-summary-row">
           <span>Estimated Total</span>
-          <strong>—</strong>
+          <strong id="co-total">—</strong>
         </div>
 
-        <a href="products.html" class="taskb-outline-link taskb-block">
+        <a href="products.php" class="taskb-outline-link taskb-block">
           Continue Shopping
         </a>
       </aside>
@@ -107,8 +106,10 @@
   </main>
 
   <footer class="taskb-footer">
-    &copy; 2026 ShopHub. Database integration planned for Phase 4.
+    &copy; 2026 ShopHub.
   </footer>
+  <script src="js/shophub.js"></script>
+  <script src="js/checkout.js"></script>
 </body>
 
 </html>

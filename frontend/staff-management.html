@@ -274,7 +274,7 @@
                                     First Name
                                 </label>
 
-                                <input type="text" id="new-staff-first" name="Fname" maxlength="255"
+                                <input type="text" id="new-staff-first" name="Fname" maxlength="50"
                                     placeholder="Enter first name" required>
                             </div>
 
@@ -285,7 +285,7 @@
                                     Last Name
                                 </label>
 
-                                <input type="text" id="new-staff-last" name="Lname" maxlength="255"
+                                <input type="text" id="new-staff-last" name="Lname" maxlength="50"
                                     placeholder="Enter last name" required>
                             </div>
 
@@ -372,6 +372,10 @@
 
     </div>
 
+  <script src="js/shophub.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () { ShopHub.initStaffPage(); });
+  </script>
 </body>
 
 </html>

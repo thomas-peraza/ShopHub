@@ -20,7 +20,7 @@
 
     <nav aria-label="Customer navigation">
       <a href="index.php" aria-current="page">Home</a>
-      <a href="products.html">Products</a>
+      <a href="products.php">Products</a>
       <a href="checkout.html">Shopping Bag</a>
       <a href="staff-login.html">Staff Login</a>
     </nav>
@@ -45,7 +45,7 @@
         <p>Find your next favorite look.</p>
 
         <div class="taskb-button-row">
-          <a href="products.html" class="taskb-primary">
+          <a href="products.php" class="taskb-primary">
             Shop Now
           </a>
           <a href="checkout.html" class="taskb-outline-link">
@@ -72,7 +72,7 @@
           <div class="taskb-product-info">
             <h3>T-Shirts</h3>
             <p>Comfortable everyday essentials.</p>
-            <a href="products.html"
+            <a href="products.php?category=1"
                class="taskb-primary taskb-block">
               Browse Products
             </a>
@@ -86,7 +86,7 @@
           <div class="taskb-product-info">
             <h3>Hoodies</h3>
             <p>Relaxed, versatile layers.</p>
-            <a href="products.html"
+            <a href="products.php?category=2"
                class="taskb-primary taskb-block">
               Browse Products
             </a>
@@ -100,7 +100,7 @@
           <div class="taskb-product-info">
             <h3>Jeans</h3>
             <p>Your perfect everyday fit.</p>
-            <a href="products.html"
+            <a href="products.php?category=3"
                class="taskb-primary taskb-block">
               Browse Products
             </a>
@@ -114,7 +114,7 @@
           <div class="taskb-product-info">
             <h3>Accessories</h3>
             <p>Finishing touches for every look.</p>
-            <a href="products.html"
+            <a href="products.php?category=5"
                class="taskb-primary taskb-block">
               Browse Products
             </a>
@@ -188,7 +188,6 @@
 
   <footer class="taskb-footer">
     &copy; 2026 ShopHub.
-    Database integration planned for Phase 4.
   </footer>
 
 </body>
