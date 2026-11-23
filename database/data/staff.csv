@@ -5,3 +5,4 @@ SID,Fname,Lname,Email,PasswordHash,Role
 4,Morgan,Lee,morgan.lee@shophub.example,$2y$12$0sqWQcEDgEXgTWKT4hhdxOJ1akfCmOKHhPBx0.A4kIq8YOSQo6Eua,Manager
 5,Riley,Nguyen,riley.nguyen@shophub.example,$2y$12$0sqWQcEDgEXgTWKT4hhdxOJ1akfCmOKHhPBx0.A4kIq8YOSQo6Eua,Staff
 6,Casey,Brooks,casey.brooks@shophub.example,$2y$12$0sqWQcEDgEXgTWKT4hhdxOJ1akfCmOKHhPBx0.A4kIq8YOSQo6Eua,Staff
+7,Admin,Demo,admin@shophub.example,$2y$10$/BXdbG.cPT/OGs7ENSncNeu2N8lLOIDSai2rONXwj/qRIf2EhZBRC,Manager
