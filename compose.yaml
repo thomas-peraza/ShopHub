@@ -6,9 +6,15 @@ services:
       dockerfile: backend/Dockerfile
     ports:
       - "8080:80"
+    environment:
+      DB_HOST: db
+      MYSQL_DATABASE: ${MYSQL_DATABASE}
+      MYSQL_USER: ${MYSQL_USER}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD}
     volumes:
       - ./frontend:/var/www/html
       - ./backend:/var/www/backend
+      - ./database:/var/www/database:ro
     depends_on:
       db:
         condition: service_healthy
