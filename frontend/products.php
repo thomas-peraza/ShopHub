@@ -1,15 +1,15 @@
 <?php
 
-require __DIR__ . '/../backend/db.php';
+require __DIR__ . '/../backend/bootstrap.php';
 
 const NAME_MAX_LENGTH = 100;           
 const PRICE_MAX       = 99999999.99;   
 
 // Sort choices
 $sortOptions = [
-    'name'       => ['label' => 'Name (A to Z)',        'sql' => 'p.ProductName ASC'],
-    'price_asc'  => ['label' => 'Price (Low to High)',  'sql' => 'p.Price ASC, p.ProductName ASC'],
-    'price_desc' => ['label' => 'Price (High to Low)',  'sql' => 'p.Price DESC, p.ProductName ASC'],
+    'name'       => ['label' => 'Name (A to Z)'],
+    'price_asc'  => ['label' => 'Price (Low to High)'],
+    'price_desc' => ['label' => 'Price (High to Low)'],
 ];
 
 $keyword  = trim((string) ($_GET['keyword']   ?? ''));
@@ -27,11 +27,9 @@ $products   = [];
 $dbProblem  = false;
 
 try {
-    $pdo = get_db();
+    $pdo = db();
 
-    $categories = $pdo->query(
-        'SELECT CategoryID, CategoryName FROM CATEGORY ORDER BY CategoryID'
-    )->fetchAll();
+    $categories = list_categories($pdo);
     $validCategoryIds = array_column($categories, 'CategoryID');
 
     if (mb_strlen($keyword) > NAME_MAX_LENGTH) {
@@ -61,37 +59,13 @@ try {
     }
 
     if (!$errors) {
-        $where  = ["p.Status = 'Active'"];   
-        $params = [];
-
-        if ($keyword !== '') {
-            $like     = '%' . addcslashes($keyword, '%_\\') . '%';
-            $where[]  = '(p.ProductName LIKE ? OR p.Description LIKE ?)';
-            $params[] = $like;
-            $params[] = $like;
-        }
-        if ($category !== '') {
-            $where[]  = 'p.CategoryID = ?';
-            $params[] = (int) $category;
-        }
-        if ($minPrice !== '') {
-            $where[]  = 'p.Price >= ?';
-            $params[] = $minPrice;
-        }
-        if ($maxPrice !== '') {
-            $where[]  = 'p.Price <= ?';
-            $params[] = $maxPrice;
-        }
-
-        $sql = 'SELECT p.PID, p.ProductName, p.Price, c.CategoryName
-                FROM PRODUCT p
-                JOIN CATEGORY c ON c.CategoryID = p.CategoryID
-                WHERE ' . implode(' AND ', $where) . '
-                ORDER BY ' . $sortOptions[$sort]['sql'];
-
-        $stmt = $pdo->prepare($sql);
-        $stmt->execute($params);
-        $products = $stmt->fetchAll();
+        $products = search_products($pdo, [
+            'q'          => $keyword,
+            'categoryId' => $category === '' ? null : (int) $category,
+            'minPrice'   => $minPrice === '' ? null : (float) $minPrice,
+            'maxPrice'   => $maxPrice === '' ? null : (float) $maxPrice,
+            'sort'       => $sort,
+        ]);
     }
 } catch (PDOException $e) {
     error_log('products.php: ' . $e->getMessage());  
