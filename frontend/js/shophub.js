@@ -2,7 +2,7 @@
   'use strict';
 
   var CART_KEY = 'shophub_cart';
-  var STAFF_KEY = 'shophub_staff';
+  var MAX_QTY = 20;
 
   function escapeHtml(value) {
     return String(value === null || value === undefined ? '' : value)
@@ -27,6 +27,20 @@
     element.textContent = text;
     element.className = 'sh-message sh-' + (type || 'info');
     element.hidden = !text;
+  }
+
+  function sortSizes(sizes) {
+    var order = ['XXS', 'XS', 'S', 'M', 'L', 'XL', 'XXL', 'XXXL'];
+    function rank(size) {
+      var i = order.indexOf(String(size).toUpperCase());
+      if (i !== -1) { return [0, i]; }
+      if (/^[0-9]+$/.test(size)) { return [1, Number(size)]; }
+      return [2, 0];
+    }
+    return sizes.slice().sort(function (a, b) {
+      var ra = rank(a), rb = rank(b);
+      return ra[0] - rb[0] || ra[1] - rb[1] || String(a).localeCompare(String(b));
+    });
   }
 
   var styleAdded = false;
@@ -73,9 +87,18 @@
   }
   ApiError.prototype = Object.create(Error.prototype);
 
-  function api(action, options) {
+  function withParams(path, params) {
+    var query = new URLSearchParams();
+    Object.keys(params || {}).forEach(function (key) {
+      var value = params[key];
+      if (value !== undefined && value !== null && value !== '') { query.append(key, value); }
+    });
+    var text = query.toString();
+    return text ? path + '?' + text : path;
+  }
+
+  function request(url, options) {
     options = options || {};
-    var query = new URLSearchParams(Object.assign({ action: action }, options.params || {}));
     var init = {
       method: options.method || 'GET',
       credentials: 'same-origin',
@@ -86,7 +109,7 @@
       init.body = JSON.stringify(options.body);
     }
 
-    return fetch('api.php?' + query.toString(), init).then(function (response) {
+    return fetch(url, init).then(function (response) {
       return response.json().catch(function () { return null; }).then(function (data) {
         if (!response.ok) {
           throw new ApiError((data && data.error) || 'The request failed (' + response.status + ').', response.status);
@@ -98,20 +121,35 @@
     });
   }
 
-  function getStaff() {
-    try { return JSON.parse(localStorage.getItem(STAFF_KEY)); } catch (e) { return null; }
+  function getProducts(filters) {
+    return request(withParams('api/products.php', filters)).then(function (d) { return d.products; });
   }
-  function saveStaff(staff) {
-    try { localStorage.setItem(STAFF_KEY, JSON.stringify(staff)); } catch (e) {  }
+  function getProduct(pid) {
+    return request(withParams('api/products.php', { pid: pid })).then(function (d) { return d.product; });
   }
-  function clearStaff() {
-    try { localStorage.removeItem(STAFF_KEY); } catch (e) {  }
+  function getCategories() {
+    return request('api/categories.php').then(function (d) { return d.categories; });
+  }
+  function placeOrder(customer, items) {
+    return request('api/checkout.php', { method: 'POST', body: { customer: customer, items: items } })
+      .then(function (d) { return d.order; });
+  }
+  function login(email, password) {
+    return request('api/staff/login.php', { method: 'POST', body: { email: email, password: password } })
+      .then(function (d) { return d.staff; });
+  }
+  function logout() {
+    return request('api/staff/logout.php', { method: 'POST' });
+  }
+  function currentStaff() {
+    return request('api/staff/me.php').then(function (d) { return d.staff; });
   }
 
   function staffApi(action, options) {
-    return api(action, options).catch(function (error) {
+    options = options || {};
+    var url = withParams('api.php', Object.assign({ action: action }, options.params || {}));
+    return request(url, options).catch(function (error) {
       if (error && error.status === 401) {
-        clearStaff();
         window.location.href = 'staff-login.html?expired=1';
       }
       throw error;
@@ -119,27 +157,28 @@
   }
 
   function initStaffPage() {
-    var staff = getStaff();
-    if (!staff) {
-      window.location.replace('staff-login.html');
-      return null;
-    }
+    return currentStaff().then(function (staff) {
+      var fullName = staff.fname + ' ' + staff.lname;
+      document.querySelectorAll('.taskb-topbar strong').forEach(function (el) { el.textContent = fullName; });
+      document.querySelectorAll('.user-profile > span').forEach(function (el) { el.textContent = fullName + ' ▾'; });
+      document.querySelectorAll('.staff-user-label').forEach(function (el) { el.textContent = '● ' + fullName; });
 
-    var fullName = staff.Fname + ' ' + staff.Lname;
-    document.querySelectorAll('.taskb-topbar strong').forEach(function (el) { el.textContent = fullName; });
-    document.querySelectorAll('.user-profile > span').forEach(function (el) { el.textContent = fullName + ' ▾'; });
-    document.querySelectorAll('.staff-user-label').forEach(function (el) { el.textContent = '● ' + fullName; });
-
-    document.querySelectorAll('.taskb-sidebar-bottom a, .nav-footer a, .staff-sidebar-bottom a').forEach(function (link) {
-      link.addEventListener('click', function (event) {
-        event.preventDefault();
-        api('logout', { method: 'POST' }).catch(function () {  }).then(function () {
-          clearStaff();
-          window.location.href = 'staff-login.html';
+      document.querySelectorAll('.taskb-sidebar-bottom a, .nav-footer a, .staff-sidebar-bottom a').forEach(function (link) {
+        link.addEventListener('click', function (event) {
+          event.preventDefault();
+          logout().catch(function () {  }).then(function () {
+            window.location.href = 'staff-login.html';
+          });
         });
       });
+      return staff;
+    }, function (error) {
+      if (error && error.status === 401) {
+        window.location.replace('staff-login.html');
+        return null;
+      }
+      throw error;
     });
-    return staff;
   }
 
   function getCart() {
@@ -178,11 +217,16 @@
   });
 
   window.ShopHub = {
-    api: api,
+    MAX_QTY: MAX_QTY,
+    getProducts: getProducts,
+    getProduct: getProduct,
+    getCategories: getCategories,
+    placeOrder: placeOrder,
+    login: login,
+    logout: logout,
+    currentStaff: currentStaff,
     staffApi: staffApi,
     initStaffPage: initStaffPage,
-    getStaff: getStaff,
-    saveStaff: saveStaff,
     getCart: getCart,
     saveCart: saveCart,
     cartCount: cartCount,
@@ -191,6 +235,7 @@
     escapeHtml: escapeHtml,
     money: money,
     dateOnly: dateOnly,
+    sortSizes: sortSizes,
     showMessage: showMessage,
     renderBars: renderBars
   };

@@ -81,10 +81,10 @@
   }
 
   function load() {
-    return Promise.all([ShopHub.staffApi('inventory'), ShopHub.api('products')]).then(function (results) {
+    return Promise.all([ShopHub.staffApi('inventory'), ShopHub.getProducts()]).then(function (results) {
       rows = results[0].variants;
       categoryByProduct = {};
-      results[1].products.forEach(function (p) { categoryByProduct[p.ProductName] = p.CategoryName; });
+      results[1].forEach(function (p) { categoryByProduct[p.ProductName] = p.CategoryName; });
       var current = $('inventory-category').value;
       fillCategoryFilter();
       $('inventory-category').value = current;
@@ -101,7 +101,7 @@
   }
 
   function prepareForm() {
-    form.elements.SID.value = staff.SID;
+    form.elements.SID.value = staff.sid;
     form.elements.SID.readOnly = true;
     form.elements.SID.title = 'The staff member who is signed in';
     form.elements.UpdateDateTime.value = nowForDateTimeInput();
@@ -146,9 +146,19 @@
       .then(function () { submit.disabled = false; });
   }
 
+  function showLoadError(error) {
+    if (error.status === 401) { return; }
+    $('inv-body').innerHTML = '<tr><td colspan="8" class="taskb-empty">' + ShopHub.escapeHtml(error.message) + '</td></tr>';
+  }
+
   function init() {
-    staff = ShopHub.initStaffPage();
-    if (!staff) { return; }
+    ShopHub.initStaffPage().then(function (signedIn) {
+      staff = signedIn;
+      if (staff) { start(); }
+    }).catch(showLoadError);
+  }
+
+  function start() {
     form = $('stock-form');
     message = $('stock-message');
     prepareForm();
@@ -170,10 +180,7 @@
       form.elements.QuantityChange.focus();
     });
 
-    load().catch(function (error) {
-      if (error.status === 401) { return; }
-      $('inv-body').innerHTML = '<tr><td colspan="8" class="taskb-empty">' + ShopHub.escapeHtml(error.message) + '</td></tr>';
-    });
+    load().catch(showLoadError);
   }
 
   document.addEventListener('DOMContentLoaded', init);

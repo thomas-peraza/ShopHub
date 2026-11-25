@@ -23,9 +23,8 @@
       button.disabled = true;
       ShopHub.showMessage(message, 'Signing in...', 'info');
 
-      ShopHub.api('login', { method: 'POST', body: { email: email, password: password } })
-        .then(function (result) {
-          ShopHub.saveStaff(result.staff);
+      ShopHub.login(email, password)
+        .then(function () {
           window.location.href = 'staff-dashboard.html';
         })
         .catch(function (error) {

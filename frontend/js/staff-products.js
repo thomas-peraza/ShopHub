@@ -43,19 +43,27 @@
     $('sp-note').textContent = 'Showing ' + shown.length + ' of ' + products.length + ' active products.';
   }
 
+  function showError(error) {
+    if (error.status === 401) { return; }
+    $('sp-body').innerHTML = '<tr><td colspan="5" class="taskb-empty">' + ShopHub.escapeHtml(error.message) + '</td></tr>';
+  }
+
   function init() {
-    if (!ShopHub.initStaffPage()) { return; }
+    ShopHub.initStaffPage().then(function (staff) {
+      if (staff) { return start(); }
+    }).catch(showError);
+  }
+
+  function start() {
 
     $('apply-filters').addEventListener('click', render);
     $('product-search').addEventListener('input', render);
     $('category-filter').addEventListener('change', render);
     $('sort-products').addEventListener('change', render);
 
-    ShopHub.api('products').then(function (data) {
-      products = data.products;
+    return ShopHub.getProducts().then(function (list) {
+      products = list;
       render();
-    }).catch(function (error) {
-      $('sp-body').innerHTML = '<tr><td colspan="5" class="taskb-empty">' + ShopHub.escapeHtml(error.message) + '</td></tr>';
     });
   }
 

@@ -38,7 +38,7 @@
         return '<div class="co-line" data-vid="' + Number(item.VID) + '">' +
           '<div><strong>' + ShopHub.escapeHtml(item.name) + '</strong><br>' +
           '<small>Size ' + ShopHub.escapeHtml(item.size) + ' &middot; ' + ShopHub.escapeHtml(item.color) + '</small></div>' +
-          '<input class="co-qty" type="number" min="1" max="99" step="1" value="' + Number(item.qty) + '" ' +
+          '<input class="co-qty" type="number" min="1" max="' + ShopHub.MAX_QTY + '" step="1" value="' + Number(item.qty) + '" ' +
           'aria-label="Quantity for ' + ShopHub.escapeHtml(item.name) + '">' +
           '<span class="co-line-price">' + ShopHub.money(item.price * item.qty) + '</span>' +
           '<button type="button" class="taskb-secondary co-remove">Remove</button></div>';
@@ -57,7 +57,7 @@
     var cart = ShopHub.getCart();
     var line = cart.find(function (item) { return item.VID === vid; });
     if (!line) { return; }
-    line.qty = Number.isFinite(qty) && qty >= 1 ? Math.min(qty, 99) : 1;
+    line.qty = Number.isFinite(qty) && qty >= 1 ? Math.min(qty, ShopHub.MAX_QTY) : 1;
     ShopHub.saveCart(cart);
     input.value = String(line.qty);
     row.querySelector('.co-line-price').textContent = ShopHub.money(line.price * line.qty);
@@ -74,10 +74,11 @@
     render();
   }
 
-  function showConfirmation(orderId, email) {
+  function showConfirmation(order, email) {
     $('co-form-panel').innerHTML =
       '<h2>Thank you for your order!</h2>' +
-      '<p>Your order <strong>#' + Number(orderId) + '</strong> has been placed. Its status is <strong>Pending</strong>.</p>' +
+      '<p>Your order <strong>#' + Number(order.OID) + '</strong> has been placed. Its status is <strong>' +
+      ShopHub.escapeHtml(order.OrderStatus) + '</strong>. Total: <strong>' + ShopHub.money(order.Total) + '</strong>.</p>' +
       '<p class="taskb-muted">The order is saved under ' + ShopHub.escapeHtml(email) + '.</p>' +
       '<div class="taskb-button-row"><a class="taskb-primary" href="products.php">Continue Shopping</a></div>';
   }
@@ -91,25 +92,25 @@
     }
 
     var customer = {
-      Fname: form.elements.Fname.value.trim(),
-      Lname: form.elements.Lname.value.trim(),
-      Email: form.elements.Email.value.trim(),
-      Address: form.elements.Address.value.trim()
+      fname: form.elements.Fname.value.trim(),
+      lname: form.elements.Lname.value.trim(),
+      email: form.elements.Email.value.trim(),
+      address: form.elements.Address.value.trim()
     };
-    if (!customer.Fname || !customer.Lname || !customer.Email || !customer.Address) {
+    if (!customer.fname || !customer.lname || !customer.email || !customer.address) {
       ShopHub.showMessage(message, 'Please fill in your name, email and shipping address.', 'error');
       return;
     }
 
-    customer.items = cart.map(function (item) { return { VID: item.VID, Quantity: item.qty }; });
+    var items = cart.map(function (item) { return { vid: item.VID, quantity: item.qty }; });
 
     placeButton.disabled = true;
     ShopHub.showMessage(message, 'Placing your order...', 'info');
 
-    ShopHub.api('checkout', { method: 'POST', body: customer }).then(function (result) {
+    ShopHub.placeOrder(customer, items).then(function (order) {
       ShopHub.clearCart();
       render();
-      showConfirmation(result.orderId, customer.Email);
+      showConfirmation(order, customer.email);
     }).catch(function (error) {
       placeButton.disabled = false;
       ShopHub.showMessage(message, error.message, 'error');

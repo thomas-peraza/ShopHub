@@ -148,28 +148,32 @@
   }
 
   function init() {
-    if (!ShopHub.initStaffPage()) { return; }
+    ShopHub.initStaffPage().then(function (staff) {
+      if (staff) { return start(); }
+    }).catch(function (error) {
+      if (error.status === 401) { return; }
+      ShopHub.showMessage($('rp-message'), error.message, 'error');
+    });
+  }
 
+  function start() {
     var form = $('report-form');
     form.addEventListener('submit', function (e) { e.preventDefault(); generate(); });
     form.addEventListener('reset', function () { setTimeout(generate, 0); });
 
-    Promise.all([
+    return Promise.all([
       ShopHub.staffApi('orders'),
       ShopHub.staffApi('reports'),
       ShopHub.staffApi('inventory'),
-      ShopHub.api('products')
+      ShopHub.getProducts()
     ]).then(function (results) {
       data.orders = results[0].orders;
       data.sales = results[1].sales;
       data.lowStock = results[1].lowStock;
       data.variants = results[2].variants;
-      data.products = results[3].products;
+      data.products = results[3];
       drawMetrics();
       generate();
-    }).catch(function (error) {
-      if (error.status === 401) { return; }
-      ShopHub.showMessage($('rp-message'), error.message, 'error');
     });
   }
 

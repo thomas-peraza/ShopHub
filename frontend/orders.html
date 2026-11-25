@@ -1509,9 +1509,11 @@
                 }
             });
 
-            if (ShopHub.initStaffPage()) {
-                loadOrders();
-            }
+            ShopHub.initStaffPage().then(staff => {
+                if (staff) {
+                    loadOrders();
+                }
+            }).catch(error => showToast(error.message));
         });
     </script>
 

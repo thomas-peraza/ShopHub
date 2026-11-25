@@ -7,6 +7,14 @@
 
   var sizeSelect, colorSelect, quantityInput, addButton, message, stockNote;
 
+  function addStyles() {
+    var style = document.createElement('style');
+    style.textContent =
+      '.taskb-related-grid a{color:#006b35;font-weight:700;text-decoration:none;line-height:1.6}' +
+      '.taskb-related-grid + .taskb-button-row{margin-top:20px}';
+    document.head.appendChild(style);
+  }
+
   function setUnavailable(text) {
     $('pd-name').textContent = 'Product not available';
     $('pd-category').textContent = '';
@@ -32,18 +40,14 @@
     var sizes = [];
     variants.forEach(function (v) { if (sizes.indexOf(v.Size) === -1) { sizes.push(v.Size); } });
     sizeSelect.innerHTML = '<option value="">Select a Size</option>' +
-      sizes.map(function (s) {
+      ShopHub.sortSizes(sizes).map(function (s) {
         return '<option value="' + ShopHub.escapeHtml(s) + '">' + ShopHub.escapeHtml(s) + '</option>';
       }).join('');
     fillColors();
   }
 
-  function variantsForSize(size) {
-    return variants.filter(function (v) { return v.Size === size; });
-  }
-
   function fillColors() {
-    var forSize = variantsForSize(sizeSelect.value);
+    var forSize = variants.filter(function (v) { return v.Size === sizeSelect.value; });
     colorSelect.innerHTML = '<option value="">Select a Color</option>' +
       forSize.map(function (v) {
         var out = Number(v.StockQuantity) <= 0;
@@ -71,13 +75,13 @@
     var variant = selectedVariant();
     if (!variant) {
       stockNote.textContent = 'Choose a size and color to see availability.';
-      quantityInput.removeAttribute('max');
+      quantityInput.max = String(ShopHub.MAX_QTY);
       return;
     }
     var stock = Number(variant.StockQuantity);
     stockNote.textContent = stock > 0 ? stock + ' in stock.' : 'Out of stock.';
-    quantityInput.max = String(Math.max(1, stock));
-    if (Number(quantityInput.value) > stock) { quantityInput.value = String(Math.max(1, stock)); }
+    quantityInput.max = String(Math.max(1, Math.min(stock, ShopHub.MAX_QTY)));
+    if (Number(quantityInput.value) > Number(quantityInput.max)) { quantityInput.value = quantityInput.max; }
   }
 
   function onAddToCart(event) {
@@ -103,6 +107,11 @@
         'error');
       return;
     }
+    if (quantity + already > ShopHub.MAX_QTY) {
+      ShopHub.showMessage(message, 'You can order at most ' + ShopHub.MAX_QTY + ' of one item' +
+        (already > 0 ? ', and ' + already + ' are already in your bag.' : '.'), 'error');
+      return;
+    }
 
     ShopHub.addToCart({
       VID: variant.VID,
@@ -119,10 +128,10 @@
 
   function loadRelated() {
     var grid = $('pd-related');
-    return ShopHub.api('products').then(function (data) {
-      var others = data.products.filter(function (p) { return p.PID !== product.PID; });
-      var same = others.filter(function (p) { return p.CategoryName === product.CategoryName; });
-      var rest = others.filter(function (p) { return p.CategoryName !== product.CategoryName; });
+    return ShopHub.getProducts().then(function (products) {
+      var others = products.filter(function (p) { return p.PID !== product.PID; });
+      var same = others.filter(function (p) { return p.CategoryID === product.CategoryID; });
+      var rest = others.filter(function (p) { return p.CategoryID !== product.CategoryID; });
       var picks = same.concat(rest).slice(0, 3);
       $('pd-related-note').textContent = same.length ? 'More from ' + product.CategoryName + ' and other favorites.' :
         'Other products you may like.';
@@ -136,14 +145,6 @@
     });
   }
 
-  function addStyles() {
-    var style = document.createElement('style');
-    style.textContent =
-      '.taskb-related-grid a{color:#006b35;font-weight:700;text-decoration:none;line-height:1.6}' +
-      '.taskb-related-grid + .taskb-button-row{margin-top:20px}';
-    document.head.appendChild(style);
-  }
-
   function init() {
     addStyles();
     sizeSelect = $('product-size');
@@ -154,18 +155,14 @@
     stockNote = $('pd-stock');
 
     var pid = new URLSearchParams(window.location.search).get('pid');
-    if (!pid || !/^[0-9]+$/.test(pid)) {
+    if (!pid || !/^[1-9][0-9]*$/.test(pid)) {
       setUnavailable('No product was selected. Please choose one from the Products page.');
       return;
     }
 
-    ShopHub.api('products', { params: { pid: pid } }).then(function (data) {
-      product = data.products[0];
-      if (!product) {
-        setUnavailable('This product could not be found or is no longer available.');
-        return;
-      }
-      variants = product.variants || [];
+    ShopHub.getProduct(pid).then(function (found) {
+      product = found;
+      variants = product.Variants || [];
       fillProduct();
       if (!variants.length) {
         setUnavailable('This product has no sizes or colors available right now.');
@@ -179,7 +176,9 @@
       $('add-to-cart-form').addEventListener('submit', onAddToCart);
       return loadRelated();
     }).catch(function (error) {
-      setUnavailable(error.message);
+      setUnavailable(error.status === 404
+        ? 'This product could not be found or is no longer available.'
+        : error.message);
     });
   }
 
