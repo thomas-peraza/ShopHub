@@ -11,7 +11,7 @@ if (PHP_SAPI !== 'cli') {
     http_response_code(404);
     exit("CLI only\n");
 }
-require __DIR__ . '/db.php';
+require __DIR__ . '/config/database.php';
 
 $databaseDir = getenv('SHOPHUB_DATABASE_DIR') ?: '/var/www/database';
 $createFile = $databaseDir . '/create.sql';
@@ -21,7 +21,7 @@ if (!is_file($createFile) || !is_file($loadFile)) {
     exit(1);
 }
 
-$pdo = get_db();
+$pdo = db();
 $schemaTables = ['CUSTOMER','CATEGORY','STAFF','ORDERS','PRODUCT','PRODUCT_VARIANT','CONTAINS','INVENTORY_UPDATE'];
 $tableMarks = implode(',', array_fill(0, count($schemaTables), '?'));
 $tableCheck = $pdo->prepare("SELECT COUNT(*) FROM information_schema.tables WHERE table_schema=DATABASE() AND table_name IN ({$tableMarks})");
