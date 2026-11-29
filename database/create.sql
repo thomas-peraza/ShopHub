@@ -10,7 +10,7 @@ CREATE TABLE CUSTOMER (
     CID INT PRIMARY KEY,
     Fname VARCHAR(50) NOT NULL,
     Lname VARCHAR(50) NOT NULL,
-    Email VARCHAR(100) UNIQUE NOT NULL, -- Enforce the candidate key and FD: Email -> CID
+    Email VARCHAR(100) UNIQUE NOT NULL, 
     Address VARCHAR(255) NOT NULL
 );
 
