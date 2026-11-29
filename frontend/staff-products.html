@@ -12,7 +12,6 @@
 
     <div class="taskb-admin-layout">
 
-        <!-- STAFF SIDEBAR -->
         <aside class="taskb-sidebar">
 
             <a href="staff-dashboard.html" class="taskb-sidebar-brand">
@@ -58,10 +57,8 @@
 
         </aside>
 
-        <!-- MAIN STAFF AREA -->
         <div class="taskb-admin-content">
 
-            <!-- TOP BAR -->
             <div class="taskb-topbar">
                 <span>Staff Portal / Products</span>
                 <strong>Staff User</strong>
@@ -69,7 +66,6 @@
 
             <main class="taskb-admin-main">
 
-                <!-- PAGE HEADING -->
                 <div class="staff-page-heading">
                     <div>
                         <h1>Product Management</h1>
@@ -84,7 +80,6 @@
                     </a>
                 </div>
 
-                <!-- SUMMARY CARDS -->
                 <section class="staff-summary-grid" aria-label="Product summary">
 
                     <article class="staff-summary-card">
@@ -130,7 +125,6 @@
 
                 </section>
 
-                <!-- PRODUCT CATALOG -->
                 <section class="taskb-panel">
 
                     <div class="staff-panel-heading">
@@ -140,10 +134,6 @@
                             currently listed in ShopHub.
                         </p>
                     </div>
-
-                    <!-- Phase 4:
-                         Connect filters to PRODUCT
-                         and CATEGORY database queries. -->
 
                     <form class="taskb-plain-form" action="#" method="get" onsubmit="return false;">
 
@@ -174,6 +164,9 @@
                                         Jeans
                                     </option>
                                     <option value="4">
+                                        Jackets
+                                    </option>
+                                    <option value="5">
                                         Accessories
                                     </option>
                                 </select>
@@ -202,13 +195,9 @@
                         </div>
 
                         <div class="taskb-form-actions">
-                            <button type="button" disabled>
+                            <button type="button" id="apply-filters">
                                 Apply Filters
                             </button>
-                            <span class="taskb-muted">
-                                Filters will be connected
-                                in Phase 4.
-                            </span>
                         </div>
 
                     </form>
@@ -226,116 +215,19 @@
                                 </tr>
                             </thead>
 
-                            <tbody>
+                            <tbody id="sp-body">
                                 <tr>
-                                    <td>1</td>
-                                    <td>Classic Crew Tee</td>
-                                    <td>T-Shirts</td>
-                                    <td>$19.99</td>
-                                    <td>
-                                        <button type="button" disabled>
-                                            Edit
-                                        </button>
-                                    </td>
-                                </tr>
-
-                                <tr>
-                                    <td>2</td>
-                                    <td>Relaxed Fit Tee</td>
-                                    <td>T-Shirts</td>
-                                    <td>$24.99</td>
-                                    <td>
-                                        <button type="button" disabled>
-                                            Edit
-                                        </button>
-                                    </td>
-                                </tr>
-
-                                <tr>
-                                    <td>3</td>
-                                    <td>Everyday Hoodie</td>
-                                    <td>Hoodies</td>
-                                    <td>$49.99</td>
-                                    <td>
-                                        <button type="button" disabled>
-                                            Edit
-                                        </button>
-                                    </td>
-                                </tr>
-
-                                <tr>
-                                    <td>4</td>
-                                    <td>Zip-Up Hoodie</td>
-                                    <td>Hoodies</td>
-                                    <td>$54.99</td>
-                                    <td>
-                                        <button type="button" disabled>
-                                            Edit
-                                        </button>
-                                    </td>
-                                </tr>
-
-                                <tr>
-                                    <td>5</td>
-                                    <td>Slim Fit Jeans</td>
-                                    <td>Jeans</td>
-                                    <td>$64.00</td>
-                                    <td>
-                                        <button type="button" disabled>
-                                            Edit
-                                        </button>
-                                    </td>
-                                </tr>
-
-                                <tr>
-                                    <td>6</td>
-                                    <td>Classic Denim Jeans</td>
-                                    <td>Jeans</td>
-                                    <td>$59.99</td>
-                                    <td>
-                                        <button type="button" disabled>
-                                            Edit
-                                        </button>
-                                    </td>
-                                </tr>
-
-                                <tr>
-                                    <td>7</td>
-                                    <td>Canvas Tote Bag</td>
-                                    <td>Accessories</td>
-                                    <td>$18.99</td>
-                                    <td>
-                                        <button type="button" disabled>
-                                            Edit
-                                        </button>
-                                    </td>
-                                </tr>
-
-                                <tr>
-                                    <td>8</td>
-                                    <td>Everyday Cap</td>
-                                    <td>Accessories</td>
-                                    <td>$22.00</td>
-                                    <td>
-                                        <button type="button" disabled>
-                                            Edit
-                                        </button>
-                                    </td>
+                                    <td colspan="5" class="taskb-empty">Loading...</td>
                                 </tr>
                             </tbody>
                         </table>
 
                     </div>
 
-                    <p class="staff-table-note">
-                        Displaying 8 sample products.
-                        Product data will be retrieved
-                        from the database in Phase 4.
-                    </p>
+                    <p class="staff-table-note" id="sp-note">Loading products...</p>
 
                 </section>
 
-                <!-- ADD PRODUCT FORM -->
                 <section class="taskb-panel" id="add-product">
 
                     <div class="staff-panel-heading">
@@ -345,10 +237,6 @@
                             to create a product listing.
                         </p>
                     </div>
-
-                    <!-- Phase 4:
-                         Insert submitted values into
-                         the PRODUCT relation. -->
 
                     <form class="taskb-plain-form" action="#" method="post" onsubmit="return false;">
 
@@ -380,6 +268,9 @@
                                         Jeans
                                     </option>
                                     <option value="4">
+                                        Jackets
+                                    </option>
+                                    <option value="5">
                                         Accessories
                                     </option>
                                 </select>
@@ -429,7 +320,6 @@
 
                 </section>
 
-                <!-- PRODUCT VARIANTS -->
                 <section class="taskb-panel">
 
                     <div class="staff-panel-heading">
@@ -459,13 +349,14 @@
             <footer class="taskb-footer">
                 &copy; 2026 ShopHub.
                 Staff Product Management Interface.
-                Database integration planned for Phase 4.
             </footer>
 
         </div>
 
     </div>
 
+  <script src="js/shophub.js"></script>
+  <script src="js/staff-products.js"></script>
 </body>
 
 </html>

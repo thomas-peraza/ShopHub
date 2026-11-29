@@ -10,7 +10,6 @@
 
 <body class="staff-login-page">
 
-    <!-- ShopHub Header -->
     <header class="staff-login-header">
         <a href="index.php" class="staff-login-brand">
 
@@ -21,14 +20,13 @@
 
         <nav class="staff-login-nav">
             <a href="index.php">Home</a>
-            <a href="products.html">Products</a>
+            <a href="products.php">Products</a>
             <a href="staff-login.html" class="active">
                 Staff Login
             </a>
         </nav>
     </header>
 
-    <!-- Login Content -->
     <main class="staff-login-main">
 
         <section class="staff-login-card">
@@ -42,8 +40,6 @@
                 </p>
             </div>
 
-            <!-- Phase 3: Interface only.
-                 Authentication will be added in Phase 4. -->
             <form class="staff-login-form" id="staff-login-form" action="#" method="post">
 
                 <div class="staff-login-field">
@@ -64,13 +60,12 @@
                         autocomplete="current-password" required>
                 </div>
 
-                <button type="button" class="staff-login-button" disabled>
+                <button type="submit" class="staff-login-button" id="staff-login-submit">
                     Sign In
                 </button>
 
-                <p class="staff-login-notice">
-                    Login authentication will be
-                    available in Phase 4.
+                <p class="staff-login-notice" id="staff-login-message">
+                    Use your ShopHub staff email and password.
                 </p>
 
             </form>
@@ -91,13 +86,14 @@
 
     </main>
 
-    <!-- Footer -->
     <footer class="staff-login-footer">
         <p>
             &copy; 2026 ShopHub. All rights reserved.
         </p>
     </footer>
 
+  <script src="js/shophub.js"></script>
+  <script src="js/staff-login.js"></script>
 </body>
 
 </html>

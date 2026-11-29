@@ -46,35 +46,33 @@
         <section class="taskb-metrics">
           <article>
             <small>Total Stock</small>
-            <strong>—</strong>
-            <span>From PRODUCT_VARIANT</span>
+            <strong id="inv-total">—</strong>
+            <span id="inv-total-note">Loading...</span>
           </article>
 
           <article>
             <small>In Stock</small>
-            <strong>—</strong>
-            <span>Calculated in Phase 4</span>
+            <strong id="inv-instock">—</strong>
+            <span id="inv-instock-note">Loading...</span>
           </article>
 
           <article>
             <small>Low Stock</small>
-            <strong>—</strong>
-            <span>Calculated in Phase 4</span>
+            <strong id="inv-low">—</strong>
+            <span id="inv-low-note">Loading...</span>
           </article>
 
           <article>
             <small>Out of Stock</small>
-            <strong>—</strong>
-            <span>Calculated in Phase 4</span>
+            <strong id="inv-out">—</strong>
+            <span id="inv-out-note">Loading...</span>
           </article>
         </section>
 
         <section class="taskb-panel">
           <h2>Inventory Directory</h2>
 
-          <!-- Phase 4: Query PRODUCT, PRODUCT_VARIANT,
-             and CATEGORY using these filters. -->
-          <form class="taskb-filter-grid" action="#" method="get">
+          <form class="taskb-filter-grid" id="inventory-filter-form" action="#" method="get">
             <div>
               <label for="inventory-search">Search Inventory</label>
               <input id="inventory-search" name="keyword" type="search" placeholder="Product name or ID">
@@ -84,11 +82,6 @@
               <label for="inventory-category">Category</label>
               <select id="inventory-category" name="CategoryID">
                 <option value="">All Categories</option>
-                <option value="1">T-Shirts</option>
-                <option value="2">Hoodies</option>
-                <option value="3">Jeans</option>
-                <option value="4">Jackets</option>
-                <option value="5">Accessories</option>
               </select>
             </div>
 
@@ -103,7 +96,7 @@
             </div>
 
             <div class="taskb-form-actions">
-              <button type="button" disabled>Search</button>
+              <button type="submit">Search</button>
               <button type="reset" class="taskb-secondary">Clear</button>
             </div>
           </form>
@@ -122,12 +115,9 @@
                   <th>Actions</th>
                 </tr>
               </thead>
-              <tbody>
+              <tbody id="inv-body">
                 <tr>
-                  <td colspan="8" class="taskb-empty">
-                    Inventory records will appear here after
-                    database integration in Phase 4.
-                  </td>
+                  <td colspan="8" class="taskb-empty">Loading...</td>
                 </tr>
               </tbody>
             </table>
@@ -137,11 +127,10 @@
         <section class="taskb-panel" id="update-stock">
           <h2>Update Inventory</h2>
           <p class="taskb-muted">
-            Stock changes will be recorded in INVENTORY_UPDATE
-            during Phase 4.
+            Every stock change is recorded in INVENTORY_UPDATE.
           </p>
 
-          <form class="taskb-plain-form" action="#" method="post">
+          <form class="taskb-plain-form" id="stock-form" action="#" method="post">
             <div class="taskb-two-col">
               <div>
                 <label for="vid">Product Variant ID (VID)</label>
@@ -166,11 +155,13 @@
             </div>
 
             <div class="taskb-button-row">
-              <button type="button" disabled>Update Stock</button>
+              <button type="submit" id="update-stock-button">Update Stock</button>
               <button type="reset" class="taskb-secondary">
                 Clear Form
               </button>
             </div>
+
+            <p id="stock-message" hidden></p>
           </form>
         </section>
       </main>
@@ -180,6 +171,8 @@
       </footer>
     </div>
   </div>
+  <script src="js/shophub.js"></script>
+  <script src="js/inventory.js"></script>
 </body>
 
 </html>

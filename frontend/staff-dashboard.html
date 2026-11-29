@@ -44,40 +44,36 @@
           <p>Manage products, orders, inventory, and customers.</p>
         </div>
 
-        <!-- Phase 4: Populate from database aggregate queries. -->
         <section class="taskb-metrics">
           <article>
             <small>Total Orders</small>
-            <strong>—</strong>
-            <span>Awaiting ORDER query</span>
+            <strong id="dash-orders">—</strong>
+            <span id="dash-orders-note">Loading...</span>
           </article>
 
           <article>
             <small>Total Products</small>
-            <strong>—</strong>
-            <span>Awaiting PRODUCT query</span>
+            <strong id="dash-products">—</strong>
+            <span id="dash-products-note">Loading...</span>
           </article>
 
           <article>
             <small>Total Customers</small>
-            <strong>—</strong>
-            <span>Awaiting CUSTOMER query</span>
+            <strong id="dash-customers">—</strong>
+            <span id="dash-customers-note">Loading...</span>
           </article>
 
           <article>
             <small>Low Stock Items</small>
-            <strong>—</strong>
-            <span>Awaiting inventory query</span>
+            <strong id="dash-low">—</strong>
+            <span id="dash-low-note">Loading...</span>
           </article>
         </section>
 
         <div class="taskb-report-grid">
           <section class="taskb-panel">
-            <h2>Orders (Last 30 Days)</h2>
-            <div class="taskb-chart-placeholder">
-              Orders Chart Placeholder
-              <small>Database results will populate this chart.</small>
-            </div>
+            <h2>Recent Order Activity</h2>
+            <div class="taskb-chart-placeholder" id="dash-chart">Loading...</div>
           </section>
 
           <section class="taskb-panel">
@@ -92,11 +88,9 @@
                     <th>Status</th>
                   </tr>
                 </thead>
-                <tbody>
+                <tbody id="dash-recent">
                   <tr>
-                    <td colspan="4" class="taskb-empty">
-                      Recent orders will appear in Phase 4.
-                    </td>
+                    <td colspan="4" class="taskb-empty">Loading...</td>
                   </tr>
                 </tbody>
               </table>
@@ -107,7 +101,7 @@
         <section class="taskb-panel">
           <h2>Quick Actions</h2>
           <div class="taskb-quick-actions">
-            <a href="products.html">Browse Products</a>
+            <a href="products.php">Browse Products</a>
             <a href="inventory.html#update-stock">Update Inventory</a>
             <a href="orders.html">View Orders</a>
             <a href="staff-management.html">Manage Staff</a>
@@ -121,6 +115,8 @@
       </footer>
     </div>
   </div>
+  <script src="js/shophub.js"></script>
+  <script src="js/staff-dashboard.js"></script>
 </body>
 
 </html>

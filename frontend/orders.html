@@ -421,9 +421,16 @@
         .orders-page .btn-icon-action {
             border: 1px solid var(--orders-border);
             background: white;
+            color: var(--orders-primary);
+            font-size: 13px;
+            font-weight: 700;
             border-radius: 7px;
-            padding: 8px;
+            padding: 8px 12px;
             margin-right: 5px;
+        }
+
+        .orders-page .btn-icon-action:hover {
+            background: var(--orders-mint);
         }
 
         .orders-page .btn-icon-action svg {
@@ -637,7 +644,6 @@
 
     <div class="staff-layout">
 
-        <!-- SIDEBAR -->
         <aside class="sidebar">
             <a href="staff-dashboard.html" class="brand-logo">
 
@@ -650,7 +656,7 @@
                 <a href="staff-dashboard.html">
                     Dashboard
                 </a>
-                <a href="products.html">
+                <a href="staff-products.html">
                     Products
                 </a>
                 <a href="inventory.html">
@@ -674,7 +680,6 @@
             </div>
         </aside>
 
-        <!-- MAIN CONTENT -->
         <div class="content-area">
 
             <header class="top-navbar">
@@ -691,7 +696,6 @@
                     <p>Search, view, and manage customer orders.</p>
                 </div>
 
-                <!-- ORDER METRICS -->
                 <section class="metrics-grid" aria-label="Order overview">
 
                     <div class="metric-card">
@@ -728,7 +732,6 @@
 
                 </section>
 
-                <!-- SEARCH AND FILTERS -->
                 <section class="controls-card">
 
                     <div class="search-box">
@@ -759,7 +762,6 @@
                     </button>
                 </section>
 
-                <!-- ORDERS TABLE -->
                 <section class="table-card">
                     <div class="table-responsive">
                         <table class="orders-table" id="ordersTable">
@@ -778,11 +780,10 @@
                                 <tr>
                                     <td colspan="7" class="empty-state-cell">
                                         <div class="empty-state-title">
-                                            No Orders Loaded
+                                            Loading Orders
                                         </div>
                                         <div class="empty-state-desc">
-                                            Order records will appear after
-                                            database integration in Phase 4.
+                                            Please wait while the orders load.
                                         </div>
                                     </td>
                                 </tr>
@@ -814,7 +815,6 @@
         </div>
     </div>
 
-    <!-- ORDER DETAILS MODAL -->
     <div id="orderDetailsModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modalOrderTitle">
 
         <div class="modal-window">
@@ -923,7 +923,6 @@
         </div>
     </div>
 
-    <!-- UPDATE ORDER STATUS MODAL -->
     <div id="updateStatusModal" class="modal-overlay" role="dialog" aria-modal="true"
         aria-labelledby="modalUpdateTitle">
 
@@ -935,14 +934,12 @@
                     aria-label="Close">&times;</button>
             </div>
 
-            <!-- Phase 3: Interface only.
-             Phase 4: Connect to ORDER update endpoint. -->
             <form id="orderStatusUpdateForm" action="#" method="post">
 
                 <div class="modal-body">
                     <p style="color:#6b7280;font-size:14px;">
                         Select an order and choose its new status.
-                        Changes are preview-only until Phase 4.
+                        The change is saved in the ORDERS table.
                     </p>
 
                     <label for="updateOrderSelect">Select Order</label>
@@ -981,7 +978,7 @@
                     </button>
 
                     <button type="submit" class="action-btn-green">
-                        Preview Status Update
+                        Save Status Update
                     </button>
                 </div>
 
@@ -989,18 +986,17 @@
         </div>
     </div>
 
-    <!-- TOAST -->
     <div id="statusToast" class="toast-notification" role="status" aria-live="polite">
         <span>✓</span>
-        <span id="toastMessage">Preview updated.</span>
+        <span id="toastMessage">Saved.</span>
     </div>
 
+    <script src="js/shophub.js"></script>
     <script>
 
         let ordersData = [];
         let currentActiveOid = null;
 
-        /* Allow Phase 4 to supply actual database results. */
         function setOrdersData(records) {
             if (!Array.isArray(records)) {
                 ordersData = [];
@@ -1022,6 +1018,7 @@
                         order.status ??
                         order.OrderStatus ??
                         "Pending",
+                    total: Number(order.total ?? order.Total),
                     items: Array.isArray(order.items)
                         ? order.items.map(item => ({
                             vid: item.vid ?? item.VID ?? null,
@@ -1043,6 +1040,12 @@
             return items.reduce(
                 (sum, item) => sum + item.qty * item.price, 0
             );
+        }
+
+        function orderTotal(order) {
+            return order.items.length
+                ? calculateOrderTotal(order.items)
+                : (Number.isFinite(order.total) ? order.total : 0);
         }
 
         function escapeHtml(value) {
@@ -1114,10 +1117,10 @@
             }
 
             records.forEach(order => {
-                const total = calculateOrderTotal(order.items);
-                const itemCount = order.items.reduce(
-                    (sum, item) => sum + item.qty, 0
-                );
+                const total = orderTotal(order);
+                const itemCount = order.items.length
+                    ? order.items.reduce((sum, item) => sum + item.qty, 0)
+                    : null;
 
                 const tr = document.createElement("tr");
 
@@ -1134,7 +1137,7 @@
                 </span>
             </td>
             <td>${escapeHtml(order.orderDate)}</td>
-            <td>${itemCount} item(s)</td>
+            <td>${itemCount === null ? "—" : itemCount + " item(s)"}</td>
             <td class="price-cell">
                 $${total.toFixed(2)}
             </td>
@@ -1291,7 +1294,7 @@
                     '<tr><td colspan="4">No items available.</td></tr>';
             }
 
-            const subtotal = calculateOrderTotal(order.items);
+            const subtotal = orderTotal(order);
             const tax = subtotal * 0.0825;
 
             document.getElementById("detailSubtotal").textContent =
@@ -1373,11 +1376,7 @@
             }, 3500);
         }
 
-        /*
-         * Phase 3: Update only local in-memory records.
-         * No database writes or PHP requests occur.
-         */
-        function handleStatusFormSubmit(event) {
+        async function handleStatusFormSubmit(event) {
             event.preventDefault();
 
             const oid = Number(document.getElementById(
@@ -1391,9 +1390,17 @@
             const order = ordersData.find(o => o.oid === oid);
 
             if (!order) {
-                showToast(
-                    "No order selected. Database records are not loaded."
-                );
+                showToast("Please select an order first.");
+                return;
+            }
+
+            try {
+                await ShopHub.staffApi("orders", {
+                    method: "PATCH",
+                    body: { OID: oid, OrderStatus: newStatus }
+                });
+            } catch (error) {
+                showToast(error.message);
                 return;
             }
 
@@ -1402,10 +1409,46 @@
             closeUpdateStatusModal();
             filterOrdersTable();
 
-            showToast(
-                `Preview: Order #${oid} changed to ${newStatus}. ` +
-                "Not saved to database."
-            );
+            showToast(`Order #${oid} changed to ${newStatus}.`);
+        }
+
+        async function loadOrders() {
+            try {
+                const data = await ShopHub.staffApi("orders");
+
+                setOrdersData(data.orders.map(o => ({
+                    OID: o.OID,
+                    CID: o.CID,
+                    customerName: `${o.Fname} ${o.Lname}`,
+                    email: o.Email,
+                    address: o.Address,
+                    orderDate: ShopHub.dateOnly(o.OrderDate),
+                    OrderStatus: o.OrderStatus,
+                    total: o.Total,
+                    items: (o.items || []).map(i => ({
+                        VID: i.VID,
+                        name: i.name,
+                        qty: i.Quantity,
+                        price: i.UnitPrice
+                    }))
+                })));
+            } catch (error) {
+                if (error.status === 401) {
+                    return;
+                }
+                document.getElementById("ordersTableBody").innerHTML = `
+            <tr>
+                <td colspan="7" class="empty-state-cell">
+                    <div class="empty-state-title">
+                        Orders could not be loaded
+                    </div>
+                    <div class="empty-state-desc">
+                        ${escapeHtml(error.message)}
+                    </div>
+                </td>
+            </tr>
+        `;
+            }
         }
 
         document.addEventListener("DOMContentLoaded", () => {
@@ -1466,8 +1509,11 @@
                 }
             });
 
-            /* Empty query-result placeholder for Phase 3. */
-            setOrdersData([]);
+            ShopHub.initStaffPage().then(staff => {
+                if (staff) {
+                    loadOrders();
+                }
+            }).catch(error => showToast(error.message));
         });
     </script>
 

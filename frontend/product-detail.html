@@ -10,7 +10,6 @@
 
 <body class="taskb-store">
 
-    <!-- Customer Navigation -->
     <header class="shop-header">
         <a class="shop-brand" href="index.php">
             <img src="images/ShopHub Logo.png" alt="" class="shophub-brand-icon">
@@ -19,7 +18,7 @@
 
         <nav aria-label="Customer navigation">
             <a href="index.php">Home</a>
-            <a href="products.html">Products</a>
+            <a href="products.php">Products</a>
             <a href="checkout.html">Shopping Bag</a>
             <a href="staff-login.html">Staff Login</a>
         </nav>
@@ -27,21 +26,19 @@
 
     <main class="taskb-store-main">
 
-        <!-- Breadcrumb Navigation -->
         <p class="taskb-breadcrumb">
             <a href="index.php">Home</a>
             &rsaquo;
-            <a href="products.html">Products</a>
+            <a href="products.php">Products</a>
             &rsaquo;
             Product Details
         </p>
 
         <div class="taskb-detail-grid">
 
-            <!-- Product Images -->
             <section class="taskb-gallery">
 
-                <div class="taskb-large-placeholder">
+                <div class="taskb-large-placeholder" id="pd-image">
                     Classic Crew Tee Image
                     <small>
                         Product image will be added later.
@@ -57,44 +54,24 @@
 
             </section>
 
-            <!-- Product Information -->
             <section class="taskb-detail-info">
 
-                <span class="taskb-eyebrow">
-                    T-SHIRTS
-                </span>
+                <span class="taskb-eyebrow" id="pd-category">Loading...</span>
 
-                <h1>Classic Crew Tee</h1>
+                <h1 id="pd-name">Loading product...</h1>
 
                 <p class="taskb-rating">
                     Customer reviews will be
                     available in a future version.
                 </p>
 
-                <p class="taskb-detail-price">
-                    $19.99
-                </p>
+                <p class="taskb-detail-price" id="pd-price">&nbsp;</p>
 
-                <p>
-                    A comfortable, classic crew-neck
-                    T-shirt designed for everyday wear.
-                    Its versatile style makes it easy
-                    to pair with jeans, jackets,
-                    and other essentials.
-                </p>
+                <p id="pd-description"></p>
 
-                <p class="taskb-muted">
-                    Product information is currently
-                    displayed as sample data.
-                    In Phase 4, details will be retrieved
-                    from the PRODUCT table.
-                </p>
+                <p class="taskb-muted" id="pd-stock"></p>
 
-                <!-- Phase 4:
-                     Retrieve available product variants
-                     from PRODUCT_VARIANT using PID. -->
-
-                <form class="taskb-plain-form" action="#" method="post">
+                <form class="taskb-plain-form" id="add-to-cart-form" action="#" method="post">
 
                     <label for="product-size">
                         Select Size
@@ -104,10 +81,6 @@
                         <option value="">
                             Select a Size
                         </option>
-                        <option value="S">Small</option>
-                        <option value="M">Medium</option>
-                        <option value="L">Large</option>
-                        <option value="XL">Extra Large</option>
                     </select>
 
                     <label for="product-color">
@@ -118,9 +91,6 @@
                         <option value="">
                             Select a Color
                         </option>
-                        <option value="Black">Black</option>
-                        <option value="White">White</option>
-                        <option value="Gray">Gray</option>
                     </select>
 
                     <label for="quantity">
@@ -129,15 +99,9 @@
 
                     <input type="number" id="quantity" name="Quantity" min="1" value="1" required>
 
-                    <!-- Phase 4:
-                         Determine VID from selected
-                         size/color combination.
-                         Add selected variant and quantity
-                         to the customer's shopping bag. -->
-
                     <div class="taskb-button-row">
 
-                        <button type="button" disabled>
+                        <button type="submit" id="add-to-cart" disabled>
                             Add to Cart
                         </button>
 
@@ -147,10 +111,7 @@
 
                     </div>
 
-                    <p class="taskb-muted">
-                        Add to Cart functionality will
-                        be implemented in Phase 4.
-                    </p>
+                    <p id="pd-message" hidden></p>
 
                 </form>
 
@@ -166,35 +127,16 @@
 
         </div>
 
-        <!-- Related Products -->
         <section class="taskb-panel">
 
             <h2>Related Products</h2>
 
-            <p class="taskb-muted">
-                Related products will be retrieved
-                from the PRODUCT and CATEGORY
-                tables in Phase 4.
-            </p>
+            <p class="taskb-muted" id="pd-related-note"></p>
 
-            <div class="taskb-related-grid">
-
-                <div class="taskb-image-placeholder">
-                    Relaxed Graphic Tee
-                </div>
-
-                <div class="taskb-image-placeholder">
-                    Everyday Hoodie
-                </div>
-
-                <div class="taskb-image-placeholder">
-                    Denim Jacket
-                </div>
-
-            </div>
+            <div class="taskb-related-grid" id="pd-related"></div>
 
             <div class="taskb-button-row">
-                <a href="products.html" class="taskb-outline-link">
+                <a href="products.php" class="taskb-outline-link">
                     Browse All Products
                 </a>
             </div>
@@ -205,9 +147,10 @@
 
     <footer class="taskb-footer">
         &copy; 2026 ShopHub.
-        Database integration planned for Phase 4.
     </footer>
 
+  <script src="js/shophub.js"></script>
+  <script src="js/product-detail.js"></script>
 </body>
 
 </html>
