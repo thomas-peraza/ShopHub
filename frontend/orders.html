@@ -1414,24 +1414,33 @@
 
         async function loadOrders() {
             try {
-                const data = await ShopHub.staffApi("orders");
+                const [data, details] = await Promise.all([
+                    ShopHub.staffApi("orders"),
+                    ShopHub.getOrderDetails().catch(() => [])
+                ]);
 
-                setOrdersData(data.orders.map(o => ({
-                    OID: o.OID,
-                    CID: o.CID,
-                    customerName: `${o.Fname} ${o.Lname}`,
-                    email: o.Email,
-                    address: o.Address,
-                    orderDate: ShopHub.dateOnly(o.OrderDate),
-                    OrderStatus: o.OrderStatus,
-                    total: o.Total,
-                    items: (o.items || []).map(i => ({
-                        VID: i.VID,
-                        name: i.name,
-                        qty: i.Quantity,
-                        price: i.UnitPrice
-                    }))
-                })));
+                const detailsById = {};
+                details.forEach(d => { detailsById[d.OID] = d; });
+
+                setOrdersData(data.orders.map(o => {
+                    const d = detailsById[o.OID] || {};
+                    return {
+                        OID: o.OID,
+                        CID: d.CID ?? o.CID,
+                        customerName: `${o.Fname} ${o.Lname}`,
+                        email: o.Email,
+                        address: d.Address ?? o.Address,
+                        orderDate: ShopHub.dateOnly(o.OrderDate),
+                        OrderStatus: o.OrderStatus,
+                        total: o.Total,
+                        items: (d.Items || o.items || []).map(i => ({
+                            VID: i.VID,
+                            name: i.ProductName ? `${i.ProductName} (${i.Size}, ${i.Color})` : i.name,
+                            qty: i.Quantity,
+                            price: i.UnitPrice
+                        }))
+                    };
+                }));
             } catch (error) {
                 if (error.status === 401) {
                     return;

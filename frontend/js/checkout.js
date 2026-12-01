@@ -74,6 +74,42 @@
     render();
   }
 
+  function showOrderedItems(order) {
+    itemsBox.className = 'co-items';
+    itemsBox.innerHTML = order.Items.map(function (item) {
+      return '<div class="co-line">' +
+        '<div><strong>' + ShopHub.escapeHtml(item.ProductName) + '</strong><br>' +
+        '<small>Size ' + ShopHub.escapeHtml(item.Size) + ' &middot; ' + ShopHub.escapeHtml(item.Color) +
+        ' &middot; Qty ' + Number(item.Quantity) + '</small></div>' +
+        '<span></span>' +
+        '<span class="co-line-price">' + ShopHub.money(item.LineTotal) + '</span></div>';
+    }).join('');
+    $('co-subtotal').textContent = ShopHub.money(order.Total);
+    $('co-shipping').textContent = 'Free';
+    $('co-total').textContent = ShopHub.money(order.Total);
+  }
+
+  function refreshCart() {
+    var cart = ShopHub.getCart();
+    if (!cart.length) { return; }
+    ShopHub.getProducts().then(function (products) {
+      var priceByPid = {};
+      products.forEach(function (p) { priceByPid[p.PID] = Number(p.Price); });
+      var removed = [];
+      var kept = cart.filter(function (item) {
+        if (!(item.PID in priceByPid)) { removed.push(item.name); return false; }
+        item.price = priceByPid[item.PID];
+        return true;
+      });
+      ShopHub.saveCart(kept);
+      render();
+      if (removed.length) {
+        ShopHub.showMessage(message, removed.join(', ') + (removed.length === 1 ? ' is' : ' are') +
+          ' no longer available and was removed from your bag.', 'info');
+      }
+    }).catch(function () {  });
+  }
+
   function showConfirmation(order, email) {
     $('co-form-panel').innerHTML =
       '<h2>Thank you for your order!</h2>' +
@@ -109,7 +145,7 @@
 
     ShopHub.placeOrder(customer, items).then(function (order) {
       ShopHub.clearCart();
-      render();
+      showOrderedItems(order);
       showConfirmation(order, customer.email);
     }).catch(function (error) {
       placeButton.disabled = false;
@@ -124,6 +160,7 @@
     placeButton = $('place-order');
     addStyles();
     render();
+    refreshCart();
     itemsBox.addEventListener('change', onItemsChange);
     itemsBox.addEventListener('click', onItemsClick);
     form.addEventListener('submit', onSubmit);

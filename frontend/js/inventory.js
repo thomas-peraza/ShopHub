@@ -546,26 +546,33 @@
     event.preventDefault();
     var vid = Number(form.elements.VID.value);
     var change = Number(form.elements.QuantityChange.value);
-    var variant = rows.find(function (r) { return Number(r.VID) === vid; });
 
-    if (!variant) {
-      ShopHub.showMessage(message, 'Variant ID ' + form.elements.VID.value + ' was not found in the inventory list.', 'error');
+    if (!Number.isInteger(vid) || vid < 1) {
+      ShopHub.showMessage(message, 'Enter a valid Variant ID.', 'error');
       return;
     }
     if (!Number.isInteger(change) || change === 0) {
       ShopHub.showMessage(message, 'Enter a whole number other than 0 for the quantity change, for example -5 or 10.', 'error');
       return;
     }
-    var oldQty = Number(variant.StockQuantity);
-    var newQty = oldQty + change;
-    if (newQty < 0) {
-      ShopHub.showMessage(message, 'Stock cannot go below 0. Variant ' + vid + ' currently has ' + oldQty + ' in stock.', 'error');
-      return;
-    }
 
     var submit = $('update-stock-button');
+    var variant, oldQty, newQty;
     submit.disabled = true;
-    ShopHub.staffApi('inventory', { method: 'PATCH', body: { VID: vid, StockQuantity: newQty } })
+    ShopHub.staffApi('inventory')
+      .then(function (data) {
+        rows = data.variants;
+        variant = rows.find(function (r) { return Number(r.VID) === vid; });
+        if (!variant) {
+          throw new Error('Variant ID ' + vid + ' was not found in the inventory list.');
+        }
+        oldQty = Number(variant.StockQuantity);
+        newQty = oldQty + change;
+        if (newQty < 0) {
+          throw new Error('Stock cannot go below 0. Variant ' + vid + ' currently has ' + oldQty + ' in stock.');
+        }
+        return ShopHub.staffApi('inventory', { method: 'PATCH', body: { VID: vid, StockQuantity: newQty } });
+      })
       .then(function () {
         ShopHub.showMessage(message, variant.ProductName + ' (' + variant.Size + ', ' + variant.Color + '): stock changed from ' +
           oldQty + ' to ' + newQty + '. The change was saved in INVENTORY_UPDATE.', 'success');

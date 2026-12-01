@@ -145,14 +145,23 @@
     return request('api/staff/me.php').then(function (d) { return d.staff; });
   }
 
-  function staffApi(action, options) {
-    options = options || {};
-    var url = withParams('api.php', Object.assign({ action: action }, options.params || {}));
+  function staffRequest(url, options) {
     return request(url, options).catch(function (error) {
       if (error && error.status === 401) {
         window.location.href = 'staff-login.html?expired=1';
       }
       throw error;
+    });
+  }
+
+  function staffApi(action, options) {
+    options = options || {};
+    return staffRequest(withParams('api.php', Object.assign({ action: action }, options.params || {})), options);
+  }
+
+  function getOrderDetails(oid) {
+    return staffRequest(withParams('api/orders/details.php', { oid: oid })).then(function (d) {
+      return oid ? d.order : d.orders;
     });
   }
 
@@ -182,10 +191,17 @@
   }
 
   function getCart() {
-    try {
-      var cart = JSON.parse(localStorage.getItem(CART_KEY));
-      return Array.isArray(cart) ? cart : [];
-    } catch (e) { return []; }
+    var cart;
+    try { cart = JSON.parse(localStorage.getItem(CART_KEY)); } catch (e) { return []; }
+    if (!Array.isArray(cart)) { return []; }
+    return cart.filter(function (item) {
+      return item && Number.isInteger(item.VID) && item.VID > 0 && Number.isInteger(item.PID) && item.PID > 0 &&
+        typeof item.name === 'string' && Number.isFinite(Number(item.price)) && Number.isFinite(Number(item.qty));
+    }).map(function (item) {
+      item.qty = Math.min(Math.max(1, Math.floor(Number(item.qty))), MAX_QTY);
+      item.price = Number(item.price);
+      return item;
+    });
   }
   function saveCart(cart) {
     try { localStorage.setItem(CART_KEY, JSON.stringify(cart)); } catch (e) {  }
@@ -226,6 +242,7 @@
     logout: logout,
     currentStaff: currentStaff,
     staffApi: staffApi,
+    getOrderDetails: getOrderDetails,
     initStaffPage: initStaffPage,
     getCart: getCart,
     saveCart: saveCart,

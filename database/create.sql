@@ -122,3 +122,17 @@ CREATE TABLE INVENTORY_UPDATE (
         FOREIGN KEY (VID) REFERENCES PRODUCT_VARIANT(VID)
         ON DELETE RESTRICT
 ) ENGINE = InnoDB;
+
+-- 9. VIEW
+CREATE OR REPLACE VIEW product_catalog AS
+SELECT p.PID,
+       p.ProductName,
+       c.CategoryName,
+       p.Price,
+       p.Status,
+       COUNT(v.VID)                      AS Variants,
+       COALESCE(SUM(v.StockQuantity), 0) AS TotalStock
+FROM PRODUCT p
+JOIN CATEGORY c             ON c.CategoryID = p.CategoryID
+LEFT JOIN PRODUCT_VARIANT v ON v.PID = p.PID
+GROUP BY p.PID, p.ProductName, c.CategoryName, p.Price, p.Status;
