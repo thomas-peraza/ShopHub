@@ -170,6 +170,11 @@
         return;
       }
       fillSizes();
+      if (!variants.some(function (v) { return Number(v.StockQuantity) > 0; })) {
+        stockNote.textContent = 'Out of stock in every size and color.';
+        addButton.disabled = true;
+        return loadRelated();
+      }
       addButton.disabled = false;
       sizeSelect.addEventListener('change', fillColors);
       colorSelect.addEventListener('change', updateStock);
