@@ -8,7 +8,7 @@
   <link rel="stylesheet" href="css/style.css">
 </head>
 
-<body class="taskb-admin">
+<body class="taskb-admin inventory-page">
 
   <div class="taskb-admin-layout">
     <aside class="taskb-sidebar">
@@ -40,7 +40,7 @@
       <main class="taskb-admin-main">
         <div class="taskb-page-title">
           <h1>Inventory</h1>
-          <p>View and manage product stock levels.</p>
+          <p>Manage product variants, sizes, colors, and stock levels.</p>
         </div>
 
         <section class="taskb-metrics">
@@ -70,7 +70,15 @@
         </section>
 
         <section class="taskb-panel">
-          <h2>Inventory Directory</h2>
+          <div class="inventory-panel-heading">
+            <h2>Inventory Directory</h2>
+
+            <button type="button" id="open-add-variant">
+              + Add Variant
+            </button>
+          </div>
+
+          <p id="variant-message" hidden></p>
 
           <form class="taskb-filter-grid" id="inventory-filter-form" action="#" method="get">
             <div>
@@ -171,6 +179,147 @@
       </footer>
     </div>
   </div>
+
+  <!-- Add Variant Dialog -->
+  <dialog id="add-variant-dialog" class="variant-dialog">
+
+    <div class="variant-dialog-heading">
+      <h2>Add New Variant</h2>
+
+      <button type="button" id="close-add-variant" class="variant-dialog-close" aria-label="Close">
+        &times;
+      </button>
+    </div>
+
+    <p class="taskb-muted">
+      Create a new size and color combination for an existing product.
+    </p>
+
+    <form id="add-variant-form" class="taskb-plain-form">
+
+      <div>
+        <label for="new-variant-product">Product</label>
+
+        <select id="new-variant-product" required>
+          <option value="">Select a product</option>
+        </select>
+      </div>
+
+      <div class="taskb-two-col">
+
+        <div>
+          <label for="new-variant-size">Size</label>
+
+          <select id="new-variant-size" required>
+            <option value="">Select a size</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="new-variant-color">Color</label>
+
+          <input id="new-variant-color" type="text" maxlength="50" placeholder="Example: White" required>
+        </div>
+
+        <div>
+          <label for="new-variant-stock">
+            Initial Stock Quantity
+          </label>
+
+          <input id="new-variant-stock" type="number" min="0" max="2147483647" step="1" value="0" required>
+        </div>
+
+      </div>
+
+      <p class="taskb-muted">
+        Variant IDs are generated automatically.
+        Positive initial stock is recorded in INVENTORY_UPDATE.
+      </p>
+
+      <p id="add-variant-message" hidden></p>
+
+      <div class="taskb-button-row">
+
+        <button type="button" id="cancel-add-variant" class="taskb-secondary">
+          Cancel
+        </button>
+
+        <button type="submit" id="save-variant-button">
+          Save Variant
+        </button>
+
+      </div>
+
+    </form>
+
+  </dialog>
+
+  <!-- Edit Variant Dialog -->
+  <dialog id="edit-variant-dialog" class="variant-dialog">
+
+    <div class="variant-dialog-heading">
+      <h2>Edit Variant</h2>
+
+      <button type="button" id="close-edit-variant" class="variant-dialog-close" aria-label="Close">
+        &times;
+      </button>
+    </div>
+
+    <form id="edit-variant-form" class="taskb-plain-form">
+
+      <div class="taskb-two-col">
+
+        <div>
+          <label for="edit-variant-id">Variant ID</label>
+
+          <input id="edit-variant-id" type="number" readonly>
+        </div>
+
+        <div>
+          <label for="edit-variant-product">Product</label>
+
+          <input id="edit-variant-product" type="text" readonly>
+        </div>
+
+        <div>
+          <label for="edit-variant-size">Size</label>
+
+          <select id="edit-variant-size" required>
+            <option value="">Select a size</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="edit-variant-color">Color</label>
+
+          <input id="edit-variant-color" type="text" maxlength="50" required>
+        </div>
+
+      </div>
+
+      <p class="taskb-muted">
+        Use Update Inventory to change stock quantities.
+        Variants with historical records cannot be modified.
+      </p>
+
+      <p id="edit-variant-message" hidden></p>
+
+      <div class="taskb-button-row">
+
+        <button type="button" id="cancel-edit-variant" class="taskb-secondary">
+          Cancel
+        </button>
+
+        <button type="submit" id="save-edit-variant">
+          Save Changes
+        </button>
+
+      </div>
+
+    </form>
+
+  </dialog>
+
   <script src="js/shophub.js"></script>
   <script src="js/inventory.js"></script>
 </body>

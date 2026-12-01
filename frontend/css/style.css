@@ -1895,3 +1895,400 @@ footer {
     }
 }
 
+/* Category images inside original placeholders */
+.taskb-product-card .taskb-image-placeholder {
+    overflow: hidden;
+}
+
+/* Homepage category images */
+.taskb-product-card .taskb-image-placeholder {
+    position: relative;
+    height: 220px;
+    width: 100%;
+    overflow: hidden;
+    padding: 0;
+}
+
+.taskb-product-card .taskb-image-placeholder img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+}
+
+/* Staff Management - Action Buttons */
+
+.staff-management-page .staff-row-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    white-space: nowrap;
+}
+
+.staff-management-page .btn-icon-action {
+    background: #ffffff !important;
+    color: #006b35 !important;
+    border: 1px solid #e5e7eb !important;
+    border-radius: 7px !important;
+    padding: 8px 12px !important;
+    font-size: 13px !important;
+    font-weight: 700 !important;
+    font-family: inherit;
+    cursor: pointer;
+}
+
+.staff-management-page .btn-icon-action:hover:not(:disabled) {
+    background: #e5f2e8 !important;
+}
+
+.staff-management-page .btn-icon-action:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* Product Management - Action Buttons */
+
+.staff-products-page .product-row-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    white-space: nowrap;
+}
+
+.staff-products-page .btn-icon-action {
+    background: #ffffff !important;
+    color: #006b35 !important;
+    border: 1px solid #e5e7eb !important;
+    border-radius: 7px !important;
+    padding: 8px 12px !important;
+    font-size: 13px !important;
+    font-weight: 700 !important;
+    font-family: inherit;
+    cursor: pointer;
+}
+
+.staff-products-page .btn-icon-action:hover:not(:disabled) {
+    background: #e5f2e8 !important;
+}
+
+.staff-products-page .btn-icon-action:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.staff-products-page .taskb-table th,
+.staff-products-page .taskb-table td {
+    vertical-align: middle;
+}
+
+.staff-products-page .taskb-table th:last-child {
+    width: 170px;
+}
+
+/* ==========================================
+   Product Management - Edit Product Dialog
+   ========================================== */
+
+.staff-products-page .product-edit-dialog {
+    width: 650px;
+    max-width: calc(100% - 32px);
+    max-height: 90vh;
+    overflow-y: auto;
+    box-sizing: border-box;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    padding: 28px;
+    background: #ffffff;
+    color: #222222;
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.18);
+}
+
+.staff-products-page .product-edit-dialog::backdrop {
+    background: rgba(0, 0, 0, 0.45);
+}
+
+.staff-products-page .product-dialog-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.staff-products-page .product-dialog-heading h2 {
+    margin: 0;
+    color: #006b35;
+}
+
+.staff-products-page .product-dialog-close {
+    background: transparent !important;
+    color: #006b35 !important;
+    border: none !important;
+    font-size: 28px;
+    padding: 4px 10px;
+    cursor: pointer;
+}
+
+.staff-products-page .product-dialog-close:hover {
+    background: #e5f2e8 !important;
+}
+
+.staff-products-page #edit-product-id {
+    background: #f3f4f6;
+    color: #6b7280;
+    cursor: not-allowed;
+}
+
+.staff-products-page .product-edit-dialog
+.taskb-form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 24px;
+}
+
+.staff-products-page .product-edit-dialog
+.taskb-secondary {
+    background: #ffffff !important;
+    color: #006b35 !important;
+    border: 1px solid #e5e7eb !important;
+}
+
+
+/* ==========================================
+   Product Management - Status Labels
+   ========================================== */
+
+.staff-products-page .product-status {
+    display: inline-block;
+    padding: 5px 10px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.staff-products-page .status-active {
+    background: #e5f2e8;
+    color: #006b35;
+}
+
+.staff-products-page .status-inactive {
+    background: #f3f4f6;
+    color: #6b7280;
+}
+
+.staff-products-page .status-discontinued {
+    background: #fee2e2;
+    color: #b91c1c;
+}
+
+/* Inventory Directory heading */
+.inventory-page .inventory-panel-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 20px;
+}
+
+.inventory-page .inventory-panel-heading h2 {
+    margin: 0;
+}
+
+.inventory-page #open-add-variant {
+    width: auto;
+    margin: 0;
+    padding: 10px 16px;
+    background: #006b35;
+    color: #ffffff;
+    border: none;
+    border-radius: 7px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.inventory-page #open-add-variant:hover {
+    background: #004d26;
+}
+
+/* Inventory action buttons */
+
+.inventory-page .inventory-row-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: nowrap;
+}
+
+.inventory-page .btn-icon-action {
+    background: #ffffff !important;
+    color: #006b35 !important;
+    border: 1px solid #e5e7eb !important;
+    border-radius: 7px !important;
+    padding: 8px 12px !important;
+    font-size: 13px !important;
+    font-weight: 700 !important;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.inventory-page .btn-icon-action:hover {
+    background: #e5f2e8 !important;
+}
+
+.inventory-page .btn-icon-action:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.inventory-page .taskb-table th:last-child {
+    min-width: 230px;
+}
+
+.inventory-page .taskb-table td {
+    vertical-align: middle;
+}
+
+.inventory-page .taskb-table-wrap {
+    overflow-x: auto;
+}
+
+/* Inventory variant dialogs */
+
+.inventory-page .variant-dialog {
+    width: 650px;
+    max-width: calc(100vw - 32px);
+    max-height: calc(100vh - 48px);
+    box-sizing: border-box;
+    overflow-y: auto;
+    padding: 28px;
+    border: 1px solid #e5e7eb;
+    border-radius: 14px;
+    background: #ffffff;
+    color: #1f2937;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.18);
+}
+
+.inventory-page .variant-dialog::backdrop {
+    background: rgba(0, 0, 0, 0.45);
+}
+
+.inventory-page .variant-dialog-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 16px;
+}
+
+.inventory-page .variant-dialog-heading h2 {
+    margin: 0;
+    font-size: 24px;
+    font-weight: 700;
+}
+
+.inventory-page .variant-dialog-close {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px !important;
+    height: 36px !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    background: transparent !important;
+    color: #006b35 !important;
+    border: none !important;
+    border-radius: 7px;
+    font-size: 26px !important;
+    cursor: pointer;
+}
+
+.inventory-page .variant-dialog-close:hover {
+    background: #e5f2e8 !important;
+}
+
+.inventory-page .variant-dialog input[readonly] {
+    background: #f3f4f6;
+    color: #6b7280;
+    cursor: not-allowed;
+}
+
+.inventory-page .variant-dialog .taskb-button-row {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.inventory-page .variant-dialog .taskb-secondary {
+    background: #ffffff !important;
+    color: #006b35 !important;
+    border: 1px solid #e5e7eb !important;
+}
+
+.inventory-page .variant-dialog .taskb-secondary:hover {
+    background: #e5f2e8 !important;
+}
+
+/* ==========================================
+   Customer Product Catalog Images
+   ========================================== */
+
+.taskb-product-card .catalog-product-image {
+    position: relative;
+    width: 100%;
+    height: 280px;
+    background: #ffffff;
+    overflow: hidden;
+    padding: 0;
+}
+
+.taskb-product-card .catalog-product-image img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center;
+    padding: 12px;
+    box-sizing: border-box;
+    display: block;
+}
+
+/* ==========================================
+   Product Details - Main Product Image
+   ========================================== */
+
+#pd-image {
+    position: relative;
+    width: 100%;
+    height: 480px;
+    min-height: 0;
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    overflow: hidden;
+    box-sizing: border-box;
+}
+
+#pd-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+@media (max-width: 768px) {
+    #pd-image {
+        height: 350px;
+    }
+}

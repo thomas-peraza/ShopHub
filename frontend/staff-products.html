@@ -8,7 +8,7 @@
     <link rel="stylesheet" href="css/style.css">
 </head>
 
-<body class="taskb-admin">
+<body class="taskb-admin staff-products-page">
 
     <div class="taskb-admin-layout">
 
@@ -85,10 +85,8 @@
                     <article class="staff-summary-card">
                         <div>
                             <p>Total Products</p>
-                            <strong>12</strong>
-                            <small>
-                                Sample catalog data
-                            </small>
+                            <strong id="total-products">0</strong>
+                            <small>Products in database</small>
                         </div>
                         <div class="staff-summary-icon">
                             <div class="metric-icon-box">▣</div>
@@ -99,10 +97,8 @@
                     <article class="staff-summary-card">
                         <div>
                             <p>Categories</p>
-                            <strong>4</strong>
-                            <small>
-                                Clothing categories
-                            </small>
+                            <strong id="total-categories">0</strong>
+                            <small>Available categories</small>
                         </div>
                         <div class="staff-summary-icon">
                             <div class="metric-icon-box">▤</div>
@@ -113,10 +109,8 @@
                     <article class="staff-summary-card">
                         <div>
                             <p>Active Products</p>
-                            <strong>12</strong>
-                            <small>
-                                Sample active listings
-                            </small>
+                            <strong id="active-products">0</strong>
+                            <small>Active product listings</small>
                         </div>
                         <div class="staff-summary-icon">
                             ✓
@@ -211,13 +205,16 @@
                                     <th>Product Name</th>
                                     <th>Category</th>
                                     <th>Price</th>
+                                    <th>Status</th>
                                     <th>Actions</th>
                                 </tr>
                             </thead>
 
                             <tbody id="sp-body">
                                 <tr>
-                                    <td colspan="5" class="taskb-empty">Loading...</td>
+                                    <td colspan="6" class="taskb-empty">
+                                        Loading...
+                                    </td>
                                 </tr>
                             </tbody>
                         </table>
@@ -238,7 +235,7 @@
                         </p>
                     </div>
 
-                    <form class="taskb-plain-form" action="#" method="post" onsubmit="return false;">
+                    <form class="taskb-plain-form" id="add-product-form">
 
                         <div class="taskb-two-col">
 
@@ -285,10 +282,33 @@
                             </div>
 
                             <div>
-                                <label for="new-product-image">
-                                    Product Image
+                                <label for="new-product-status">
+                                    Product Status
                                 </label>
-                                <input type="file" id="new-product-image" name="product_image" accept="image/*">
+
+                                <select id="new-product-status" name="status" required>
+                                    <option value="Active">Active</option>
+                                    <option value="Inactive">Inactive</option>
+                                    <option value="Discontinued">Discontinued</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <label for="new-product-color">
+                                    Product Color
+                                </label>
+
+                                <input type="text" id="new-product-color" name="color" maxlength="50"
+                                    placeholder="e.g. Black" required>
+                            </div>
+
+                            <div>
+                                <label for="new-product-stock">
+                                    Initial Stock per Size
+                                </label>
+
+                                <input type="number" id="new-product-stock" name="stock" min="0" max="2147483647"
+                                    step="1" value="0" required>
                             </div>
 
                         </div>
@@ -306,14 +326,17 @@
                                 Clear Form
                             </button>
 
-                            <button type="button" disabled>
+                            <button type="submit" id="save-product-button">
                                 Save Product
                             </button>
                         </div>
 
                         <p class="taskb-muted">
-                            Product creation will be enabled
-                            after database integration.
+                            Product and variant IDs are automatically assigned.
+                            Clothing products automatically include S, M, L, and XL.
+                            Accessories include One Size.
+                            Initial stock is applied to each generated variant.
+                            Additional stock changes are managed through Inventory.
                         </p>
 
                     </form>
@@ -355,8 +378,95 @@
 
     </div>
 
-  <script src="js/shophub.js"></script>
-  <script src="js/staff-products.js"></script>
+    <dialog id="edit-product-dialog" class="product-edit-dialog">
+
+        <div class="product-dialog-heading">
+            <h2>Edit Product</h2>
+
+            <button type="button" id="close-edit-product" class="product-dialog-close" aria-label="Close">
+                &times;
+            </button>
+        </div>
+
+        <form id="edit-product-form" class="taskb-plain-form">
+
+            <div class="taskb-two-col">
+
+                <div>
+                    <label for="edit-product-id">
+                        Product ID
+                    </label>
+
+                    <input type="text" id="edit-product-id" readonly>
+                </div>
+
+                <div>
+                    <label for="edit-product-name">
+                        Product Name
+                    </label>
+
+                    <input type="text" id="edit-product-name" maxlength="100" required>
+                </div>
+
+                <div>
+                    <label for="edit-product-category">
+                        Category
+                    </label>
+
+                    <select id="edit-product-category" required>
+                    </select>
+                </div>
+
+                <div>
+                    <label for="edit-product-price">
+                        Price ($)
+                    </label>
+
+                    <input type="number" id="edit-product-price" min="0" max="99999999.99" step="0.01" required>
+                </div>
+
+                <div>
+                    <label for="edit-product-status">
+                        Product Status
+                    </label>
+
+                    <select id="edit-product-status" required>
+                        <option value="Active">Active</option>
+                        <option value="Inactive">Inactive</option>
+                        <option value="Discontinued">
+                            Discontinued
+                        </option>
+                    </select>
+                </div>
+
+            </div>
+
+            <div>
+                <label for="edit-product-description">
+                    Product Description
+                </label>
+
+                <textarea id="edit-product-description" rows="4" maxlength="500"></textarea>
+            </div>
+
+            <div class="taskb-form-actions">
+
+                <button type="button" id="cancel-edit-product" class="taskb-secondary">
+                    Cancel
+                </button>
+
+                <button type="submit">
+                    Save Changes
+                </button>
+
+            </div>
+
+        </form>
+
+    </dialog>
+
+    <script src="js/shophub.js"></script>
+    <script src="js/staff-products.js"></script>
 </body>
 
 </html>

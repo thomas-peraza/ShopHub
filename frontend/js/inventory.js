@@ -5,7 +5,9 @@
   var LOW_STOCK_LIMIT = 10;
 
   var rows = [];
+  var products = [];
   var categoryByProduct = {};
+  var variantBusy = false;
   var staff = null;
   var form, message;
 
@@ -76,21 +78,452 @@
         '<td>' + ShopHub.escapeHtml(r.Color) + '</td>' +
         '<td>' + Number(r.StockQuantity) + '</td>' +
         '<td>' + stockStatus(r.StockQuantity) + '</td>' +
-        '<td><button type="button" class="inv-update" data-vid="' + Number(r.VID) + '">Update</button></td></tr>';
+        '<td><div class="inventory-row-actions">' +
+
+        '<button type="button" class="inv-update btn-icon-action" data-vid="' +
+        Number(r.VID) + '">Update</button>' +
+
+        '<button type="button" class="inv-edit btn-icon-action" data-vid="' +
+        Number(r.VID) + '">Edit</button>' +
+
+        '<button type="button" class="inv-delete btn-icon-action" data-vid="' +
+        Number(r.VID) + '">Delete</button>' +
+
+        '</div></td></tr>';
     }).join('');
   }
 
   function load() {
-    return Promise.all([ShopHub.staffApi('inventory'), ShopHub.getProducts()]).then(function (results) {
+
+    return Promise.all([
+
+      ShopHub.staffApi('inventory'),
+
+      fetch('api/staff/products.php', {
+        credentials: 'same-origin',
+        headers: {
+          Accept: 'application/json'
+        }
+      }).then(async function (response) {
+
+        var data = await response.json();
+
+        if (!response.ok) {
+          throw new Error(
+            data.error || 'Unable to load products.'
+          );
+        }
+
+        return data.products;
+      })
+
+    ]).then(function (results) {
+
       rows = results[0].variants;
+      products = results[1];
+
       categoryByProduct = {};
-      results[1].forEach(function (p) { categoryByProduct[p.ProductName] = p.CategoryName; });
+
+      products.forEach(function (p) {
+        categoryByProduct[p.ProductName] = p.CategoryName;
+      });
+
       var current = $('inventory-category').value;
+
       fillCategoryFilter();
+
       $('inventory-category').value = current;
+
+      populateVariantProducts();
       updateMetrics();
       applyFilters();
+
     });
+  }
+
+  // Populate the product dropdown
+  function populateVariantProducts() {
+
+    var select = $('new-variant-product');
+    var current = select.value;
+
+    select.innerHTML =
+      '<option value="">Select a product</option>' +
+
+      products.map(function (p) {
+
+        return '<option value="' + Number(p.PID) + '">' +
+
+          ShopHub.escapeHtml(
+            p.ProductName + ' (PID: ' + p.PID + ')'
+          ) +
+
+          '</option>';
+
+      }).join('');
+
+    select.value = current;
+
+  }
+
+
+  // Determine valid sizes for a category
+  function sizesForCategory(category) {
+
+    if (String(category).toLowerCase() === 'accessories') {
+      return ['One Size'];
+    }
+
+    return ['S', 'M', 'L', 'XL'];
+
+  }
+
+
+  // Populate a size dropdown
+  function populateSizes(select, category, selectedSize) {
+
+    var sizes = sizesForCategory(category);
+
+    select.innerHTML =
+      '<option value="">Select a size</option>' +
+
+      sizes.map(function (size) {
+
+        return '<option value="' +
+          ShopHub.escapeHtml(size) + '">' +
+          ShopHub.escapeHtml(size) +
+          '</option>';
+
+      }).join('');
+
+    select.value = selectedSize || '';
+
+  }
+
+
+  // Update available sizes when selecting a product
+  function updateNewVariantSizes() {
+
+    var pid = Number($('new-variant-product').value);
+
+    var product = products.find(function (p) {
+      return Number(p.PID) === pid;
+    });
+
+    var select = $('new-variant-size');
+
+    if (!product) {
+
+      select.innerHTML =
+        '<option value="">Select a size</option>';
+
+      return;
+
+    }
+
+    populateSizes(select, product.CategoryName);
+
+  }
+
+
+  // Open Add Variant dialog
+  function openAddVariant() {
+
+    if (variantBusy) {
+      return;
+    }
+
+    $('add-variant-form').reset();
+
+    populateVariantProducts();
+    updateNewVariantSizes();
+
+    ShopHub.showMessage(
+      $('add-variant-message'),
+      '',
+      'info'
+    );
+
+    $('add-variant-dialog').showModal();
+
+  }
+
+
+  // Close Add Variant dialog
+  function closeAddVariant() {
+
+    if (!variantBusy) {
+      $('add-variant-dialog').close();
+    }
+
+  }
+
+
+  // Create a new variant
+  async function addVariant(event) {
+
+    event.preventDefault();
+
+    if (variantBusy) {
+      return;
+    }
+
+    var data = {
+
+      PID: Number($('new-variant-product').value),
+
+      Size: $('new-variant-size').value,
+
+      Color: $('new-variant-color').value.trim(),
+
+      StockQuantity: Number(
+        $('new-variant-stock').value
+      )
+
+    };
+
+    var submit = $('save-variant-button');
+
+    variantBusy = true;
+    submit.disabled = true;
+
+    try {
+
+      await ShopHub.staffApi('variants', {
+
+        method: 'POST',
+        body: data
+
+      });
+
+      $('add-variant-dialog').close();
+
+      ShopHub.showMessage(
+        $('variant-message'),
+        'Variant created successfully.',
+        'success'
+      );
+
+      await load();
+
+    } catch (error) {
+
+      ShopHub.showMessage(
+        $('add-variant-dialog').open
+          ? $('add-variant-message')
+          : $('variant-message'),
+        error.message,
+        'error'
+      );
+
+    } finally {
+
+      variantBusy = false;
+      submit.disabled = false;
+
+    }
+
+  }
+
+
+  // Open Edit Variant dialog
+  function openEditVariant(vid) {
+
+    if (variantBusy) {
+      return;
+    }
+
+    var variant = rows.find(function (r) {
+      return Number(r.VID) === Number(vid);
+    });
+
+    if (!variant) {
+
+      ShopHub.showMessage(
+        $('variant-message'),
+        'Variant not found.',
+        'error'
+      );
+
+      return;
+
+    }
+
+    $('edit-variant-id').value = variant.VID;
+
+    $('edit-variant-product').value =
+      variant.ProductName;
+
+    $('edit-variant-color').value =
+      variant.Color;
+
+    populateSizes(
+      $('edit-variant-size'),
+      categoryOf(variant),
+      variant.Size
+    );
+
+    ShopHub.showMessage(
+      $('edit-variant-message'),
+      '',
+      'info'
+    );
+
+    $('edit-variant-dialog').showModal();
+
+  }
+
+
+  // Close Edit Variant dialog
+  function closeEditVariant() {
+
+    if (!variantBusy) {
+      $('edit-variant-dialog').close();
+    }
+
+  }
+
+
+  // Save variant changes
+  async function editVariant(event) {
+
+    event.preventDefault();
+
+    if (variantBusy) {
+      return;
+    }
+
+    var data = {
+
+      VID: Number($('edit-variant-id').value),
+
+      Size: $('edit-variant-size').value,
+
+      Color: $('edit-variant-color').value.trim()
+
+    };
+
+    var submit = $('save-edit-variant');
+
+    variantBusy = true;
+    submit.disabled = true;
+
+    try {
+
+      await ShopHub.staffApi('variants', {
+
+        method: 'PATCH',
+        body: data
+
+      });
+
+      $('edit-variant-dialog').close();
+
+      ShopHub.showMessage(
+        $('variant-message'),
+        'Variant updated successfully.',
+        'success'
+      );
+
+      await load();
+
+    } catch (error) {
+
+      ShopHub.showMessage(
+        $('edit-variant-dialog').open
+          ? $('edit-variant-message')
+          : $('variant-message'),
+        error.message,
+        'error'
+      );
+
+    } finally {
+
+      variantBusy = false;
+      submit.disabled = false;
+
+    }
+
+  }
+
+
+  // Delete an individual variant
+  async function deleteVariant(vid) {
+
+    if (variantBusy) {
+      return;
+    }
+
+    var variant = rows.find(function (r) {
+      return Number(r.VID) === Number(vid);
+    });
+
+    if (!variant) {
+
+      ShopHub.showMessage(
+        $('variant-message'),
+        'Variant not found.',
+        'error'
+      );
+
+      return;
+
+    }
+
+    var confirmed = window.confirm(
+
+      'Are you sure you want to delete this variant?\n\n' +
+
+      'Product: ' + variant.ProductName + '\n' +
+
+      'Size: ' + variant.Size + '\n' +
+
+      'Color: ' + variant.Color + '\n' +
+
+      'Variant ID: ' + variant.VID
+
+    );
+
+    if (!confirmed) {
+      return;
+    }
+
+    variantBusy = true;
+
+    try {
+
+      await ShopHub.staffApi('variants', {
+
+        method: 'DELETE',
+
+        body: {
+          VID: Number(vid)
+        }
+
+      });
+
+      ShopHub.showMessage(
+        $('variant-message'),
+        'Variant deleted successfully.',
+        'success'
+      );
+
+      await load();
+
+    } catch (error) {
+
+      ShopHub.showMessage(
+        $('variant-message'),
+        error.message,
+        'error'
+      );
+
+    } finally {
+
+      variantBusy = false;
+
+    }
+
   }
 
   function nowForDateTimeInput() {
@@ -172,13 +605,108 @@
     form.addEventListener('reset', function () { setTimeout(prepareForm, 0); });
 
     $('inv-body').addEventListener('click', function (event) {
-      var button = event.target.closest('button.inv-update');
-      if (!button) { return; }
-      form.elements.VID.value = button.dataset.vid;
-      ShopHub.showMessage(message, '', 'info');
-      $('update-stock').scrollIntoView({ behavior: 'smooth' });
-      form.elements.QuantityChange.focus();
+
+      var button = event.target.closest('button[data-vid]');
+
+      if (!button || variantBusy) {
+        return;
+      }
+
+      var vid = Number(button.dataset.vid);
+
+      // Update stock quantity
+      if (button.classList.contains('inv-update')) {
+
+        form.elements.VID.value = vid;
+
+        ShopHub.showMessage(message, '', 'info');
+
+        $('update-stock').scrollIntoView({
+          behavior: 'smooth'
+        });
+
+        form.elements.QuantityChange.focus();
+
+      }
+
+      // Edit variant
+      else if (button.classList.contains('inv-edit')) {
+
+        openEditVariant(vid);
+
+      }
+
+      // Delete variant
+      else if (button.classList.contains('inv-delete')) {
+
+        deleteVariant(vid);
+
+      }
+
     });
+
+    // Add Variant dialog
+    $('open-add-variant').addEventListener(
+      'click',
+      openAddVariant
+    );
+
+    $('close-add-variant').addEventListener(
+      'click',
+      closeAddVariant
+    );
+
+    $('cancel-add-variant').addEventListener(
+      'click',
+      closeAddVariant
+    );
+
+    $('new-variant-product').addEventListener(
+      'change',
+      updateNewVariantSizes
+    );
+
+    $('add-variant-form').addEventListener(
+      'submit',
+      addVariant
+    );
+
+
+    // Edit Variant dialog
+    $('close-edit-variant').addEventListener(
+      'click',
+      closeEditVariant
+    );
+
+    $('cancel-edit-variant').addEventListener(
+      'click',
+      closeEditVariant
+    );
+
+    $('edit-variant-form').addEventListener(
+      'submit',
+      editVariant
+    );
+
+
+    // Prevent closing dialogs during database operations
+    $('add-variant-dialog').addEventListener(
+      'cancel',
+      function (event) {
+        if (variantBusy) {
+          event.preventDefault();
+        }
+      }
+    );
+
+    $('edit-variant-dialog').addEventListener(
+      'cancel',
+      function (event) {
+        if (variantBusy) {
+          event.preventDefault();
+        }
+      }
+    );
 
     load().catch(showLoadError);
   }

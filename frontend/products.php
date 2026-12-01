@@ -2,78 +2,82 @@
 
 require __DIR__ . '/../backend/bootstrap.php';
 
-const NAME_MAX_LENGTH = 100;           
-const PRICE_MAX       = 99999999.99;   
+const NAME_MAX_LENGTH = 100;
+const PRICE_MAX = 99999999.99;
 
 $sortOptions = [
-    'name'       => ['label' => 'Name (A to Z)'],
-    'price_asc'  => ['label' => 'Price (Low to High)'],
-    'price_desc' => ['label' => 'Price (High to Low)'],
+  'name' => ['label' => 'Name (A to Z)'],
+  'price_asc' => ['label' => 'Price (Low to High)'],
+  'price_desc' => ['label' => 'Price (High to Low)'],
 ];
 
-$keyword  = trim((string) ($_GET['keyword']   ?? ''));
-$category = trim((string) ($_GET['category']  ?? ''));
+$keyword = trim((string) ($_GET['keyword'] ?? ''));
+$category = trim((string) ($_GET['category'] ?? ''));
 $minPrice = trim((string) ($_GET['min_price'] ?? ''));
 $maxPrice = trim((string) ($_GET['max_price'] ?? ''));
-$sort     = (string) ($_GET['sort'] ?? 'name');
+$sort = (string) ($_GET['sort'] ?? 'name');
 if (!isset($sortOptions[$sort])) {
-    $sort = 'name';
+  $sort = 'name';
 }
 
-$errors     = [];
+$errors = [];
 $categories = [];
-$products   = [];
-$dbProblem  = false;
+$products = [];
+$dbProblem = false;
 
 try {
-    $pdo = db();
+  $pdo = db();
 
-    $categories = list_categories($pdo);
-    $validCategoryIds = array_column($categories, 'CategoryID');
+  $categories = list_categories($pdo);
+  $validCategoryIds = array_column($categories, 'CategoryID');
 
-    if (mb_strlen($keyword) > NAME_MAX_LENGTH) {
-        $errors[] = 'Search text can be at most ' . NAME_MAX_LENGTH . ' characters.';
-    }
+  if (mb_strlen($keyword) > NAME_MAX_LENGTH) {
+    $errors[] = 'Search text can be at most ' . NAME_MAX_LENGTH . ' characters.';
+  }
 
-    if ($category !== '' &&
-        !(ctype_digit($category) && in_array((int) $category, $validCategoryIds, true))) {
-        $errors[] = 'Please choose a category from the list.';
-    }
+  if (
+    $category !== '' &&
+    !(ctype_digit($category) && in_array((int) $category, $validCategoryIds, true))
+  ) {
+    $errors[] = 'Please choose a category from the list.';
+  }
 
-    foreach ([['Minimum price', $minPrice], ['Maximum price', $maxPrice]] as [$label, $value]) {
-        if ($value === '') {
-            continue;
-        }
-        if (!is_numeric($value)) {
-            $errors[] = "$label must be a number.";
-        } elseif ((float) $value < 0) {
-            $errors[] = "$label cannot be negative.";
-        } elseif ((float) $value > PRICE_MAX) {
-            $errors[] = "$label is too large.";
-        }
+  foreach ([['Minimum price', $minPrice], ['Maximum price', $maxPrice]] as [$label, $value]) {
+    if ($value === '') {
+      continue;
     }
-    if ($minPrice !== '' && $maxPrice !== '' && is_numeric($minPrice) && is_numeric($maxPrice)
-        && (float) $minPrice > (float) $maxPrice) {
-        $errors[] = 'Minimum price cannot be greater than maximum price.';
+    if (!is_numeric($value)) {
+      $errors[] = "$label must be a number.";
+    } elseif ((float) $value < 0) {
+      $errors[] = "$label cannot be negative.";
+    } elseif ((float) $value > PRICE_MAX) {
+      $errors[] = "$label is too large.";
     }
+  }
+  if (
+    $minPrice !== '' && $maxPrice !== '' && is_numeric($minPrice) && is_numeric($maxPrice)
+    && (float) $minPrice > (float) $maxPrice
+  ) {
+    $errors[] = 'Minimum price cannot be greater than maximum price.';
+  }
 
-    if (!$errors) {
-        $products = search_products($pdo, [
-            'q'          => $keyword,
-            'categoryId' => $category === '' ? null : (int) $category,
-            'minPrice'   => $minPrice === '' ? null : (float) $minPrice,
-            'maxPrice'   => $maxPrice === '' ? null : (float) $maxPrice,
-            'sort'       => $sort,
-        ]);
-    }
+  if (!$errors) {
+    $products = search_products($pdo, [
+      'q' => $keyword,
+      'categoryId' => $category === '' ? null : (int) $category,
+      'minPrice' => $minPrice === '' ? null : (float) $minPrice,
+      'maxPrice' => $maxPrice === '' ? null : (float) $maxPrice,
+      'sort' => $sort,
+    ]);
+  }
 } catch (PDOException $e) {
-    error_log('products.php: ' . $e->getMessage());  
-    $dbProblem = true;
+  error_log('products.php: ' . $e->getMessage());
+  $dbProblem = true;
 }
 
 function e($value): string
 {
-    return htmlspecialchars((string) $value, ENT_QUOTES, 'UTF-8');
+  return htmlspecialchars((string) $value, ENT_QUOTES, 'UTF-8');
 }
 ?>
 <!DOCTYPE html>
@@ -85,11 +89,34 @@ function e($value): string
   <title>Products | ShopHub</title>
   <link rel="stylesheet" href="css/style.css">
   <style>
-    .products-message { margin: 0 0 16px; padding: 12px 14px; border-radius: 8px; font-size: 14px; }
-    .products-error   { background: #fdecea; color: #8a1c13; border: 1px solid #f5c2bd; }
-    .products-empty   { background: #f3f4f6; color: #444; border: 1px solid #d1d5db; }
-    .products-error ul { margin: 6px 0 0 18px; padding: 0; }
-    .taskb-form-actions .taskb-outline-link { padding: 12px 20px; font-size: 14px; }
+    .products-message {
+      margin: 0 0 16px;
+      padding: 12px 14px;
+      border-radius: 8px;
+      font-size: 14px;
+    }
+
+    .products-error {
+      background: #fdecea;
+      color: #8a1c13;
+      border: 1px solid #f5c2bd;
+    }
+
+    .products-empty {
+      background: #f3f4f6;
+      color: #444;
+      border: 1px solid #d1d5db;
+    }
+
+    .products-error ul {
+      margin: 6px 0 0 18px;
+      padding: 0;
+    }
+
+    .taskb-form-actions .taskb-outline-link {
+      padding: 12px 20px;
+      font-size: 14px;
+    }
   </style>
 </head>
 
@@ -121,8 +148,8 @@ function e($value): string
       <form class="taskb-filter-grid" action="products.php" method="get">
         <div>
           <label for="keyword">Search</label>
-          <input type="search" id="keyword" name="keyword" maxlength="100"
-                 placeholder="Search products..." value="<?= e($keyword) ?>">
+          <input type="search" id="keyword" name="keyword" maxlength="100" placeholder="Search products..."
+            value="<?= e($keyword) ?>">
         </div>
 
         <div>
@@ -130,8 +157,7 @@ function e($value): string
           <select id="category" name="category">
             <option value="">All Categories</option>
             <?php foreach ($categories as $c): ?>
-              <option value="<?= e($c['CategoryID']) ?>"
-                <?= (string) $c['CategoryID'] === $category ? 'selected' : '' ?>>
+              <option value="<?= e($c['CategoryID']) ?>" <?= (string) $c['CategoryID'] === $category ? 'selected' : '' ?>>
                 <?= e($c['CategoryName']) ?>
               </option>
             <?php endforeach; ?>
@@ -140,14 +166,14 @@ function e($value): string
 
         <div>
           <label for="min_price">Minimum Price ($)</label>
-          <input type="number" id="min_price" name="min_price" min="0" step="0.01"
-                 placeholder="0.00" value="<?= e($minPrice) ?>">
+          <input type="number" id="min_price" name="min_price" min="0" step="0.01" placeholder="0.00"
+            value="<?= e($minPrice) ?>">
         </div>
 
         <div>
           <label for="max_price">Maximum Price ($)</label>
-          <input type="number" id="max_price" name="max_price" min="0" step="0.01"
-                 placeholder="100.00" value="<?= e($maxPrice) ?>">
+          <input type="number" id="max_price" name="max_price" min="0" step="0.01" placeholder="100.00"
+            value="<?= e($maxPrice) ?>">
         </div>
 
         <div>
@@ -171,7 +197,7 @@ function e($value): string
     <div class="taskb-section-heading">
       <h2>Products</h2>
       <?php if (!$dbProblem && !$errors): ?>
-        <p><?= count($products) ?> <?= count($products) === 1 ? 'product' : 'products' ?> found.</p>
+        <p><?= count($products) ?>   <?= count($products) === 1 ? 'product' : 'products' ?> found.</p>
       <?php endif; ?>
     </div>
 
@@ -194,10 +220,41 @@ function e($value): string
       </p>
     <?php endif; ?>
 
+    <?php
+    $productImages = [
+      1 => 'classic-tee.jpg',
+      2 => 'relaxed-graphic.jpg',
+      3 => 'v-neck.jpg',
+      4 => 'long-sleeve.jpg',
+      5 => 'everyday-hoodie.jpg',
+      6 => 'zip-up-hoodie.jpg',
+      7 => 'oversized-hoodie.jpg',
+      8 => 'slim-fit-jeans.jpg',
+      9 => 'straight-jeans.jpg',
+      10 => 'relaxed-jeans.jpg',
+      11 => 'denim-jacket.jpg',
+      12 => 'windbreaker.jpg',
+      13 => 'bomber-jacket.jpg',
+      14 => 'tote.jpg',
+      15 => 'cap.jpg',
+      16 => 'beanie.jpg'
+    ];
+    ?>
+
     <section class="taskb-product-grid" aria-label="Product results">
       <?php foreach ($products as $p): ?>
         <article class="taskb-product-card">
-          <div class="taskb-image-placeholder">Product Image</div>
+          <div class="taskb-image-placeholder catalog-product-image">
+            <?php
+            $imageFile = $productImages[(int) $p['PID']] ?? null;
+            ?>
+
+            <?php if ($imageFile && is_file(__DIR__ . '/images/products/' . $imageFile)): ?>
+              <img src="images/products/<?= e($imageFile) ?>" alt="<?= e($p['ProductName']) ?>" loading="lazy">
+            <?php else: ?>
+              <span>Image Coming Soon</span>
+            <?php endif; ?>
+          </div>
           <div class="taskb-product-info">
             <small><?= e($p['CategoryName']) ?></small>
             <h3><?= e($p['ProductName']) ?></h3>

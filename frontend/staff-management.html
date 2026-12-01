@@ -175,7 +175,7 @@
                             </select>
                         </div>
 
-                        <button type="button" class="staff-filter-button" disabled>
+                        <button type="submit" class="staff-filter-button" disabled>
                             Search
                         </button>
 
@@ -200,11 +200,7 @@
 
                                 <tr>
                                     <td colspan="6" class="staff-empty-message">
-
-                                        Staff records will appear
-                                        here after database
-                                        integration in Phase 4.
-
+                                        Loading staff records...
                                     </td>
                                 </tr>
 
@@ -215,8 +211,7 @@
                     </div>
 
                     <p class="staff-table-note">
-                        Staff information will be retrieved
-                        from the STAFF table in Phase 4.
+                        Loading staff directory...
                     </p>
 
                 </section>
@@ -309,17 +304,14 @@
                                 Clear Form
                             </button>
 
-                            <button type="button" class="staff-save-button" disabled>
+                            <button type="submit" class="staff-save-button" disabled>
                                 + Add Staff
                             </button>
 
                         </div>
 
                         <p class="staff-form-note">
-                            Staff creation will be enabled
-                            when server-side processing
-                            and database connectivity are
-                            implemented in Phase 4.
+                            Managers can create staff accounts here.
                         </p>
 
                     </form>
@@ -337,10 +329,95 @@
 
     </div>
 
-  <script src="js/shophub.js"></script>
-  <script>
-    document.addEventListener("DOMContentLoaded", function () { ShopHub.initStaffPage().catch(function () {}); });
-  </script>
+    <!-- Edit Staff Window -->
+    <dialog id="edit-staff-dialog" class="staff-edit-dialog">
+
+        <div class="staff-edit-heading">
+
+            <h2>Edit Staff Member</h2>
+
+            <button type="button" id="close-edit-staff" class="staff-edit-close" aria-label="Close editing window">
+                &times;
+            </button>
+
+        </div>
+
+        <p>Update the employee's account information.</p>
+
+        <form id="edit-staff-form">
+
+            <input type="hidden" name="SID">
+
+            <div class="staff-form-grid">
+
+                <div class="staff-form-field">
+
+                    <label for="edit-staff-first">
+                        First Name
+                    </label>
+
+                    <input type="text" id="edit-staff-first" name="Fname" maxlength="50" required>
+
+                </div>
+
+                <div class="staff-form-field">
+
+                    <label for="edit-staff-last">
+                        Last Name
+                    </label>
+
+                    <input type="text" id="edit-staff-last" name="Lname" maxlength="50" required>
+
+                </div>
+
+                <div class="staff-form-field staff-form-wide">
+
+                    <label for="edit-staff-email">
+                        Email Address
+                    </label>
+
+                    <input type="email" id="edit-staff-email" name="Email" maxlength="255" required>
+
+                </div>
+
+                <div class="staff-form-field staff-form-wide">
+
+                    <label for="edit-staff-role">
+                        Staff Role
+                    </label>
+
+                    <select id="edit-staff-role" name="Role">
+
+                        <option value="Manager">Manager</option>
+                        <option value="Staff">Staff</option>
+
+                    </select>
+
+                </div>
+
+            </div>
+
+            <p id="edit-staff-message" aria-live="polite"></p>
+
+            <div class="staff-form-actions">
+
+                <button type="button" id="cancel-edit-staff" class="staff-reset-button">
+                    Cancel
+                </button>
+
+                <button type="submit" class="staff-save-button">
+                    Save Changes
+                </button>
+
+            </div>
+
+        </form>
+
+    </dialog>
+
+    <script src="js/shophub.js"></script>
+    <script src="js/staff-management.js"></script>
+
 </body>
 
 </html>

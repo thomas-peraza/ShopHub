@@ -5,6 +5,25 @@
   var product = null;
   var variants = [];
 
+  var productImages = {
+    1: 'classic-tee.jpg',
+    2: 'relaxed-graphic.jpg',
+    3: 'v-neck.jpg',
+    4: 'long-sleeve.jpg',
+    5: 'everyday-hoodie.jpg',
+    6: 'zip-up-hoodie.jpg',
+    7: 'oversized-hoodie.jpg',
+    8: 'slim-fit-jeans.jpg',
+    9: 'straight-jeans.jpg',
+    10: 'relaxed-jeans.jpg',
+    11: 'denim-jacket.jpg',
+    12: 'windbreaker.jpg',
+    13: 'bomber-jacket.jpg',
+    14: 'tote.jpg',
+    15: 'cap.jpg',
+    16: 'beanie.jpg'
+  };
+
   var sizeSelect, colorSelect, quantityInput, addButton, message, stockNote;
 
   function addStyles() {
@@ -28,12 +47,34 @@
 
   function fillProduct() {
     document.title = product.ProductName + ' | ShopHub';
-    $('pd-category').textContent = String(product.CategoryName).toUpperCase();
+
+    $('pd-category').textContent =
+      String(product.CategoryName).toUpperCase();
+
     $('pd-name').textContent = product.ProductName;
     $('pd-price').textContent = ShopHub.money(product.Price);
     $('pd-description').textContent = product.Description || '';
-    $('pd-image').innerHTML = ShopHub.escapeHtml(product.ProductName) +
-      ' Image<small>Product image will be added later.</small>';
+
+    var imageFile = productImages[Number(product.PID)];
+    var imageContainer = $('pd-image');
+
+    imageContainer.textContent = '';
+
+    if (imageFile) {
+      var img = document.createElement('img');
+
+      img.alt = product.ProductName;
+
+      img.onerror = function () {
+        imageContainer.textContent = 'Image Coming Soon';
+      };
+
+      img.src = 'images/products/' + imageFile;
+
+      imageContainer.appendChild(img);
+    } else {
+      imageContainer.textContent = 'Image Coming Soon';
+    }
   }
 
   function fillSizes() {
@@ -67,21 +108,76 @@
   }
 
   function inCartQuantity(vid) {
-    var line = ShopHub.getCart().find(function (item) { return item.VID === vid; });
-    return line ? line.qty : 0;
+    var line = ShopHub.getCart().find(function (item) {
+      return Number(item.VID) === Number(vid);
+    });
+
+    return line ? Number(line.qty) : 0;
   }
+
 
   function updateStock() {
     var variant = selectedVariant();
+
+    // No valid variant selected
     if (!variant) {
-      stockNote.textContent = 'Choose a size and color to see availability.';
-      quantityInput.max = String(ShopHub.MAX_QTY);
+      stockNote.textContent =
+        'Choose a size and color to see availability.';
+
+      quantityInput.value = '1';
+      quantityInput.max = '1';
+      quantityInput.disabled = true;
+      addButton.disabled = true;
+
       return;
     }
+
     var stock = Number(variant.StockQuantity);
-    stockNote.textContent = stock > 0 ? stock + ' in stock.' : 'Out of stock.';
-    quantityInput.max = String(Math.max(1, Math.min(stock, ShopHub.MAX_QTY)));
-    if (Number(quantityInput.value) > Number(quantityInput.max)) { quantityInput.value = quantityInput.max; }
+    var already = inCartQuantity(variant.VID);
+
+    // Calculate remaining purchasable quantity
+    var remaining = Math.max(
+      0,
+      Math.min(
+        stock - already,
+        ShopHub.MAX_QTY - already
+      )
+    );
+
+    // Display stock availability
+    if (stock <= 0) {
+      stockNote.textContent = 'Out of stock.';
+    } else if (already > 0) {
+      stockNote.textContent =
+        stock + ' in stock. ' +
+        already + ' already in your bag. ' +
+        remaining + ' more available to add.';
+    } else {
+      stockNote.textContent = stock + ' in stock.';
+    }
+
+    // Disable purchasing when no additional units are available
+    if (remaining === 0) {
+      quantityInput.value = '1';
+      quantityInput.max = '1';
+      quantityInput.disabled = true;
+      addButton.disabled = true;
+
+      return;
+    }
+
+    // Enable purchasing and enforce quantity limits
+    quantityInput.disabled = false;
+    addButton.disabled = false;
+    quantityInput.max = String(remaining);
+
+    var quantity = Number(quantityInput.value);
+
+    if (!Number.isInteger(quantity) || quantity < 1) {
+      quantityInput.value = '1';
+    } else if (quantity > remaining) {
+      quantityInput.value = String(remaining);
+    }
   }
 
   function onAddToCart(event) {
@@ -124,6 +220,8 @@
     });
     ShopHub.showMessage(message, quantity + ' x ' + product.ProductName + ' (' + variant.Size + ', ' +
       variant.Color + ') added to your bag.', 'success');
+
+    updateStock();
   }
 
   function loadRelated() {
@@ -170,7 +268,7 @@
         return;
       }
       fillSizes();
-      addButton.disabled = false;
+      // addButton.disabled = false;
       sizeSelect.addEventListener('change', fillColors);
       colorSelect.addEventListener('change', updateStock);
       $('add-to-cart-form').addEventListener('submit', onAddToCart);
