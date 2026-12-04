@@ -12,10 +12,10 @@ Staff members can manage inventory, update order statuses, and generate reports.
 
 ## Technology Stack
 
-- Frontend: HTML, CSS, JavaScript (as needed)
-- Backend: PHP (Phase 4)
+- Frontend: HTML, CSS, JavaScript
+- Backend: PHP
 - Database: MySQL
-- Development Environment: Docker Compose (planned)
+- Development Environment: Docker Compose 
 - Code Editor: Visual Studio Code
 - Version Control: Git and GitHub
 
@@ -25,7 +25,6 @@ Staff members can manage inventory, update order statuses, and generate reports.
 - `backend/` — PHP backend code
 - `database/` — SQL scripts and sample data
 - `docs/` — Wireframes and design documentation
-- `reports/` — Phase 3, 4, and 5 deliverables
 
 ## Phase 3 Requirements
 
@@ -58,12 +57,6 @@ Create:
 6. Open a pull request for review before merging into `main`.
 
 Detailed environment setup instructions will be added after Docker configuration is complete.
-
-## Project Deadlines
-
-- November 3, 2026 — Task A complete
-- November 12, 2026 — Internal Phase 3 completion
-- November 15, 2026 — Official Phase 3 deadline
 
 ## Team Collaboration
 
