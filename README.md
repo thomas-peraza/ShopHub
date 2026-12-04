@@ -39,7 +39,6 @@ Create the following six interfaces:
 3. `checkout.html` — Shopping bag and checkout
 4. `inventory.html` — Staff inventory management
 5. `orders.html` — Staff order management
-6. `reports.html` — Staff reporting
 
 ### Task C — MySQL Database
 Create:
